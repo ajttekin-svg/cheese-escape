@@ -2231,7 +2231,7 @@
 
   /* === V88: Non-Overflowing Strict Viewport Storyboard (800x360, 915x412, 310px & 1280x720) === */
   #story-overlay{
-    position:fixed!important;inset:0!important;
+    position:fixed!important;inset:0!important;z-index:95!important;
     width:100vw!important;height:100dvh!important;max-height:100dvh!important;
     overflow:hidden!important;box-sizing:border-box!important;
     padding:max(2px,env(safe-area-inset-top,0px)) max(4px,env(safe-area-inset-right,0px)) max(6px,env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))!important;
@@ -2762,11 +2762,14 @@
     }
   }
   .v107-rewatch-row{
-    display:flex;justify-content:center;align-items:center;margin-top:8px;width:100%;
+    display:none;justify-content:center;align-items:center;margin-top:8px;width:100%;
+    pointer-events:auto!important;position:relative;z-index:10;
   }
+  body.in-menu.story-seen #title-overlay[data-screen="logo"] .v107-rewatch-row{display:flex!important;}
   body:not(.in-menu) .v107-rewatch-row{display:none!important;}
+  #title-overlay[data-screen="levels"] .v107-rewatch-row{display:none!important;}
   .v107-rewatch-btn{
-    appearance:none;cursor:pointer;
+    appearance:none;cursor:pointer;pointer-events:auto!important;position:relative;z-index:11;
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
     min-height:32px;padding:6px 16px;border-radius:999px;
     font:800 12px/1 system-ui,sans-serif;letter-spacing:.4px;
@@ -5249,11 +5252,28 @@ function _attachAngerFx(parentG,yBase){
     pm.position.set(sx,0,0);fxG.add(pm);
     puffs.push({m:pm,sx,ph:i*0.5});
   });
-  // Exact unified angry vein sprite shared across Head Chef, Cleaner, Line Cooks & Waiters
-  const vein=mkIconSprite('💢','#ff3b30',0.96);
+  // Unified crisp vector-drawn comic anger vein sprite (zero blank/circle emoji fallback across all devices!)
+  const _vc=document.createElement('canvas');_vc.width=128;_vc.height=128;
+  const _vx=_vc.getContext('2d');
+  _vx.clearRect(0,0,128,128);
+  _vx.lineJoin='round';_vx.lineCap='round';
+  const _drawCross=(lw,col)=>{
+    _vx.strokeStyle=col;_vx.lineWidth=lw;
+    // Four classic comic curved anger-vein brackets
+    _vx.beginPath();_vx.moveTo(48,22);_vx.quadraticCurveTo(48,48,22,48);_vx.stroke();
+    _vx.beginPath();_vx.moveTo(80,22);_vx.quadraticCurveTo(80,48,106,48);_vx.stroke();
+    _vx.beginPath();_vx.moveTo(22,80);_vx.quadraticCurveTo(48,80,48,106);_vx.stroke();
+    _vx.beginPath();_vx.moveTo(106,80);_vx.quadraticCurveTo(80,80,80,106);_vx.stroke();
+  };
+  _drawCross(22,'#ffffff');
+  _drawCross(15,'#201210');
+  _drawCross(9,'#ff2d20');
+  const _vt=new THREE.CanvasTexture(_vc);
+  const _vm=new THREE.SpriteMaterial({map:_vt,transparent:true,depthTest:false,depthWrite:false});
+  const vein=new THREE.Sprite(_vm);
+  vein.scale.set(0.96,0.96,1);
   vein.position.set(0.56,0.46,0.14);
-  vein.renderOrder=12;
-  if(vein.material)vein.material.depthTest=false;
+  vein.renderOrder=14;
   fxG.add(vein);
   return {g:fxG,puffs,vein,yBase};
 }
@@ -5704,16 +5724,14 @@ class WorldTourUltimateFinal{
     this.keys={};this.tMove={x:0,z:0};
 
     this.HERO_SC=0.60;this.mouseV=buildHeroMouse(this.tex.cheeseParis);this.mouseV.root.scale.setScalar(this.HERO_SC);this.scene.add(this.mouseV.root);
-    // V98: One-time migration clearing stale pre-v98 test unlocks so Levels 2-10 & 20 outfits start locked unless earned or code-unlocked (5432/4321)!
+    // V110: Default fresh start — ALL costumes unlocked, Levels 2-10 locked (only Paris L1 unlocked unless beaten or code-unlocked 5432/4321)!
     try{
-      if(stGet('wt98LockMigrated')!=='1'){
+      if(stGet('wt110DefaultsMigrated')!=='1'){
         stSet('wt4UnlockAll','0');
         stSet('wt4Unlocked','1');
-        stSet('wt4Wardrobe','[]');
-        stSet('wt4ScavengerWardrobe','[]');
-        stSet('wt4EquippedOutfit','');
-        stSet('wt4EquippedSlots','{}');
-        stSet('wt98LockMigrated','1');
+        stSet('wt4Wardrobe',JSON.stringify(WARDROBE_ITEMS.map(w=>w.id)));
+        stSet('wt4ScavengerWardrobe',JSON.stringify(SCAVENGER_WARDROBE_ITEMS.map(w=>w.id)));
+        stSet('wt110DefaultsMigrated','1');
       }
     }catch(e){}
     this._domCache=Object.create(null);this._txtCache=Object.create(null);this._fadeSeen=new Set();this._uiBound=false;this._uiAbort=null;this._bindUI();this._syncMinimapSize();this._syncStorySeenUI();this._setTitleScreen('logo');this.loadLevel(0);this.resize();this._syncMinimapSize();
@@ -6174,10 +6192,15 @@ class WorldTourUltimateFinal{
     const g=new THREE.Group();g.position.set(x,y,z);this.worldG.add(g);
     if(type==='cat'){
       const cm=new THREE.MeshStandardMaterial({color:0xd98a4a,roughness:.7});
-      addP(g,new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),cm),0,.26,0).scale.set(1.2,.75,1.1);
-      addP(g,new THREE.Mesh(new THREE.SphereGeometry(.26,10,8),cm),.32,.36,.18);
-      addP(g,new THREE.Mesh(new THREE.TorusGeometry(.32,.07,6,12,Math.PI*1.2),cm),-.2,.16,.15).rotation.x=Math.PI/2;
-      this.solids.push({x,z,w:1.05,d:.95,y0:0,y1:.62,prop:'cat'});
+      addP(g,new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),cm),0,.315,0).scale.set(1.2,.75,1.1);
+      addP(g,new THREE.Mesh(new THREE.SphereGeometry(.26,10,8),cm),.32,.34,.18);
+      addP(g,new THREE.Mesh(new THREE.TorusGeometry(.32,.07,6,12,Math.PI*1.2),cm),-.2,.07,.15).rotation.x=Math.PI/2;
+      try{g.updateMatrixWorld(true);const _bb=new THREE.Box3().setFromObject(g);if(isFinite(_bb.min.y))g.position.y-=Math.max(0,_bb.min.y-y)+0.01;}catch(e){}
+      const _sfY=(this._getSurfaceFloorY?this._getSurfaceFloorY(x,z):y)||0;
+      g.position.y=_sfY;
+      try{g.updateMatrixWorld(true);const _bb2=new THREE.Box3().setFromObject(g);if(isFinite(_bb2.min.y))g.position.y+=(_sfY-_bb2.min.y)-0.01;}catch(e){}
+      y=g.position.y;
+      this.solids.push({x,z,w:1.05,d:.95,y0:_sfY,y1:_sfY+.62,prop:'cat'});
     }else if(type==='crab'){
       const cr=new THREE.MeshStandardMaterial({color:0xe6493d,roughness:.45});
       addP(g,new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),cr),0,.14,0).scale.set(1.3,.65,1.0);
@@ -11449,17 +11472,17 @@ class WorldTourUltimateFinal{
   _canJoinChase(role,actor){
     if(role==='chef'){
       let safety=6;
-      while(this._getActiveChasers().count>=2&&!this._isChefChasing()&&safety-->0){
+      while(this._getActiveChasers().count>=3&&!this._isChefChasing()&&safety-->0){
         if(!this._standDownOneChaser())break;
       }
       return true;
     }
     if(actor&&actor.mode==='chase')return true;
-    return this._getActiveChasers().count<2;
+    return this._getActiveChasers().count<3;
   }
   _enforceChaserCap(){
     let safety=8;
-    while(this._getActiveChasers().count>2&&safety-->0){
+    while(this._getActiveChasers().count>3&&safety-->0){
       if(!this._standDownOneChaser())break;
     }
   }
@@ -12278,14 +12301,45 @@ class WorldTourUltimateFinal{
     }else if(_wa){_wa.classList.remove('show');}
     this.elapsed+=dt;this._stageElapsed=(this._stageElapsed||0)+dt;
     if(this._tunnelFxCd>0)this._tunnelFxCd=Math.max(0,this._tunnelFxCd-dt);
-    else if(this.mouseTunnels&&this.player){
+    if(this._tunnelCrawl){
+      const tc=this._tunnelCrawl;
+      tc.t+=dt;
+      const k=Math.min(1,tc.t/tc.dur);
+      const ease=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      const cx=lerp(tc.x0,tc.x1,ease),cz=lerp(tc.z0,tc.z1,ease);
+      const cfy=this._getSurfaceFloorY?this._getSurfaceFloorY(cx,cz):tc.y0;
+      this.player.pos.set(cx,cfy+0.02,cz);
+      this.player.vel.set(0,0,0);
+      this.player.yaw=tc.dir<0?Math.PI:0;
+      if(this.mouseV&&this.mouseV.root){
+        const hs=this.HERO_SC||0.60;
+        const dip=Math.sin(k*Math.PI);
+        this.mouseV.root.position.set(cx,cfy+0.02,cz);
+        this.mouseV.root.rotation.y=this.player.yaw;
+        this.mouseV.root.scale.set(hs*(1-dip*0.14),hs*(1-dip*0.42),hs*(1+dip*0.32));
+        this.mouseV.root.rotation.z=Math.sin(tc.t*28)*0.08*dip;
+      }
+      if(tc.t>=tc.dur){
+        if(this.mouseV&&this.mouseV.root){const hs=this.HERO_SC||0.60;this.mouseV.root.scale.setScalar(hs);this.mouseV.root.rotation.z=0;}
+        this._tunnelCrawl=null;
+        if(this.pt)this.pt.spawn(this._v3b.set(this.player.pos.x,this.player.pos.y+0.18,this.player.pos.z),0xfff0c2,5,{sp:2.2,up:1.0,life:0.28});
+      }
+    }else if(this._tunnelFxCd<=0&&this.mouseTunnels&&this.player&&!this.hiddenUnder){
       for(let ti=0;ti<this.mouseTunnels.length;ti++){
         const mt=this.mouseTunnels[ti];
-        if(Math.abs(this.player.pos.x-mt.x)<0.68&&Math.abs(this.player.pos.z-mt.z)<0.42&&this.player.pos.y<1.2){
-          this._tunnelFxCd=0.85;
-          if(this.audio&&this.audio.whoosh)this.audio.whoosh();
-          if(this.pt)this.pt.spawn(this._v3b.set(this.player.pos.x,this.player.pos.y+0.2,this.player.pos.z),0xfff0c2,6,{sp:2.8,up:1.2,life:0.35});
-          break;
+        if(Math.abs(this.player.pos.x-mt.x)<0.64&&Math.abs(this.player.pos.z-mt.z)<0.56&&this.player.pos.y<1.05){
+          const goingIn=(this.player.pos.z>=mt.z&&this.player.vel.z<-0.25)||(this.player.pos.z>=mt.z+0.04);
+          const goingOut=(this.player.pos.z<mt.z&&this.player.vel.z>0.25)||(this.player.pos.z<mt.z-0.04);
+          if(goingIn||goingOut){
+            const dir=goingIn?-1:1;
+            const _fy0=this._getSurfaceFloorY?this._getSurfaceFloorY(mt.x,this.player.pos.z):0;
+            this._tunnelCrawl={t:0,dur:0.38,x0:mt.x,z0:mt.z-dir*0.56,x1:mt.x,z1:mt.z+dir*0.92,y0:_fy0,dir};
+            this._tunnelFxCd=0.88;
+            if(this.audio&&this.audio.stepFoot)try{this.audio.stepFoot('wood',9.0,0.08,true);}catch(e){}
+            if(this.audio&&this.audio.whoosh)this.audio.whoosh();
+            if(this.pt)this.pt.spawn(this._v3b.set(mt.x,this.player.pos.y+0.16,mt.z),0xfff0c2,6,{sp:2.6,up:1.0,life:0.32});
+            break;
+          }
         }
       }
     }this._animEnv(dt);this._updCleaner(dt);this._updPlayer(dt);this._updCombo(dt);this._updPushables(dt);this._updLineCooks(dt);this._updChef(dt);this._updHazards(dt);this._updComedyProps(dt);this._updHingedDoors(dt);this._updCam(dt);this._updateHUD();
@@ -12380,7 +12434,7 @@ class WorldTourUltimateFinal{
     this.fish.forEach(f=>{const a=this.gt*f.sp+f.ph;f.g.position.x=f.cx+Math.cos(a)*f.rad;f.g.position.z=f.cz+Math.sin(a)*(f.rad*.42);f.g.rotation.y=-a;});
     // Regional wildlife subtle motion (breathing cat, bobbing birds, scuttling crab, circling gulls!)
     this.wildlife.forEach(w=>{
-      if(w.type==='cat'){w.g.scale.y=1+Math.sin(this.gt*2.0+w.ph)*.05;}
+      if(w.type==='cat'){const _cs=1+Math.sin(this.gt*2.0+w.ph)*.04;w.g.scale.y=_cs;w.g.position.y=w.baseY;}
       else if(w.type==='gull'){const a=this.gt*.7+w.ph;w.g.position.set(w.baseX+Math.cos(a)*9,w.baseY+Math.sin(a*2)*.6,w.baseZ+Math.sin(a)*7);w.g.rotation.y=-a;}
       else if(w.type==='crab'){w.g.position.x=w.baseX+Math.sin(this.gt*1.6+w.ph)*1.8;}
       else if(w.type==='duck'){w.g.position.x=w.baseX+Math.sin(this.gt*.5+w.ph)*3.2;w.g.position.y=Math.sin(this.gt*3+w.ph)*.04;}
@@ -12756,6 +12810,7 @@ class WorldTourUltimateFinal{
       v.headG.userData.setAnger(lvl*pulse);
     }
     const af=v.angerFx;
+    if(v.alert)v.alert.visible=false;
     if(af&&af.g){
       const show=lvl>0.04;
       af.g.visible=show;
@@ -12950,12 +13005,13 @@ class WorldTourUltimateFinal{
     const dx=p.pos.x-c.pos.x,dz=p.pos.z-c.pos.z,dist=Math.hypot(dx,dz)||1;
     const fwdX=Math.sin(c.yaw),fwdZ=Math.cos(c.yaw),dot=(dx*fwdX+dz*fwdZ)/dist;
     // V105: Cleaner requires ALL 4 conditions: indoors/unhidden, dist<=8.5u, forward vision cone (dot>=0.25), clear LOS!
-    const clDetR=Math.min(8.5,(this.crouching?3.0:7.4)*this._getDiffParams().detMult);
-    const clMinDot=Math.max(0.25,Math.cos(cv.halfFov));
+    const clDetR=Math.min(8.2,(this.crouching?3.0:7.2)*this._getDiffParams().detMult);
+    const clMinDot=Math.max(0.35,Math.cos(cv.halfFov));
     const graceActive=(this._hideGraceT||0)>0;
-    const hasLos=dist<=clDetR&&(!this._hasLineOfSight||this._hasLineOfSight(c.pos.x,c.pos.z,p.pos.x,p.pos.z,0.42));
-    const closeSneak=this.crouching&&!this.hiddenUnder&&!pOut&&!graceActive&&p.pos.y<1.5&&dist>=3.0&&dist<5.0&&dot>=clMinDot&&hasLos;
-    const sees=this.state==='playing'&&!this.hiddenUnder&&!pOut&&!graceActive&&p.pos.y<1.5&&dist<=clDetR&&dot>=clMinDot&&hasLos;
+    const sameFloor=Math.abs(p.pos.y-c.pos.y)<1.6;
+    const hasLos=dist<=clDetR&&sameFloor&&Boolean(this._hasLineOfSight&&this._hasLineOfSight(c.pos.x,c.pos.z,p.pos.x,p.pos.z,0.42));
+    const closeSneak=this.crouching&&!this.hiddenUnder&&!pOut&&!graceActive&&sameFloor&&dist>=3.0&&dist<5.0&&dot>=clMinDot&&hasLos;
+    const sees=this.state==='playing'&&!this.hiddenUnder&&!pOut&&!graceActive&&sameFloor&&dist<=clDetR&&dot>=clMinDot&&hasLos;
     const lured=(this.lureT>0&&this.lurePos);
 
     // V102: Occupied hideout retreat check (triggered ONCE with 0.85s shrug & 6.0s walk-away cooldown!)
@@ -12981,8 +13037,8 @@ class WorldTourUltimateFinal{
 
     if(c.mode!=='lure'){
       if(sees&&(c.hideIgnoreT||0)<=0&&(c.mode!=='return'||!this.hiddenUnder)){
-        if(this._canJoinChase('cleaner',c)){c.mode='chase';c.chasing=true;c.angry=true;c.alertT=1.2;cv.alert.visible=true;cv.quest.visible=false;cv.coneMat.color.setHex(0xe63946);}
-        else{cv.alert.visible=true;cv.quest.visible=false;cv.coneMat.color.setHex(0xff922b);}
+        if(this._canJoinChase('cleaner',c)){c.mode='chase';c.chasing=true;c.angry=true;c.alertT=1.2;if(cv.alert)cv.alert.visible=false;cv.quest.visible=false;cv.coneMat.color.setHex(0xe63946);}
+        else{if(cv.alert)cv.alert.visible=false;cv.quest.visible=true;cv.coneMat.color.setHex(0xff922b);}
       }else if(c.mode==='chase'){
         // V105: The instant Cleaner loses sight (wall/counter, Terrace, hideout), shrug & walk away (>=7u) — NEVER track blindly!
         if(!sees||this.hiddenUnder||pOut){
