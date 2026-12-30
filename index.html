@@ -2784,6 +2784,111 @@
     .v107-rewatch-row{margin-top:3px;}
     .v107-rewatch-btn{padding:4px 11px;font-size:10px;}
   }
+  /* === V113: Unclipped Mini-Map Legend + Level Select Map Guide & Rewards === */
+  #minimap-legend{
+    box-sizing:border-box!important;
+    width:168px!important;
+    max-width:168px!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:2.5px!important;
+    padding:2px 5px!important;
+    font-size:7.3px!important;
+    line-height:1.15!important;
+    letter-spacing:0!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+  }
+  #minimap-legend .ml-item{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:2px!important;
+    flex:0 0 auto!important;
+  }
+  #minimap-legend .ml-ico{
+    width:6px!important;
+    height:6px!important;
+    margin-right:0!important;
+    flex:0 0 auto!important;
+  }
+  #minimap-legend .ml-hole{
+    width:7px!important;
+    height:6.5px!important;
+  }
+  @media(min-height:501px){
+    #minimap-legend{
+      width:208px!important;
+      max-width:208px!important;
+      font-size:8.6px!important;
+      gap:4px!important;
+      padding:2.5px 7px!important;
+    }
+    #minimap-legend .ml-ico{width:7px!important;height:7px!important;}
+    #minimap-legend .ml-hole{width:8px!important;height:7.5px!important;}
+  }
+  .v113-map-guide{
+    flex:0 0 auto!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    background:rgba(12,16,24,0.82)!important;
+    border:1px solid rgba(255,212,59,0.34)!important;
+    border-radius:10px!important;
+    padding:4px 8px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    gap:2px!important;
+    font-size:9px!important;
+    line-height:1.25!important;
+    color:#f1f3f5!important;
+    backdrop-filter:blur(5px)!important;
+  }
+  .v113-mg-row{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:3px 8px!important;
+  }
+  .v113-mg-chip{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:3px!important;
+    white-space:nowrap!important;
+  }
+  .v113-mg-chip b,.v113-mg-bonuses b{color:#ffe066!important;font-weight:800!important;}
+  .v113-mg-bonuses{
+    color:#ced4da!important;
+    font-size:8.3px!important;
+    gap:2px 9px!important;
+    border-top:1px solid rgba(255,255,255,0.10)!important;
+    padding-top:2px!important;
+  }
+  .mg-ico{
+    display:inline-block!important;
+    width:8px!important;
+    height:8px!important;
+    box-sizing:border-box!important;
+    flex:0 0 auto!important;
+  }
+  .mg-vault{background:#ffd43b!important;border:1px solid #1f1600!important;border-radius:2px!important;transform:rotate(45deg)!important;}
+  .mg-mini{background:#ff922b!important;border:1px solid #1f1600!important;border-radius:1px!important;transform:rotate(45deg) scale(.86)!important;}
+  .mg-crumb{background:#fff3bf!important;border:1px solid #1f1600!important;border-radius:50%!important;}
+  .mg-star{background:#ffe066!important;clip-path:polygon(50% 0%,62% 36%,100% 36%,69% 58%,80% 96%,50% 72%,20% 96%,31% 58%,0% 36%,38% 36%)!important;}
+  .mg-key{background:#ffe066!important;border:1.2px solid #5c3c00!important;border-radius:1px!important;transform:rotate(45deg)!important;}
+  .mg-hole{background:#141820!important;border:1.5px solid #63e6be!important;border-radius:50% 50% 1px 1px!important;}
+  .mg-chef{background:#e03131!important;border:1.2px solid #fff!important;border-radius:50%!important;}
+  .mg-clean{background:#cc5de8!important;border:1.2px solid #fff!important;border-radius:1px!important;}
+  .mg-staff{background:#ff874d!important;border:1.1px solid #fff!important;border-radius:50%!important;}
+  @media(max-height:430px){
+    .v81-levels-stage{gap:4px!important;overflow-y:auto!important;padding:1px 0 2px!important;}
+    .v81-grid-5x2{max-height:152px!important;}
+    .v81-grid-5x2 .lv-card{min-height:54px!important;padding:2px 4px!important;}
+    .v113-map-guide{padding:3px 6px!important;font-size:7.6px!important;gap:1.5px!important;}
+    .v113-mg-row{gap:2px 6px!important;}
+    .v113-mg-bonuses{font-size:7.2px!important;gap:1.5px 6px!important;}
+    .mg-ico{width:6.5px!important;height:6.5px!important;}
+  }
 </style>
 </head>
 <body class="in-menu">
@@ -2858,7 +2963,7 @@
   <canvas id="minimap-canvas" width="168" height="92"></canvas>
   <span id="minimap-pill" aria-hidden="true">🗺</span>
 </div>
-<div id="minimap-legend" aria-hidden="true"><span class="ml-ico ml-chef"></span>Chef <span class="ml-ico ml-clean"></span>Cleaner <span class="ml-ico ml-hole"></span>Hole <span class="ml-ico ml-pizza"></span>Snack <span class="ml-ico ml-crumb"></span>Crumb</div>
+<div id="minimap-legend" aria-hidden="true"><span class="ml-item"><span class="ml-ico ml-chef"></span>Chef</span><span class="ml-item"><span class="ml-ico ml-clean"></span>Cleaner</span><span class="ml-item"><span class="ml-ico ml-hole"></span>Hole</span><span class="ml-item"><span class="ml-ico ml-pizza"></span>Cheese</span></div>
 
   <!-- === 4-PANEL WOBBLY SLAPSTICK COMIC INTRO (TEXT-FREE!) === -->
   <div id="story-overlay" class="hidden" role="dialog" aria-label="Level Story Intro">
@@ -2988,6 +3093,28 @@
           </div>
         </div>
         <button class="play-btn v81-lv-play" id="btn-play-selected" type="button">PLAY &gt;</button>
+      </div>
+      <div class="v113-map-guide" aria-label="Map Legend and Rewards">
+        <div class="v113-mg-row">
+          <span class="v113-mg-chip"><i class="mg-ico mg-vault"></i>Vault Cheese <b>+1,000</b></span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-mini"></i>Mini Cheese <b>+150</b></span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-crumb"></i>Crumb <b>+50</b></span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-star"></i>Star <b>+300</b></span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-key"></i>Key <b>+500</b></span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-hole"></i>Hole <b>×2</b></span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-chef"></i>Chef</span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-clean"></i>Cleaner</span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-staff"></i>Staff</span>
+        </div>
+        <div class="v113-mg-row v113-mg-bonuses">
+          <span>🔓 Vault <b>+400</b></span>
+          <span>🥐 All Crumbs <b>+500 &amp; Zoom</b></span>
+          <span>🧀 All Mini <b>+750 &amp; +1♥</b></span>
+          <span>🏆 Both 100% <b>+1,000</b></span>
+          <span>⏱ Time <b>+20/s</b></span>
+          <span>♥ No Hits <b>+500</b></span>
+          <span>👻 Ghost Stealth <b>+750</b></span>
+        </div>
       </div>
 
     </div>
@@ -5965,7 +6092,7 @@ class WorldTourUltimateFinal{
     spShape.closePath();
     const spGeo=new THREE.ExtrudeGeometry(spShape,{depth:depth+0.04,bevelEnabled:false,curveSegments:20});
     spGeo.translate(0,0,-(depth+0.04)/2);
-    const spMat=new THREE.MeshStandardMaterial({color:wallHex,roughness:.78,metalness:.03});
+    const spMat=new THREE.MeshStandardMaterial({color:wallHex,roughness:.78,metalness:.03,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
     const spMesh=new THREE.Mesh(spGeo,spMat);
     spMesh.castShadow=false;spMesh.receiveShadow=true;
     g.add(spMesh);
@@ -5981,9 +6108,9 @@ class WorldTourUltimateFinal{
     g.add(new THREE.Mesh(linGeo,innerMat));
     // Soft warm amber recessed doorway glow plane (looks inviting & see-through!)
     const glowPlane=new THREE.Mesh(new THREE.CircleGeometry(hw-.03,16,0,Math.PI),new THREE.MeshBasicMaterial({color:0xffcf70,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));
-    glowPlane.position.set(0,springY,-.12);g.add(glowPlane);
+    glowPlane.position.set(0,springY,-.115);g.add(glowPlane);
     const glowRect=new THREE.Mesh(new THREE.PlaneGeometry(w-.06,springY),new THREE.MeshBasicMaterial({color:0xffc25a,transparent:true,opacity:.24,side:THREE.DoubleSide,depthWrite:false}));
-    glowRect.position.set(0,springY/2,-.12);g.add(glowRect);
+    glowRect.position.set(0,springY/2,-.135);g.add(glowRect);
 
     // 3. Country-specific arch masonry OR carved timber detailing!
     if(!isTimber){
@@ -6041,10 +6168,10 @@ class WorldTourUltimateFinal{
 
     // V41: Matching exit sconce lantern on BOTH sides of wall + warm threshold floor strips!
     const scGBack=scG.clone();scGBack.position.set(-(hw+frameT+.12),springY+0.16,-(depth/2+.11));g.add(scGBack);
-    const stripM=new THREE.MeshBasicMaterial({color:0xffd873,transparent:true,opacity:0.42,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
-    [depth/2+0.26,-(depth/2+0.26)].forEach(sz=>{
-      const st=new THREE.Mesh(new THREE.PlaneGeometry(w+0.36,0.34),stripM);
-      st.rotation.x=-Math.PI/2;st.position.set(0,0.03,sz);g.add(st);
+    const stripM=new THREE.MeshBasicMaterial({color:0xffd873,transparent:true,opacity:0.38,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
+    [depth/2+0.28,-(depth/2+0.28)].forEach(sz=>{
+      const st=new THREE.Mesh(new THREE.PlaneGeometry(w+0.36,0.32),stripM);
+      st.rotation.x=-Math.PI/2;st.position.set(0,0.095,sz);g.add(st);
     });
     if(this.mouseTunnels&&this.mouseTunnels.length<2)this.mouseTunnels.push({x,z,w,h,apron:1.6});
     if(this.mouseHoleAudit)this.mouseHoleAudit.push({x,z,w,h,framed:false,extrudedArch:true,hasMiniDoor:true,hasSconce:true,dualSide:true});
@@ -6073,8 +6200,8 @@ class WorldTourUltimateFinal{
       ctx.beginPath();ctx.moveTo(128,52);ctx.lineTo(196,128);ctx.lineTo(128,204);ctx.lineTo(60,128);ctx.closePath();ctx.stroke();
     }
     const tx=new THREE.CanvasTexture(c);
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({map:tx,roughness:.92,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}));
-    m.rotation.x=-Math.PI/2;m.position.set(x,.095,z);m.receiveShadow=true;m.userData.rugId=id;this.worldG.add(m);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({map:tx,roughness:.92,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));
+    m.rotation.x=-Math.PI/2;m.position.set(x,.105,z);m.receiveShadow=true;m.userData.rugId=id;this.worldG.add(m);
     this.rugPatternId=id;
   }
 
@@ -7225,17 +7352,18 @@ class WorldTourUltimateFinal{
       });
       return brG;
     };
-    const addRoad=(rx,rz,rw,rd,col=0x4a4d55)=>{
-      const rm=mkM(col,.88,0,{polygonOffset:true,polygonOffsetFactor:-1});
+    const addRoad=(rx,rz,rw,rd,col=0x4a4d55,ry=-0.03)=>{
+      const rm=mkM(col,.88,0);
       const rp=new THREE.Mesh(new THREE.PlaneGeometry(rw,rd),rm);
-      rp.rotation.x=-Math.PI/2;rp.position.set(rx,.005,rz);extG.add(rp);
+      rp.rotation.x=-Math.PI/2;rp.position.set(rx,ry,rz);extG.add(rp);
     };
 
-    // Continuous surrounding streets / boulevards / plazas tying restaurant into the neighborhood
+    // Continuous surrounding streets / boulevards cleanly OUTSIDE flMain (z>=27.6) with zero coplanar overlap!
     if(!isCanal){
-      addRoad(0,30,118,12,id==='italy'?0xb99a74:id==='alpine'?0xd9e2eb:id==='paris'?0x595c63:0x666a70);
-      addRoad(-44,-6,12,86,id==='italy'?0xb99a74:id==='alpine'?0xd9e2eb:0x595c63);
-      addRoad(44,-6,12,86,id==='italy'?0xb99a74:id==='alpine'?0xd9e2eb:0x595c63);
+      const _rdCol=id==='italy'?0xb99a74:id==='alpine'?0xd9e2eb:id==='paris'?0x595c63:0x666a70;
+      addRoad(0,33.6,118,12,_rdCol,-0.03);
+      addRoad(-44,-6,12,86,_rdCol,-0.045);
+      addRoad(44,-6,12,86,_rdCol,-0.045);
     }
 
     // === SHARED REGIONAL NEIGHBOR BUILDING BUILDER (ALL OUTSIDE ORBIT RING r >= 42u!) ===
@@ -7399,9 +7527,9 @@ class WorldTourUltimateFinal{
       addArchedBridge(20,-48,5.2,19,0xe6d6c3,0,0xc9b49c);bridgeCount++;
       // 2 extra pastel waterfront palazzos
       [[-44,48,16,22,14],[44,48,16,22,14]].forEach(([x,z,w,h,d],i)=>addRegBldg(x,z,w,h,d,bc[(i+1)%bc.length]));
-      // Striped mooring poles + 5 bobbing gondolas!
-      [-22,-10,0,10,22].forEach(px=>addP(extG,new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,2.8,8),mkM(0xc92a2a,.6)),px,1.2,13.6));
-      [[-14,13.6],[0,13.6],[14,13.6],[-12,-48],[12,-48]].forEach(([bx,bz],bi)=>{
+      // Striped mooring poles + 5 bobbing gondolas cleanly OUTSIDE playable canal archway & logs!
+      [-26,26,-20,20].forEach((px,pi)=>addP(extG,new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,2.8,8),mkM(0xc92a2a,.6)),px,1.2,pi<2?13.6:-48));
+      [[-31,13.6],[31,13.6],[-16,-48],[0,-48],[16,-48]].forEach(([bx,bz],bi)=>{
         const bg=new THREE.Group();bg.position.set(bx,0.22,bz);extG.add(bg);
         addP(bg,new THREE.Mesh(new THREE.BoxGeometry(4.8,.48,1.25),mkM(0x1c1e24,.55)),0,0,0);
         addP(bg,new THREE.Mesh(new THREE.ConeGeometry(.58,1.5,4),mkM(0x1c1e24,.55)),-2.8,.2,0).rotation.z=Math.PI/2;
@@ -7432,9 +7560,9 @@ class WorldTourUltimateFinal{
       addArchedBridge(18,-48,5.4,17,0x8f3f30,0,0x20252d);bridgeCount++;
       // 4 extra narrow gabled canal houses shoulder-to-shoulder!
       [[-46,46,12,24,13],[-34,46,12,22,13],[34,46,12,23,13],[46,46,12,25,13]].forEach(([x,z,w,h,d],i)=>addRegBldg(x,z,w,h,d,bc[(i+3)%bc.length]));
-      // Mooring poles + 4 canal boats
-      [-14,0,14].forEach(px=>addP(extG,new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,2.8,8),mkM(0x3d2b1f,.6)),px,1.2,13.6));
-      [[-10,13.6],[10,13.6],[-8,-48],[8,-48]].forEach(([bx,bz],bi)=>{
+      // Mooring poles + 4 canal boats cleanly OUTSIDE playable canal archway & logs!
+      [-25,25].forEach(px=>addP(extG,new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,2.8,8),mkM(0x3d2b1f,.6)),px,1.2,13.6));
+      [[-30,13.6],[30,13.6],[-12,-48],[12,-48]].forEach(([bx,bz],bi)=>{
         const bg=new THREE.Group();bg.position.set(bx,0.22,bz);extG.add(bg);
         addP(bg,new THREE.Mesh(new THREE.BoxGeometry(5.0,.52,1.35),mkM(0x2b5c4a,.55)),0,0,0);
         addP(bg,new THREE.Mesh(new THREE.ConeGeometry(.6,1.5,4),mkM(0x2b5c4a,.55)),-2.9,.2,0).rotation.z=Math.PI/2;
@@ -8589,7 +8717,7 @@ class WorldTourUltimateFinal{
 
     // Large surrounding ground plane (lowered to y=-0.04 for zero z-fighting, with TRUE cut hole above Paris cellar & canals!)
     const gndMat=new THREE.MeshStandardMaterial({map:this.tex[L.streetTex],bumpMap:this.tex.cobbleB,bumpScale:.08,roughness:.85});
-    const addGnd=(x,z,w,d)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),gndMat);m.rotation.x=-Math.PI/2;m.position.set(x,-.04,z);m.receiveShadow=true;this.worldG.add(m);};
+    const addGnd=(x,z,w,d)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),gndMat);m.rotation.x=-Math.PI/2;m.position.set(x,-.10,z);m.receiveShadow=true;this.worldG.add(m);};
     if(L.vaultType==='cellar'){
       // Cut clean opening for x:[-14.6..-8.4], z:[-25.5..-14.6] so the entire cellar shaft is open from above!
       addGnd(-67.3,0,105.4,240);
@@ -8851,7 +8979,7 @@ class WorldTourUltimateFinal{
       // Shimmering animated water canal across z: 9.5..17.5!
       const waterM=new THREE.MeshStandardMaterial({map:this.tex.water,color:L.waterCol||0x20a4b8,roughness:.12,metalness:.28,transparent:true,opacity:.92});
       const water=new THREE.Mesh(new THREE.PlaneGeometry(46,8.2),waterM);water.rotation.x=-Math.PI/2;water.position.set(0,-.26,13.5);this.worldG.add(water);
-      this.waterZones.push({minX:-23,maxX:23,minZ:9.6,maxZ:17.4,safeX:0,safeY:0,safeZ:20.2});this.frontWallZ=9.2;this.frontFacadeZ=9.2;
+      this.waterZones.push({minX:-23,maxX:23,minZ:9.6,maxZ:17.4,safeX:0,safeY:0,safeZ:19.6});this.frontWallZ=9.2;this.frontFacadeZ=9.2;
       {
         const _cfMinX=L.bounds.minX-.45,_cfMaxX=L.bounds.maxX+.45,_cfW=_cfMaxX-_cfMinX,_cfH=8.5,_archHalf=7.8,_archH=4.2;
         const _cfM=this._cutMat(this.frontMats,{color:L.wallHex,roughness:.76,side:THREE.DoubleSide});
@@ -8869,10 +8997,10 @@ class WorldTourUltimateFinal{
         this._buildMouseDoor(this.frontWallG,-12.5,9.2,1.08,0.98,'brick',L.wallHex);
         this._buildMouseDoor(this.frontWallG,12.5,9.2,1.08,0.98,'brick',L.wallHex);
       }
-      // Drifting / bobbing wooden logs carrying the mouse smoothly across the canal!
-      this._addMovingLog(-4.5,15.6,3.8,.62,'x',3.4,1.0,0.0);
-      this._addMovingLog(4.5,13.5,3.8,.62,'x',3.4,1.15,2.1);
-      this._addMovingLog(-3.2,11.3,3.8,.62,'x',3.2,0.95,4.2);
+      // V114: Drifting wooden logs strictly inside open archway [-5.2..+5.2] (>=2.6u clear of both piers & boats!)
+      this._addMovingLog(0,15.6,3.2,.65,'x',3.4,0.92,0.0);
+      this._addMovingLog(0,13.5,3.2,.65,'x',3.6,1.02,2.1);
+      this._addMovingLog(0,11.3,3.2,.65,'x',3.2,0.88,4.2);
       // Living canal wildlife: Interactive leaping frogs on lily pads, swimming koi/fish & paddling ducks!
       this._addFrogOnPad(-9.2,13.5);this._addFrogOnPad(9.6,12.2);
       this._addSwimmingFish(-6.0,13.2,2.6,0xff6b35,0);
@@ -8900,11 +9028,12 @@ class WorldTourUltimateFinal{
       this._buildCheeseVault(L,woodM,darkM,barGoldM,marbleM,wallInM);
       // Unique country-specific Key-hunt jump route + regional foliage!
       if(L.id==='venice'){
-        // Canal Detour Island & dock steps at [-14.8, 2.35, 13.5]
-        this._addJumpProp('stone',-11.2,13.5,2.4,2.6,0,.65,dockM);
+        // V114: Clean stepping-stone chain from entry dock (z=17.5) to Detour Island [-14.8, 2.35, 13.5]
+        this._addJumpProp('stone',-11.2,15.8,2.2,2.0,0,.48,dockM);
+        this._addJumpProp('stone',-11.2,13.5,2.4,2.4,0,.85,dockM);
         this._solid(-14.8,13.5,3.8,3.6,0,1.45,marbleM);
         this._addPlant('tulip',-18.8,15.0);this._addPlant('herb',-18.8,11.8);
-        this._addColl('mini',-11.2,1.0,13.5);
+        this._addColl('mini',-11.2,1.2,13.5);
       }else if(L.id==='kyoto'){
         // High Tea-House Stepping-Stone Shelf at [12.8, 3.85, -3.5]
         this._addJumpProp('stone',7.6,-5.8,2.2,2.2,0,.95,crateM);
@@ -9017,8 +9146,8 @@ class WorldTourUltimateFinal{
       [-15.6,15.6].forEach(sx=>addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(.9,10,56),wallInM),sx,5,-2));
       this._buildFramedFacade(-15.6,15.6,11.5,7.8,0.85,0,4.4,4.8,8.4,1.08,0.98,0x4a2f22,this.tex.awningJapan,'timber',L.wallHex);
       {const _jm2=this._buildMouseDoor(this.frontWallG,-8.4,11.5,1.08,0.98,'timber',L.wallHex);_jm2.position.y=0.85;}
-      this._solid(8.4,13.1,2.8,1.8,0,.45,woodM);
-      this._solid(8.4,12.1,2.4,0.8,0,.84,woodM); // flush bridge sill to Japan raised mouse door
+      this._solid(8.4,13.9,2.8,1.4,0,.45,woodM);
+      this._solid(8.4,12.85,2.4,0.7,0,.85,woodM); // flush bridge sill butt-joined to tatami edge z=12.5
       // Wok cooktop station with steaming pot & bowls
       this._addCooktop(-2.2,-17.5,4.6,2.2,1.65);
       this._addBenchProp('bowl',-3.6,1.65,-17.5);
@@ -12604,7 +12733,8 @@ class WorldTourUltimateFinal{
           this._stepAwayFromHideout(w,dt,0.58,w);
           w.mode='return';w.chaseT=0;w.alertT=0;w.v.alert.visible=false;w.v.quest.visible=true;w.v.tray.visible=true;w.v.broom.visible=false;
         }else if(this._playerIsOutside()){w.chaseT=Math.min(w.chaseT||0.9,0.9)-dt;if(w.v.quest)w.v.quest.visible=true;}
-        else{w.chaseT=2.5;}
+        else if(sees){w.chaseT=2.2;}
+        else{w.chaseT-=dt;}
         if(w.mode==='chase'&&w.chaseT<=0){w.mode='return';w.alertT=0;w.v.alert.visible=false;w.v.quest.visible=true;w.v.tray.visible=true;w.v.broom.visible=false;}
         else if(w.mode==='chase'){
           const cSpd=4.4*spdMult;const wa=this._steerNpc(w,p.pos.x,p.pos.z,cSpd,0.58,dt,w);w.ry=this._dampYaw(w.ry||0,wa,9.0,dt);
@@ -13323,7 +13453,7 @@ class WorldTourUltimateFinal{
             c.v.alert.visible=true;c.v.quest.visible=false;
           }
         }else{
-          const closeSn=this.crouching&&!this.hiddenUnder&&sameFloor&&dist>=3.2&&dist<5.2&&dot>0.4;
+          const closeSn=this.crouching&&!this.hiddenUnder&&!this._playerIsOutside()&&!((this._hideGraceT||0)>0)&&sameFloor&&dist>=3.2&&dist<5.2&&dot>0.4&&(!this._hasLineOfSight||this._hasLineOfSight(c.x,c.z,p.pos.x,p.pos.z,0.42));
           c.alertT=Math.max(0,c.alertT-dt*2);c.v.quest.visible=closeSn;c.v.alert.visible=false;
           this._stepKitchenDuty(c,c,c.v,dt,i+1,false);
           if(c.v.root)c.v.root.position.set(c.x,this._getSurfaceFloorY(c.x,c.z),c.z);
@@ -13342,7 +13472,8 @@ class WorldTourUltimateFinal{
           this._ejectNpcFromHideouts(c,c,0.62);
           c.mode='return';c.chaseT=0;c.alertT=0;c.atkPhase='idle';c.v.alert.visible=false;c.v.quest.visible=true;if(c.v.root)c.v.root.rotation.x=0;
         }else if(this._playerIsOutside()){c.chaseT=Math.min(c.chaseT||0.9,0.9)-dt;if(c.v.quest)c.v.quest.visible=true;}
-        else{c.chaseT=2.5;}
+        else if(sees){c.chaseT=2.2;}
+        else{c.chaseT-=dt;}
         if(c.mode==='chase'&&c.chaseT<=0){c.mode='return';c.alertT=0;c.v.alert.visible=false;c.v.quest.visible=true;if(c.v.root)c.v.root.rotation.x=0;}
         else if(c.mode==='chase'){
           const spd=this._getChaseSpeeds().lineCook*this.shiftSpeedMult;const ca=this._steerNpc(c,p.pos.x,p.pos.z,spd,0.62,dt,c);c.ry=this._dampYaw(c.ry,ca,9.5,dt);
@@ -13719,8 +13850,9 @@ class WorldTourUltimateFinal{
     const _kitchenZ=(this.zones&&this.zones.length>=2)?(this.zones[this.zones.length-1].zMax):-4.2;
     const _nearCheeseOrVault=(this.cheesePos&&Math.hypot(p.pos.x-this.cheesePos.x,p.pos.z-this.cheesePos.z)<9.5)||(this.vaultPos&&Math.hypot(p.pos.x-this.vaultPos.x,p.pos.z-this.vaultPos.z)<8.5);
     const _inKitchenZone=(p.pos.z<_kitchenZ)||Boolean(_nearCheeseOrVault);
-    const keyAlert=this.hasKey&&_inKitchenZone&&!this.hiddenUnder&&!_pOut&&_chDist<14.5&&Math.abs(p.pos.y-c.pos.y)<2.2;
-    const _chefCanEngage=(this.hasCheese&&!_pOut)||(_inKitchenZone&&(_chSees||keyAlert));
+    // V114: Strict SPOT-FIRST rule — no psychic proximity aggro; Chef must genuinely see player pre-cheese!
+    const keyAlert=false;
+    const _chefCanEngage=(this.hasCheese&&!_pOut)||(_inKitchenZone&&_chSees);
     if(!_chefCanEngage&&!this.hasCheese){c.keyChasing=false;}
     if(_chefCanEngage||c.keyChasing)this._canJoinChase('chef',c);
     this._enforceChaserCap();
@@ -13791,6 +13923,11 @@ class WorldTourUltimateFinal{
       tgtZ=Math.min(tgtZ,this._getFrontWallZ()-0.95);
       tgtZ=Math.max(tgtZ,L.bounds.minZ+0.88);
       if(this._playerIsOutside()){tgtX=c.pos.x;if(cv.quest)cv.quest.visible=true;if(cv.alert)cv.alert.visible=false;}
+      // V113: If player is down in Level 1 underground cellar, Head Chef waits/paces at the top rim!
+      const _cPit=this._cellarPitBounds(0.9);
+      if(_cPit&&(p.pos.y<-0.35||(tgtX>_cPit.minX&&tgtX<_cPit.maxX&&tgtZ>_cPit.minZ&&tgtZ<_cPit.maxZ))){
+        tgtZ=Math.max(tgtZ,_cPit.maxZ+0.35);
+      }
       steerAng=this._steerNpc(c.pos,tgtX,tgtZ,spd,0.82,dt,c);
       if(this._clampAndPushNpc)this._clampAndPushNpc(c.pos,0.82);
       c.pos.y=this._getSurfaceFloorY(c.pos.x,c.pos.z);cv.root.position.copy(c.pos);cv.root.rotation.y=this._dampYaw(cv.root.rotation.y,steerAng,9.0,dt);
@@ -13904,10 +14041,19 @@ class WorldTourUltimateFinal{
     if(out.length)out[out.length-1]={x:tx,z:tz};
     return out;
   }
+  _cellarPitBounds(pad=0){
+    const L=LEVELS[this.lvIdx];
+    if(!L||L.vaultType!=='cellar')return null;
+    // Level 1 Paris cellar stairwell & pit cutout (x:-14.6..-8.4, z:-25.8..-14.6)
+    return {minX:-14.6-pad,maxX:-8.4+pad,minZ:-25.8-pad,maxZ:-14.6+pad};
+  }
   _npcBlockedAt(nx,nz,rad){
     const L=LEVELS[this.lvIdx],b=L.bounds;
     const _maxInZ=this._getFrontWallZ()-0.85;
     if(nx<b.minX+rad||nx>b.maxX-rad||nz<b.minZ+rad||nz>Math.min(b.maxZ-rad,_maxInZ))return true;
+    // V113: Strict keep-out so no main-floor NPC enters/walks across Level 1 underground cellar pit
+    const _cp=this._cellarPitBounds(rad);
+    if(_cp&&nx>_cp.minX&&nx<_cp.maxX&&nz>_cp.minZ&&nz<_cp.maxZ)return true;
     // V73: Respect solid Paris mid-wall divider — allow passage ONLY through the central human doorway (NEVER the mouse tunnel!)
     if(L.layout==='lshape'&&Math.abs(nz+4)<0.5+rad&&!(Math.abs(nx+1.0)<2.15))return true;
     // V100: Hard NPC exclusion zone covering ALL 30 hiding spots & front opening clearance!
@@ -13988,6 +14134,19 @@ class WorldTourUltimateFinal{
     // Enforce solid Paris mid-wall divider (doorway open only at |x+1.0| < 2.15)
     if(L.layout==='lshape'&&Math.abs(posObj.z+4)<0.5+rad&&!(Math.abs(posObj.x+1.0)<2.15)){
       posObj.z=(posObj.z>=-4)?(-4+0.5+rad):(-4-0.5-rad);
+    }
+    // V113: Hard push-out from Level 1 underground cellar pit + keep main-floor NPCs at y>=0
+    const _cp=this._cellarPitBounds(rad);
+    if(_cp){
+      if(posObj.x>_cp.minX&&posObj.x<_cp.maxX&&posObj.z>_cp.minZ&&posObj.z<_cp.maxZ){
+        const dl=posObj.x-_cp.minX,dr=_cp.maxX-posObj.x,db=posObj.z-_cp.minZ,df=_cp.maxZ-posObj.z;
+        const m=Math.min(dl,dr,db,df);
+        if(m===df)posObj.z=_cp.maxZ;
+        else if(m===db)posObj.z=_cp.minZ;
+        else if(m===dl)posObj.x=_cp.minX;
+        else posObj.x=_cp.maxX;
+      }
+      if(typeof posObj.y==='number'&&posObj.y<-0.1)posObj.y=0;
     }
     // Shallowest-axis push-out from all solid walls & props
     if(this.solids&&this.solids.length){
