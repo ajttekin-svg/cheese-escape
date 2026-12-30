@@ -2317,8 +2317,10 @@
     box-shadow:0 4px 14px rgba(0,0,0,0.45);transition:transform .12s ease,background .15s ease;
   }
   #hide-prompt.is-exit{
+    display:inline-flex!important;
+    z-index:60!important;
     pointer-events:auto!important;
-    min-height:46px!important;min-width:138px!important;
+    min-height:48px!important;min-width:186px!important;
     padding:10px 22px!important;font-size:13px!important;letter-spacing:.6px!important;
     background:linear-gradient(135deg,#0f766e,#14b8a6)!important;
     border:2.5px solid #e6fcf5!important;color:#ffffff!important;
@@ -2760,22 +2762,21 @@
     }
   }
   .v107-rewatch-row{
-    display:none;justify-content:center;align-items:center;margin-top:6px;width:100%;
+    display:flex;justify-content:center;align-items:center;margin-top:8px;width:100%;
   }
-  body.story-seen .v107-rewatch-row{display:flex;}
   body:not(.in-menu) .v107-rewatch-row{display:none!important;}
   .v107-rewatch-btn{
     appearance:none;cursor:pointer;
-    display:inline-flex;align-items:center;gap:6px;
-    padding:5px 13px;border-radius:999px;
-    font:800 11px/1 system-ui,sans-serif;letter-spacing:.4px;
-    color:#ffe8a3;background:rgba(20,18,24,.72);
-    border:1.5px solid rgba(255,212,59,.55);
-    box-shadow:0 2px 8px rgba(0,0,0,.32);
-    touch-action:manipulation;transition:transform .12s ease,background .12s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:32px;padding:6px 16px;border-radius:999px;
+    font:800 12px/1 system-ui,sans-serif;letter-spacing:.4px;
+    color:#1e1a18;background:linear-gradient(180deg,#fff4c2,#ffd43b);
+    border:2px solid #1e1a18;
+    box-shadow:0 3px 0 #1e1a18,0 4px 12px rgba(0,0,0,.35);
+    touch-action:manipulation;transition:transform .10s ease,box-shadow .10s ease,filter .12s ease;
   }
-  .v107-rewatch-btn:hover{background:rgba(38,32,44,.86);border-color:rgba(255,212,59,.85);}
-  .v107-rewatch-btn:active{transform:scale(0.96);}
+  .v107-rewatch-btn:hover{filter:brightness(1.05);}
+  .v107-rewatch-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1e1a18;}
   @media(max-height:460px){
     .v107-rewatch-row{margin-top:3px;}
     .v107-rewatch-btn{padding:4px 11px;font-size:10px;}
@@ -2931,7 +2932,7 @@
         <button class="v81-cta-levels" id="btn-select-level" type="button">SELECT LEVEL</button>
       </div>
       <div class="v107-rewatch-row">
-        <button class="v107-rewatch-btn" id="btn-rewatch-intro" type="button">↺ Rewatch Intro</button>
+        <button class="v107-rewatch-btn" id="btn-rewatch-intro" type="button">▶ Rewatch Intro</button>
       </div>
     </div>
 
@@ -2985,9 +2986,7 @@
         </div>
         <button class="play-btn v81-lv-play" id="btn-play-selected" type="button">PLAY &gt;</button>
       </div>
-      <div class="v107-rewatch-row">
-        <button class="v107-rewatch-btn" id="btn-rewatch-intro-levels" type="button">↺ Rewatch Intro</button>
-      </div>
+
     </div>
   </div>
 
@@ -8711,12 +8710,12 @@ class WorldTourUltimateFinal{
       this._solid(0,2,5.6,5.6,0,.85,new THREE.MeshStandardMaterial({color:0xdfd5c5,roughness:.45}));
       addP(ftG,new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,.12,24),new THREE.MeshStandardMaterial({map:this.tex.water,roughness:.12,metalness:.3})),0,.94,0);
       addP(ftG,new THREE.Mesh(new THREE.CylinderGeometry(.38,.52,2.4,14),new THREE.MeshStandardMaterial({color:0xdfd5c5})),0,1.6,0);this.solids.push({x:0,z:2,w:1.05,d:1.05,y0:.85,y1:2.8,prop:'fountainSpire'});
-      // L-shaped villa walls + colonnade arches
+      // Full-height villa exterior walls enclosing all upper windows (matching other 9 levels!)
       this._buildEscapeBackWall(-25.4,25.4,10.0,3.5,-25.5,wallInM,marbleM);
-      addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(.9,8.5,24),wallInM),-25.4,4.25,-14);
+      [-25.4,25.4].forEach(sx=>addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(.9,8.5,43.0),wallInM),sx,4.25,-4.25));
       addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(10.5,2.2,.24),new THREE.MeshStandardMaterial({map:mkSignTex(L.title,L.sub,'#6e2e1a')})),0,7.2,-25.2);
-      // Low stone piazza balustrade walls + CLOSED Villa Entry Double Door & sneaky Mouse Door!
-      [[25.4,0,46,.8,1.8],[-25.4,12,22,.8,1.8]].forEach(([x,z,d,w,h])=>{addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:0xe5d3be})),x,h/2,z);this.solids.push({x,z,w,d,y0:0,y1:h,prop:'balustrade'});});
+      // Low stone piazza balustrade trim along edges + CLOSED Villa Entry Double Door & sneaky Mouse Door!
+      [[24.95,0,42,.5,1.2],[-24.95,0,42,.5,1.2]].forEach(([x,z,d,w,h])=>{addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:0xe5d3be})),x,h/2,z);this.solids.push({x,z,w,d,y0:0,y1:h,prop:'balustrade'});});
       this._buildFramedFacade(-25.4,25.4,17.0,8.2,0,0,4.2,4.4,12.5,1.08,0.98,0x7f3d21,this.tex.awningItaly,'brick',L.wallHex);
       // Courtyard kitchen prep bench & cooktop island with rich props!
       this._addCooktop(4.5,-15.5,4.2,2.2,1.65);
@@ -8757,7 +8756,21 @@ class WorldTourUltimateFinal{
       // Shimmering animated water canal across z: 9.5..17.5!
       const waterM=new THREE.MeshStandardMaterial({map:this.tex.water,color:L.waterCol||0x20a4b8,roughness:.12,metalness:.28,transparent:true,opacity:.92});
       const water=new THREE.Mesh(new THREE.PlaneGeometry(46,8.2),waterM);water.rotation.x=-Math.PI/2;water.position.set(0,-.26,13.5);this.worldG.add(water);
-      this.waterZones.push({minX:-23,maxX:23,minZ:9.6,maxZ:17.4,safeX:0,safeY:0,safeZ:20.2});this.frontWallZ=9.2;
+      this.waterZones.push({minX:-23,maxX:23,minZ:9.6,maxZ:17.4,safeX:0,safeY:0,safeZ:20.2});this.frontWallZ=9.2;this.frontFacadeZ=9.2;
+      {
+        const _cfMinX=L.bounds.minX-.45,_cfMaxX=L.bounds.maxX+.45,_cfW=_cfMaxX-_cfMinX,_cfH=8.5,_archHalf=7.8,_archH=4.2;
+        const _cfM=this._cutMat(this.frontMats,{color:L.wallHex,roughness:.76,side:THREE.DoubleSide});
+        const _cfTrim=this._cutMat(this.frontMats,{color:(FACADE_PALETTES[L.id]||FACADE_PALETTES.paris).trim,roughness:.58,side:THREE.DoubleSide});
+        // Full-width upper facade backing all upper windows, shutters, awnings, balconies & sign!
+        addP(this.frontWallG,new THREE.Mesh(new THREE.BoxGeometry(_cfW,_cfH-_archH,.9),_cfM),(_cfMinX+_cfMaxX)/2,_archH+(_cfH-_archH)/2,9.2);
+        // Solid lower left & right piers flanking the open canal-entry archway
+        const _lpW=(-_archHalf)-_cfMinX,_rpW=_cfMaxX-_archHalf;
+        if(_lpW>0.2){const _cx=(_cfMinX-_archHalf)/2;addP(this.frontWallG,new THREE.Mesh(new THREE.BoxGeometry(_lpW,_archH,.9),_cfM),_cx,_archH/2,9.2);this.solids.push({x:_cx,z:9.2,w:_lpW,d:.9,y0:0,y1:_archH,prop:'frontWall'});}
+        if(_rpW>0.2){const _cx=(_archHalf+_cfMaxX)/2;addP(this.frontWallG,new THREE.Mesh(new THREE.BoxGeometry(_rpW,_archH,.9),_cfM),_cx,_archH/2,9.2);this.solids.push({x:_cx,z:9.2,w:_rpW,d:.9,y0:0,y1:_archH,prop:'frontWall'});}
+        // Clean arch lintel trim band + side jambs framing the canal opening
+        addP(this.frontWallG,new THREE.Mesh(new THREE.BoxGeometry(_archHalf*2+0.6,0.28,1.08),_cfTrim),0,_archH,9.2);
+        [-_archHalf,_archHalf].forEach(jx=>addP(this.frontWallG,new THREE.Mesh(new THREE.BoxGeometry(0.32,_archH,1.06),_cfTrim),jx,_archH/2,9.2));
+      }
       // Drifting / bobbing wooden logs carrying the mouse smoothly across the canal!
       this._addMovingLog(-4.5,15.6,3.8,.62,'x',3.4,1.0,0.0);
       this._addMovingLog(4.5,13.5,3.8,.62,'x',3.4,1.15,2.1);
@@ -9930,14 +9943,13 @@ class WorldTourUltimateFinal{
     const _launchCur=()=>{if(!isFullscreen())enterFullscreen();tryLockLandscape();this.audio.init();if(this.audio.uiClick)this.audio.uiClick();if(this.lvIdx===0&&stGet('wtStorySeen')!=='1')this.openStoryIntro();else this.startWithSwoop();};
     document.getElementById('btn-play').addEventListener('click',_launchCur);
     const _bps=document.getElementById('btn-play-selected');if(_bps)_bps.addEventListener('click',_launchCur);
-    const _rewatchFn=()=>{if(!isFullscreen())enterFullscreen();tryLockLandscape();this.audio.init();if(this.audio.uiClick)this.audio.uiClick();this.openStoryIntro(0);};
+    const _rewatchFn=()=>{if(!isFullscreen())enterFullscreen();tryLockLandscape();this.audio.init();if(this.audio.uiClick)this.audio.uiClick();this.openStoryIntro(0,true);};
     const _rw1=document.getElementById('btn-rewatch-intro');if(_rw1)_rw1.addEventListener('click',_rewatchFn);
-    const _rw2=document.getElementById('btn-rewatch-intro-levels');if(_rw2)_rw2.addEventListener('click',_rewatchFn);
     const _bsl=document.getElementById('btn-select-level');if(_bsl)_bsl.addEventListener('click',()=>{this.audio.init();if(this.audio.uiClick)this.audio.uiClick();this._refreshBadges();this._setTitleScreen('levels');});
     const _bhb=document.getElementById('btn-home-back');if(_bhb)_bhb.addEventListener('click',()=>{this.audio.init();if(this.audio.uiClick)this.audio.uiClick();this._setTitleScreen('logo');});
     const _bCam=document.getElementById('btn-cam');if(_bCam)_bCam.addEventListener('click',()=>{this.camYaw=0;});
     document.getElementById('btn-mute').addEventListener('click',()=>{this.audio.setMuted(!this.audio.muted);this._syncMuteUI();});
-    document.getElementById('btn-story-skip').addEventListener('click',(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.audio.init();this._markStorySeen();this.startWithSwoop();});
+    document.getElementById('btn-story-skip').addEventListener('click',(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.audio.init();this._markStorySeen();if(this._rewatchMode){this._rewatchMode=false;this.showTitle('logo');}else{this.startWithSwoop();}});
     document.getElementById('btn-story-prev').addEventListener('click',(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.audio.init();this.advanceStory(-1);});
     document.getElementById('btn-story-next').addEventListener('click',(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.audio.init();this.advanceStory(1);});
     document.getElementById('story-art-wrap').addEventListener('click',(e)=>{
@@ -10014,8 +10026,9 @@ class WorldTourUltimateFinal{
       }
     }catch(e){}
   }
-  openStoryIntro(idx){
-    if(typeof idx==='number')this.loadLevel(idx);
+  openStoryIntro(idx,isRewatch=false){
+    this._rewatchMode=Boolean(isRewatch);
+    if(typeof idx==='number'&&idx!==this.lvIdx)this.loadLevel(idx);
     this._hideAll();document.body.classList.add('in-menu');this.state='story';this.storyIdx=0;this.audio.mode='menu';
     document.getElementById('hud').classList.add('hidden');
     document.getElementById('story-overlay').classList.remove('hidden');
@@ -10034,7 +10047,7 @@ class WorldTourUltimateFinal{
     const dots=document.getElementById('story-dots');dots.innerHTML='';
     deck.panels.forEach((_,i)=>{const d=document.createElement('div');d.className='story-dot'+(i===this.storyIdx?' active':'');d.addEventListener('click',()=>{this.storyIdx=i;this.renderStoryPanel();this._playStorySfx(i);});dots.appendChild(d);});
     {const _pb=document.getElementById('btn-story-prev');if(_pb){_pb.style.visibility='visible';_pb.disabled=(this.storyIdx===0);}const _sw=document.getElementById('story-art-wrap');if(_sw)_sw.setAttribute('data-first',this.storyIdx===0?'1':'0');}
-    document.getElementById('btn-story-next').textContent=this.storyIdx===deck.panels.length-1?'PLAY >':'NEXT >';
+    document.getElementById('btn-story-next').textContent=this.storyIdx===deck.panels.length-1?(this._rewatchMode?'DONE':'PLAY >'):'NEXT >';
   }
   _syncStorySeenUI(){
     const seen=stGet('wtStorySeen')==='1';
@@ -10048,7 +10061,7 @@ class WorldTourUltimateFinal{
     const L=LEVELS[this.lvIdx],deck=STORY_DECKS[L.id]||STORY_DECKS.paris;
     const next=this.storyIdx+dir;
     if(next<0)return;
-    if(next>=deck.panels.length){this._markStorySeen();this.startWithSwoop();return;}
+    if(next>=deck.panels.length){this._markStorySeen();if(this._rewatchMode){this._rewatchMode=false;this.showTitle('logo');}else{this.startWithSwoop();}return;}
     this.storyIdx=next;this.renderStoryPanel();this._playStorySfx(next);
   }
   _hideAll(){['title-overlay','story-overlay','win-screen','gameover-screen'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('hidden');});}
@@ -11837,26 +11850,28 @@ class WorldTourUltimateFinal{
     else if(this.hasKey){obj.textContent='KEY SWIPED — Unlock the Cheese Vault!';obj.classList.remove('chase');}
     else if(showKf){obj.textContent='Follow the golden arrow to the Key!';obj.classList.remove('chase');}
     else{obj.textContent='Step 1: Swipe the Golden Key!';obj.classList.remove('chase');}
-    // V53: Hide Alcove proximity prompt (within 2.8u)
+    // V109: Always show EXIT HIDING SPOT when hidden (ANY hiding spot OR bonus return pipe!)
     const hpEl=this._el('hide-prompt');
-    if(hpEl&&this.state==='playing'&&!this.inSecretRoom&&this.player&&this.hideSpots&&this.hideSpots.length){
-      let nearH=null,bestD=2.8;
-      for(let i=0;i<this.hideSpots.length;i++){
-        const h=this.hideSpots[i],d=Math.hypot(this.player.pos.x-h.x,this.player.pos.z-h.z);
-        if(d<=bestD){bestD=d;nearH=h;}
-      }
-      if(this.hiddenUnder){
+    if(hpEl&&this.state==='playing'&&!this.inSecretRoom&&this.player){
+      if(this.hiddenUnder||this.hiddenAtPipe){
         hpEl.classList.add('show','is-exit');
         hpEl.classList.remove('cool');
         hpEl.textContent='↩ EXIT HIDING SPOT';
         hpEl.setAttribute('aria-label','Exit Hiding Spot');
-      }else if(nearH){
-        hpEl.classList.add('show');
-        hpEl.classList.remove('cool','is-exit');
-        hpEl.textContent=`HIDE · ${nearH.hidePrompt||'ALCOVE'}`;
-        hpEl.setAttribute('aria-label','Hiding Alcove');
+      }else if(this.hideSpots&&this.hideSpots.length){
+        let nearH=null,bestD=2.8;
+        for(let i=0;i<this.hideSpots.length;i++){
+          const h=this.hideSpots[i],d=Math.hypot(this.player.pos.x-h.x,this.player.pos.z-h.z);
+          if(d<=bestD){bestD=d;nearH=h;}
+        }
+        if(nearH){
+          hpEl.classList.add('show');
+          hpEl.classList.remove('cool','is-exit');
+          hpEl.textContent=`HIDE · ${nearH.hidePrompt||'ALCOVE'}`;
+          hpEl.setAttribute('aria-label','Hiding Alcove');
+        }else{hpEl.classList.remove('show','cool','is-exit');}
       }else{hpEl.classList.remove('show','cool','is-exit');}
-    }else if(hpEl){hpEl.classList.remove('show','cool');}
+    }else if(hpEl){hpEl.classList.remove('show','cool','is-exit');}
     this._drawMinimap();
   }
 
@@ -11915,7 +11930,9 @@ class WorldTourUltimateFinal{
         if(d<bestD){bestD=d;bestH=h;}
       }
     }
-    if(this.hiddenAtPipe&&this.secretEntrance){
+    const _wasAtPipe=Boolean(this.hiddenAtPipe);
+    let _doPopJump=false;
+    if(_wasAtPipe&&this.secretEntrance){
       const ep=this.secretEntrance,rad=1.65;
       const dirs=[[1,0],[0,1],[0,-1],[-1,0],[0.71,0.71],[0.71,-0.71],[-0.71,0.71],[-0.71,-0.71]];
       let picked=null;
@@ -11929,13 +11946,13 @@ class WorldTourUltimateFinal{
       }
       if(picked){ex=picked[0];ez=picked[1];yaw=picked[2];}
       else{ex=ep.x+1.55;ez=ep.z;yaw=Math.PI/2;}
-      p.vel.set(Math.sin(yaw)*3.4,6.8,Math.cos(yaw)*3.4);p.grounded=false;p.sq=1.25;
-      if(this.audio&&this.audio.jump)this.audio.jump();
+      _doPopJump=true;
       this.hiddenAtPipe=false;
     }else if(bestH){
       const nx=Math.sin(bestH.rotY||0),nz=Math.cos(bestH.rotY||0);
       const step=(bestH.r||1.1)+1.05;
       ex=bestH.x+nx*step;ez=bestH.z+nz*step;yaw=Math.atan2(nx,nz);
+      _doPopJump=true;
     }else if(this.tables){
       let bestT=null,td=2.6;
       for(let i=0;i<this.tables.length;i++){
@@ -11946,13 +11963,21 @@ class WorldTourUltimateFinal{
         const dx=p.pos.x-bestT.x,dz=p.pos.z-bestT.z,dm=Math.hypot(dx,dz)||1;
         const step=(bestT.r||1.1)+0.95;
         ex=bestT.x+(dx/dm)*step;ez=bestT.z+(dz/dm)*step;yaw=Math.atan2(dx,dz);
+        _doPopJump=true;
       }
     }
     if(b){ex=clamp(ex,b.minX+0.55,b.maxX-0.55);ez=clamp(ez,b.minZ+0.55,Math.min(b.maxZ-0.55,maxInZ));}
     const fy=this._getSurfaceFloorY?this._getSurfaceFloorY(ex,ez):0;
-    p.pos.set(ex,fy+0.02,ez);p.vel.set(0,0,0);p.yaw=yaw;
-    this.hiddenUnder=false;this._activeHideSpot=null;this._exitHideLockT=0.85;this._hideGraceT=1.8;this.tMove.x=0;this.tMove.z=0;this.keys['Space']=false;this.keys['ShiftLeft']=false;this._syncHideControlLock();
-    if(this.mouseV&&this.mouseV.root){this.mouseV.root.position.set(ex,fy+0.02,ez);this.mouseV.root.rotation.y=yaw;}
+    p.pos.set(ex,fy+(_doPopJump?0.22:0.02),ez);p.yaw=yaw;
+    if(_doPopJump){
+      p.vel.set(Math.sin(yaw)*3.6,7.2,Math.cos(yaw)*3.6);p.grounded=false;p.sq=1.28;
+      if(this.audio&&this.audio.jump)try{this.audio.jump();}catch(e){}
+      if(this.pt)this.pt.spawn(new THREE.Vector3(ex,fy+0.3,ez),0x38d9a9,10,{sp:3.0,up:3.4,life:.48});
+    }else{
+      p.vel.set(0,0,0);
+    }
+    this.hiddenUnder=false;this.hiddenAtPipe=false;this._activeHideSpot=null;this._exitHideLockT=0.85;this._hideGraceT=1.8;this.tMove.x=0;this.tMove.z=0;this.keys['Space']=false;this.keys['ShiftLeft']=false;this._syncHideControlLock();
+    if(this.mouseV&&this.mouseV.root){this.mouseV.root.position.set(ex,p.pos.y,ez);this.mouseV.root.rotation.y=yaw;}
     this._resetPlayerVisibility();
     if(this.audio&&this.audio.bushRustle)try{this.audio.bushRustle();}catch(e){}
     else if(this.audio&&this.audio.uiClick)try{this.audio.uiClick();}catch(e){}
@@ -12018,30 +12043,15 @@ class WorldTourUltimateFinal{
             this._secretPipeUsed=true;
             const safe=this.secretExitSafe||this.secretEntrance||{x:0,z:12};
             this._enforceSecretExitKeepOut(safe,3.6);
-            // Spawn cleanly OUTSIDE the pipe on open floor (never hidden inside it!)
-            const seR=(this.secretEntrance&&this.secretEntrance.r)||1.25;
-            const outR=seR+1.85;
-            let ex=safe.x,ez=safe.z+outR;
-            const L0=LEVELS[this.lvIdx],b0=L0.bounds;
-            const _dirs=[[1,0],[-1,0],[0,1],[0,-1],[0.707,0.707],[-0.707,0.707],[0.707,-0.707],[-0.707,-0.707]];
-            for(let di=0;di<_dirs.length;di++){
-              const tx=safe.x+_dirs[di][0]*outR,tz=safe.z+_dirs[di][1]*outR;
-              if(tx>b0.minX+1.0&&tx<b0.maxX-1.0&&tz>b0.minZ+1.0&&tz<b0.maxZ-1.0&&(!this._npcBlockedAt||!this._npcBlockedAt(tx,tz,0.45))){
-                ex=tx;ez=tz;break;
-              }
-            }
-            const fy=this._getSurfaceFloorY(ex,ez);
-            const _jdx=ex-safe.x,_jdz=ez-safe.z,_jd=Math.hypot(_jdx,_jdz)||1;
-            this.player.pos.set(ex,fy+0.25,ez);
-            this.player.vel.set((_jdx/_jd)*3.6,7.2,(_jdz/_jd)*3.6);
-            this.player.grounded=false;this.player.sq=1.28;
-            this.player.yaw=Math.atan2(_jdx,_jdz);
-            if(this.audio&&this.audio.jump)this.audio.jump();
-            if(this.pt)this.pt.spawn(new THREE.Vector3(ex,fy+0.3,ez),0x38d9a9,10,{sp:3.0,up:3.4,life:.48});
-            this.player.inv=Math.max(this.player.inv||0,2.0);this.player.invulnT=Math.max(this.player.invulnT||0,2.0);
-            this.hiddenUnder=false;this.hiddenAtPipe=false;
+            // V109: Wait calmly inside the return pipe with EXIT HIDING SPOT shown — NO auto-jump & NO auto-re-enter!
+            const fy=this._getSurfaceFloorY(safe.x,safe.z);
+            this.player.pos.set(safe.x,fy+0.02,safe.z);
+            this.player.vel.set(0,0,0);
+            this.player.grounded=true;
+            this.player.inv=Math.max(this.player.inv||0,2.5);this.player.invulnT=Math.max(this.player.invulnT||0,2.5);
+            this.hiddenUnder=true;this.hiddenAtPipe=true;
             const _ppEx=document.getElementById('pipe-prompt');if(_ppEx)_ppEx.classList.remove('show');
-            const _hpEx=document.getElementById('hide-prompt');if(_hpEx)_hpEx.classList.remove('show');
+            const _hpEx=document.getElementById('hide-prompt');if(_hpEx){_hpEx.classList.add('show','is-exit');_hpEx.classList.remove('cool');_hpEx.textContent='↩ EXIT HIDING SPOT';_hpEx.setAttribute('aria-label','Exit Hiding Spot');}
             if(this.secretEntrance&&this.secretEntrance.glint)this.secretEntrance.glint.visible=false;
           }
         }
@@ -12050,7 +12060,7 @@ class WorldTourUltimateFinal{
           this._pipeCut=null;
           this.state='playing';
           document.body.classList.remove('in-cinematic');
-          if(this._showToast)this._showToast(pc.dir==='in'?'SECRET BASEMENT! Grab the glowing Diamond!':'Back from the basement — keep running!');
+          if(this._showToast)this._showToast(pc.dir==='in'?'SECRET BASEMENT! Grab the glowing Diamond!':'Back in the pipe — tap EXIT HIDING SPOT to hop out!');
         }
       }
       this._updCam(dt);
@@ -13244,7 +13254,7 @@ class WorldTourUltimateFinal{
     if(this._exitHideLockT>0)this._exitHideLockT=Math.max(0,this._exitHideLockT-dt);
     if(this._hideGraceT>0)this._hideGraceT=Math.max(0,this._hideGraceT-dt);
     // V97: When already nestled inside an alcove hideout, skip collider push-out so mouse stays INSIDE!
-    if(!(this.hiddenUnder&&!this.hiddenAtPipe&&this._activeHideSpot)){
+    if(!this.hiddenAtPipe&&!(this.hiddenUnder&&!this.hiddenAtPipe&&this._activeHideSpot)){
       this._physicsMove(p.pos,p.vel,.17,dt,true);
       if(!this.inSecretRoom){const _cb=LEVELS[this.lvIdx]&&LEVELS[this.lvIdx].bounds;if(_cb){p.pos.x=clamp(p.pos.x,_cb.minX+0.35,_cb.maxX-0.35);p.pos.z=clamp(p.pos.z,_cb.minZ+0.35,_cb.maxZ-0.35);}}
     }
@@ -13256,7 +13266,7 @@ class WorldTourUltimateFinal{
         if(Math.hypot(p.pos.x-_h.x,p.pos.z-_h.z)<_h.r){_nearHS=_h;break;}
       }
     }
-    const inHideSpot=Boolean(_nearHS||(this.hiddenUnder&&!this.hiddenAtPipe&&this._activeHideSpot));
+    const inHideSpot=Boolean(this.hiddenAtPipe||_nearHS||(this.hiddenUnder&&!this.hiddenAtPipe&&this._activeHideSpot));
     if(!this.hiddenAtPipe&&inHideSpot){
       const _hs=this._activeHideSpot||_nearHS;
       if(_hs){
