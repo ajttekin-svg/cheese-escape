@@ -451,7 +451,7 @@
     .story-btn{padding:4px 12px!important;font-size:11px!important;}
   }
 
-  /* === V29 SNEAK & LURE FEEDBACK POLISH === */
+  /* === V116 LURE FEEDBACK POLISH === */
   #ability-toast{
     position:fixed;top:max(54px,calc(env(safe-area-inset-top,0px) + 46px));left:50%;
     transform:translate(-50%,-8px) scale(.92);opacity:0;pointer-events:none;z-index:26;
@@ -1113,13 +1113,14 @@
     right:max(18px,env(safe-area-inset-right,0px));
     z-index:25;
     pointer-events:none;
-    display:inline-flex;align-items:center;gap:6px;
-    padding:2px 7px;border-radius:999px;
-    background:rgba(12,16,24,0.44);
-    border:1px solid rgba(255,255,255,0.20);
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    padding:2px 6px;border-radius:999px;
+    background:rgba(12,16,24,0.72);
+    border:1px solid rgba(255,255,255,0.28);
     backdrop-filter:blur(3px);
-    font:800 8.5px/1.2 sans-serif;color:#f1f3f5;letter-spacing:.15px;
+    font:800 7.6px/1.2 sans-serif;color:#f8f9fa;letter-spacing:.05px;
     white-space:nowrap;
+    box-sizing:border-box;
   }
   #minimap-legend .ml-chef{color:#ff4d4f;}
   #minimap-legend .ml-clean{color:#d070f5;}
@@ -1236,26 +1237,36 @@
   }
   #minimap-legend .ml-chef{
     width:7px!important;height:7px!important;border-radius:50%!important;
-    background:#ff4d4f!important;border:1px solid #fff!important;
+    background:#d62828!important;border:1.2px solid #fff!important;
   }
   #minimap-legend .ml-clean{
-    width:7px!important;height:7px!important;border-radius:1.5px!important;
-    background:#d070f5!important;border:1px solid #fff!important;
+    width:7px!important;height:7px!important;border-radius:1px!important;
+    background:#9b5de5!important;border:1.2px solid #fff!important;
   }
   #minimap-legend .ml-pizza{
-    width:6px!important;height:6px!important;border-radius:0.5px!important;
-    background:#ff922b!important;border:1px solid #fff!important;
-    transform:rotate(45deg)!important;
-    margin:0 3px 0 1px!important;
+    width:8px!important;height:8px!important;border-radius:0!important;
+    background:#ff6b6b!important;border:none!important;
+    clip-path:polygon(0% 0%,100% 0%,50% 100%)!important;
+    border-top:2px solid #f4a261!important;
+    transform:none!important;
+    filter:drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000)!important;
+    margin:0 1px 0 0!important;
+  }
+  #minimap-legend .ml-star{
+    width:8.5px!important;height:8.5px!important;border-radius:0!important;
+    background:#ffd43b!important;border:none!important;
+    clip-path:polygon(50% 0%,62% 36%,100% 36%,69% 58%,80% 96%,50% 72%,20% 96%,31% 58%,0% 36%,38% 36%)!important;
+    filter:drop-shadow(0 0 0.7px #2b1a00) drop-shadow(0 0 0.7px #2b1a00)!important;
+    margin:0 1px 0 0!important;
   }
   #minimap-legend .ml-crumb{
     width:5px!important;height:5px!important;border-radius:50%!important;
-    background:#fff3bf!important;border:0.5px solid rgba(0,0,0,0.4)!important;
+    background:#fff3bf!important;border:0.8px solid rgba(0,0,0,0.65)!important;
   }
   #minimap-legend .ml-hole{
     width:7px!important;height:7px!important;border-radius:4px 4px 1px 1px!important;
     background:#141820!important;border:1.5px solid #63e6be!important;
-    box-shadow:0 0 0 0.5px rgba(0,0,0,0.6)!important;
+    box-shadow:0 0 0 0.5px rgba(0,0,0,0.75)!important;
   }
 
   /* === V64: Subtle Storyboard Crossfade & Ken Burns micro-drift === */
@@ -2792,9 +2803,9 @@
     display:inline-flex!important;
     align-items:center!important;
     justify-content:space-between!important;
-    gap:2.5px!important;
-    padding:2px 5px!important;
-    font-size:7.3px!important;
+    gap:2px!important;
+    padding:2px 4px!important;
+    font-size:6.8px!important;
     line-height:1.15!important;
     letter-spacing:0!important;
     white-space:nowrap!important;
@@ -2871,15 +2882,15 @@
     box-sizing:border-box!important;
     flex:0 0 auto!important;
   }
-  .mg-vault{background:#ffd43b!important;border:1px solid #1f1600!important;border-radius:2px!important;transform:rotate(45deg)!important;}
-  .mg-mini{background:#ff922b!important;border:1px solid #1f1600!important;border-radius:1px!important;transform:rotate(45deg) scale(.86)!important;}
-  .mg-crumb{background:#fff3bf!important;border:1px solid #1f1600!important;border-radius:50%!important;}
-  .mg-star{background:#ffe066!important;clip-path:polygon(50% 0%,62% 36%,100% 36%,69% 58%,80% 96%,50% 72%,20% 96%,31% 58%,0% 36%,38% 36%)!important;}
-  .mg-key{background:#ffe066!important;border:1.2px solid #5c3c00!important;border-radius:1px!important;transform:rotate(45deg)!important;}
+  .mg-vault{width:9px!important;height:9px!important;background:#ffd43b!important;border:none!important;border-radius:0!important;transform:none!important;clip-path:polygon(50% 0%,100% 100%,0% 100%)!important;filter:drop-shadow(0 0 0.7px #1f1600)!important;}
+  .mg-mini{width:9px!important;height:9px!important;background:#ff6b6b!important;border:none!important;border-top:2px solid #f4a261!important;border-radius:0!important;transform:none!important;clip-path:polygon(0% 0%,100% 0%,50% 100%)!important;filter:drop-shadow(0 0 0.7px #1a0d00)!important;}
+  .mg-crumb{width:6px!important;height:6px!important;background:#fff3bf!important;border:1px solid #1f1600!important;border-radius:50%!important;}
+  .mg-star{width:10px!important;height:10px!important;background:#ffd43b!important;border:none!important;clip-path:polygon(50% 0%,62% 36%,100% 36%,69% 58%,80% 96%,50% 72%,20% 96%,31% 58%,0% 36%,38% 36%)!important;filter:drop-shadow(0 0 0.8px #2b1a00)!important;}
+  .mg-key{width:9px!important;height:9px!important;background:#ffe066!important;border:none!important;border-radius:0!important;transform:none!important;clip-path:polygon(35% 0%,65% 0%,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0% 65%,0% 35%,35% 35%)!important;filter:drop-shadow(0 0 0.7px #1f1600)!important;}
   .mg-hole{background:#141820!important;border:1.5px solid #63e6be!important;border-radius:50% 50% 1px 1px!important;}
-  .mg-chef{background:#e03131!important;border:1.2px solid #fff!important;border-radius:50%!important;}
-  .mg-clean{background:#cc5de8!important;border:1.2px solid #fff!important;border-radius:1px!important;}
-  .mg-staff{background:#ff874d!important;border:1.1px solid #fff!important;border-radius:50%!important;}
+  .mg-chef{background:#d62828!important;border:1.2px solid #fff!important;border-radius:50%!important;}
+  .mg-clean{background:#9b5de5!important;border:1.2px solid #fff!important;border-radius:1px!important;}
+  .mg-staff{background:#ff874d!important;border:none!important;border-radius:0!important;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)!important;filter:drop-shadow(0 0 0.7px #fff)!important;}
   @media(max-height:430px){
     .v81-levels-stage{gap:4px!important;overflow-y:auto!important;padding:1px 0 2px!important;}
     .v81-grid-5x2{max-height:152px!important;}
@@ -2889,6 +2900,58 @@
     .v113-mg-bonuses{font-size:7.2px!important;gap:1.5px 6px!important;}
     .mg-ico{width:6.5px!important;height:6.5px!important;}
   }
+
+  /* === V115: PC-ONLY Controls Overlay & Toggle Buttons (HIDDEN on mobile/touch!) === */
+  .pc-only-btn{display:none!important;}
+  @media (hover: hover) and (pointer: fine){
+    body.is-pc-desktop .pc-only-btn{display:inline-flex!important;}
+  }
+  @media (hover: none), (pointer: coarse){
+    .pc-only-btn,#pc-controls-modal{display:none!important;}
+  }
+  #pc-controls-modal{
+    position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+    background:rgba(12,15,24,0.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    padding:16px;pointer-events:auto;
+  }
+  #pc-controls-modal.show{display:flex;}
+  .pc-ctrl-card{
+    width:min(540px,92vw);max-height:88vh;overflow-y:auto;
+    background:linear-gradient(165deg,rgba(26,31,46,0.98),rgba(17,20,31,0.98));
+    border:1.5px solid rgba(255,212,59,0.55);border-radius:16px;
+    box-shadow:0 20px 54px rgba(0,0,0,0.55);padding:18px 22px 16px;color:#f8f9fa;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  .pc-ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+  .pc-ctrl-title{font-size:18px;font-weight:800;letter-spacing:.4px;color:#ffd43b;}
+  .pc-ctrl-sub{font-size:12px;color:#b8c0d4;margin-top:2px;}
+  .pc-ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:10px 0 14px;}
+  .pc-ctrl-row{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);
+    border-radius:9px;padding:7px 10px;font-size:12.5px;
+  }
+  .pc-ctrl-lbl{color:#e9ecef;font-weight:600;white-space:nowrap;}
+  .pc-ctrl-keys{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+  .pc-kbd{
+    display:inline-block;padding:2px 6px;border-radius:5px;
+    background:#2b3248;border:1px solid rgba(255,255,255,0.22);border-bottom-width:2px;
+    color:#fff3bf;font-size:11px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    line-height:1.2;
+  }
+  .pc-ctrl-note{font-size:11px;color:#9aa6c1;line-height:1.35;margin-bottom:12px;}
+  .pc-ctrl-actions{display:flex;justify-content:flex-end;gap:8px;}
+  .pc-ctrl-ok{
+    padding:8px 18px;border-radius:999px;border:none;cursor:pointer;
+    background:linear-gradient(180deg,#ffe066,#f59f00);color:#1f1600;
+    font-weight:800;font-size:13px;letter-spacing:.3px;box-shadow:0 4px 12px rgba(245,159,0,0.35);
+  }
+  .pc-ctrl-ok:hover{filter:brightness(1.06);}
+  .pc-ctrl-close{
+    background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.18);
+    color:#f1f3f5;border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:15px;font-weight:700;
+  }
+  .pc-ctrl-close:hover{background:rgba(255,255,255,0.18);}
 </style>
 </head>
 <body class="in-menu">
@@ -2905,7 +2968,7 @@
     <span class="cb-mult" id="combo-bar-mult">×2</span>
   </div>
 <div id="ability-toast" aria-live="polite"></div>
-<div id="ability-legend">LURE: Distract (E)</div>
+<div id="ability-legend">LURE: Distract (F)</div>
 <div id="pipe-fade" aria-hidden="true"><div id="pipe-fade-title">SECRET BASEMENT</div></div>
 <div id="pipe-prompt" aria-live="polite">↓ PIPE</div>
 <button type="button" id="hide-prompt" aria-live="polite">HIDE</button>
@@ -2963,7 +3026,7 @@
   <canvas id="minimap-canvas" width="168" height="92"></canvas>
   <span id="minimap-pill" aria-hidden="true">🗺</span>
 </div>
-<div id="minimap-legend" aria-hidden="true"><span class="ml-item"><span class="ml-ico ml-chef"></span>Chef</span><span class="ml-item"><span class="ml-ico ml-clean"></span>Cleaner</span><span class="ml-item"><span class="ml-ico ml-hole"></span>Hole</span><span class="ml-item"><span class="ml-ico ml-pizza"></span>Cheese</span></div>
+<div id="minimap-legend" aria-hidden="true"><span class="ml-item"><span class="ml-ico ml-chef"></span>Chef</span><span class="ml-item"><span class="ml-ico ml-clean"></span>Cleaner</span><span class="ml-item"><span class="ml-ico ml-hole"></span>Hole</span><span class="ml-item"><span class="ml-ico ml-pizza"></span>Pizza</span><span class="ml-item"><span class="ml-ico ml-star"></span>Star</span></div>
 
   <!-- === 4-PANEL WOBBLY SLAPSTICK COMIC INTRO (TEXT-FREE!) === -->
   <div id="story-overlay" class="hidden" role="dialog" aria-label="Level Story Intro">
@@ -2995,14 +3058,15 @@
       <div class="pill">
         <span class="stealth-dot off" id="st-dot" title="Hiding / Under Table Cover"></span><span class="shift-pill" id="hud-shift">☀️ Lunch</span><span class="shift-pill" id="hud-zone" style="background:rgba(56,217,169,.16);border-color:rgba(56,217,169,.5);color:#d3f9ec">Zone 1/3</span>
         <span class="hearts" id="hud-hearts">❤️❤️</span>
-        <span class="stat">🥐 <span class="num" id="hud-crumbs">0/0</span></span>
-        <span class="stat">🧀 <span class="num" id="hud-mini">0/0</span></span>
-        <span class="stat">⭐ <span class="num" id="hud-stars">0/0</span></span>
-        <span class="stat">🔑 <span class="num" id="hud-key">0/1</span></span>
+        <span class="stat" title="Crumbs (+50 each · All = +500 &amp; Zoom Boost)">🥐 <span class="num" id="hud-crumbs">0/0</span></span>
+        <span class="stat" title="Pizza Slices (+150 each · All = +750 &amp; +1 Heart)">🍕 <span class="num" id="hud-mini">0/0</span></span>
+        <span class="stat" title="Bonus Stars (+300 gem pickups)">⭐ <span class="num" id="hud-stars">0/0</span></span>
+        <span class="stat" title="Golden Key (unlocks Vault)">🔑 <span class="num" id="hud-key">0/1</span></span>
         <span class="stat">⏱ <span class="num" id="hud-time">0.0s</span></span>
         <span class="stat score-pill">🏆 <span class="num" id="hud-score">0</span></span>
       </div>
       <div style="display:flex;gap:6px;pointer-events:auto">
+        <button class="btn-icon pc-only-btn" id="btn-hud-controls" type="button" title="PC Controls (?)" aria-label="PC Controls">?</button>
         <button class="btn-icon" id="btn-mute" title="Mute / Unmute (M)">🔊</button>
         <button class="btn-icon fs-btn" id="btn-fs" title="Enter Fullscreen" aria-label="Toggle Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M15 4h4a1 1 0 0 1 1 1v4"/><path d="M20 15v4a1 1 0 0 1-1 1h-4"/><path d="M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
         <button class="btn-icon" id="btn-home" title="World Tour Menu">🏠</button>
@@ -3025,6 +3089,7 @@
       <div class="home-pills home-topbar-right">
         <button type="button" class="v95-code-btn" id="btn-home-code" title="Enter Unlock Code" aria-label="Enter Unlock Code">🔑 CODE</button>
         <button class="btn-icon" id="btn-home-wardrobe" title="Mouse Wardrobe" aria-label="Wardrobe" style="border-radius:999px;font-size:15px;">🎩</button>
+        <button class="btn-icon pc-only-btn" id="btn-home-controls" type="button" title="PC Controls (?)" aria-label="PC Controls" style="border-radius:999px;font-size:14px;font-weight:800;">?</button>
         <button class="btn-icon" id="btn-home-mute" title="Mute / Unmute (M)" style="border-radius:999px;font-size:15px;">🔊</button>
         <button class="btn-icon fs-btn" id="btn-home-fs" title="Enter Fullscreen" aria-label="Toggle Fullscreen" style="border-radius:999px;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M15 4h4a1 1 0 0 1 1 1v4"/><path d="M20 15v4a1 1 0 0 1-1 1h-4"/><path d="M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
       </div>
@@ -3097,7 +3162,7 @@
       <div class="v113-map-guide" aria-label="Map Legend and Rewards">
         <div class="v113-mg-row">
           <span class="v113-mg-chip"><i class="mg-ico mg-vault"></i>Vault Cheese <b>+1,000</b></span>
-          <span class="v113-mg-chip"><i class="mg-ico mg-mini"></i>Mini Cheese <b>+150</b></span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-mini"></i>Pizza Slice <b>+150</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-crumb"></i>Crumb <b>+50</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-star"></i>Star <b>+300</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-key"></i>Key <b>+500</b></span>
@@ -3109,7 +3174,7 @@
         <div class="v113-mg-row v113-mg-bonuses">
           <span>🔓 Vault <b>+400</b></span>
           <span>🥐 All Crumbs <b>+500 &amp; Zoom</b></span>
-          <span>🧀 All Mini <b>+750 &amp; +1♥</b></span>
+          <span>🍕 All Pizza <b>+750 &amp; +1♥</b></span>
           <span>🏆 Both 100% <b>+1,000</b></span>
           <span>⏱ Time <b>+20/s</b></span>
           <span>♥ No Hits <b>+500</b></span>
@@ -3148,7 +3213,7 @@
         <img id="gameover-art" src="data:image/jpeg;base64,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" alt="Mouse caught hugging Swiss cheese"/>
       </div>
       <h2>CAUGHT!</h2>
-      <p>Nabbed by the apron brigade! Shake off the flour and sneak back in.</p>
+      <p>Nabbed by the apron brigade! Duck into hiding spots to stay unseen and try again.</p>
       <div class="btn-row">
         <button class="btn-sec" id="btn-go-menu">HOME</button>
         <button class="btn-pri" id="btn-go-retry">TRY AGAIN</button>
@@ -3163,7 +3228,7 @@
   <div id="touch-ui">
     <div class="tpad" id="tpad"><div class="tknob" id="tknob"></div></div>
     <div class="tbtns">
-      <button class="tbtn sub" id="t-lure" title="LURE (E / F): Toss crumb to distract chefs">LURE</button>
+      <button class="tbtn sub" id="t-lure" title="LURE (F): Toss crumb to distract chefs">LURE</button>
       <button class="tbtn" id="t-dash">DASH</button>
       <button class="tbtn" id="t-jump">JUMP</button>
     </div>
@@ -3801,7 +3866,7 @@ const STORY_DECKS = {
   paris:     { badge: 'PARIS · LE PETIT BISTRO',     sky: ['#233e70','#5b93d6','#ffe3b5'], accent: '#c92a38', wall: '#f6ead5', chefCol: '#2e6f40', panels: [
     {title:'1 / 5 · Uh Oh!', text:"I was just tasting the cheese. A little nibble turned into a big bite... and now I'm stuck!"},
     {title:'2 / 5 · Run For It!', text:'The chef got super mad and waved his big spoon. Time to zoom out of here!'},
-    {title:'3 / 5 · Sneaky Plan!', text:"Hey, a tiny mouse door! I bet the chef won't even see me sneak back in."},
+    {title:'3 / 5 · Clever Plan!', text:"Hey, a tiny mouse door! I'll slip inside and use hiding spots to stay out of sight!"},
     {title:'4 / 5 · Wait... Really?', text:'He locked up the cheese, then left the key right next to it. Thanks, boss!'},
     {title:'5 / 5 · Cheese Time!', text:'Grab the cheese and run like crazy! Best snack ever!'}
   ]},
@@ -4098,16 +4163,14 @@ class Sound{
     const k=surf==='water'?'pink':surf==='stone'?'brown':'pink';
     this.noise(surf==='water'?.065:.034,surf==='water'?.024:.016,f,0,k,'foley',1.4);
   }
-  stepFoot(surf,spd,dt,sneak=false){
+  stepFoot(surf,spd,dt){
     this._stepCd-=dt;
     if(spd>1.2&&this._stepCd<=0){
-      this._stepCd=sneak?Math.max(0.28,0.48-spd*0.015):Math.max(0.16,0.34-spd*0.015);
+      this._stepCd=Math.max(0.16,0.34-spd*0.015);
       const f=surf==='water'?1280:surf==='metal'?1880:surf==='stone'?960:surf==='grass'?1620:680;
-      this.noise(sneak?.024:(surf==='water'?.06:.032),sneak?.007:(surf==='water'?.022:.016),sneak?f*0.76:f,0,surf==='stone'?'brown':'pink','foley',1.3);
+      this.noise(surf==='water'?.06:.032,surf==='water'?.022:.016,f,0,surf==='stone'?'brown':'pink','foley',1.3);
     }
   }
-  sneakOn(){this.noise(.10,.024,980,0,'brown','foley');this.tone(340,210,.11,'sine',.045,.01,false,'foley');}
-  sneakOff(){this.tone(240,420,.10,'triangle',.042,0,false,'foley');}
   lureThrow(){this.tone(320,660,.08,'sine',.048,0,false,'sfx');this.noise(.11,.032,1450,0,'pink','foley');}
   lureBounce(){this.tone(1140*this._jit(0.05),1520,.06,'triangle',.058,0,false,'foley');this.tone(1480,980,.085,'sine',.042,.04,true,'foley');}
   lureHeard(){this.tone(520,690,.09,'sine',.058,0,false,'sfx');this.tone(690,980,.13,'triangle',.062,.08,true,'sfx');}
@@ -6303,8 +6366,116 @@ class WorldTourUltimateFinal{
     }else if(this.tod==='dinner'){
       const _dnPts=_isCanal?[[-5.0,.6,7.2],[5.0,.6,6.8]]:[[-5.0,.6,9.2],[5.0,.6,8.4]];
       _dnPts.forEach(([x,y,z])=>{this._addColl('star',x,y,z);const c=this.colls[this.colls.length-1];if(c)this.shiftColls.push(c);});
+      if(this._enforceStarSeparation)this._enforceStarSeparation();
     }
   }
+  _enforceStarSeparation(){
+    // V119: Guarantee EVERY star collectible is >= 3.2u horizontally from Key, Signature Cheese, Vault,
+    // Mouse Holes, and other pickups so zero stars ever overlap an objective icon on the mini-map or in 3D.
+    if(!this.colls||!this.colls.length)return;
+    const L=LEVELS[this.lvIdx];
+    const minSep=3.25;
+    const minPickupSep=2.45;
+    const maxZ=(this._getFrontWallZ?this._getFrontWallZ():14)-1.5;
+    const minZ=-22.5,minX=-21.0,maxX=21.0;
+    const hardAnchors=[];
+    if(this.keyPos)hardAnchors.push({x:this.keyPos.x,z:this.keyPos.z,r:minSep});
+    if(this.cheesePos)hardAnchors.push({x:this.cheesePos.x,z:this.cheesePos.z,r:minSep});
+    if(this.vaultPos)hardAnchors.push({x:this.vaultPos.x,z:this.vaultPos.z,r:minSep});
+    if(this.mouseTunnels)for(const mt of this.mouseTunnels)hardAnchors.push({x:mt.x,z:mt.z,r:minSep});
+    if(L&&L.escapeWin)hardAnchors.push({x:L.escapeWin[0],z:L.escapeWin[2],r:minSep});
+
+    const inWater=(x,z)=>{
+      if(!this.waterZones)return false;
+      for(const wz of this.waterZones){
+        if(x>wz.minX-0.3&&x<wz.maxX+0.3&&z>wz.minZ-0.3&&z<wz.maxZ+0.3)return true;
+      }
+      return false;
+    };
+    const isBlocked=(x,z)=>{
+      if(x<minX||x>maxX||z<minZ||z>maxZ)return true;
+      if(inWater(x,z))return true;
+      if(this.solids){
+        for(const s of this.solids){
+          if(s.disabled||s.isTableTop)continue;
+          if(L&&L.id==='japan'&&s.w>=20&&s.d>=12&&s.y1<=0.9)continue;
+          if(s.y1>0.95&&Math.abs(x-s.x)<s.w/2+0.55&&Math.abs(z-s.z)<s.d/2+0.55)return true;
+        }
+      }
+      return false;
+    };
+    const minDistToAnchors=(x,z,skipObj)=>{
+      let md=999;
+      for(const a of hardAnchors){const d=Math.hypot(x-a.x,z-a.z);if(d<md)md=d;}
+      for(const o of this.colls){
+        if(o===skipObj||o.got)continue;
+        if(o.type==='star'||o.type==='mini'){
+          const d=Math.hypot(x-o.x,z-o.z);
+          if(d<md)md=d;
+        }
+      }
+      return md;
+    };
+    const satisfiesHard=(x,z)=>{
+      for(const a of hardAnchors)if(Math.hypot(x-a.x,z-a.z)<a.r)return false;
+      return true;
+    };
+    const satisfiesAll=(x,z,skipObj)=>{
+      if(!satisfiesHard(x,z))return false;
+      for(const o of this.colls){
+        if(o===skipObj||o.got)continue;
+        if(o.type==='star'||o.type==='mini'){
+          if(Math.hypot(x-o.x,z-o.z)<minPickupSep)return false;
+        }
+      }
+      return true;
+    };
+
+    for(const c of this.colls){
+      if(c.type!=='star')continue;
+      if(satisfiesAll(c.x,c.z,c)&&!inWater(c.x,c.z)&&c.z<=maxZ)continue;
+      let bestX=c.x,bestZ=c.z,found=false;
+      for(let r=3.4;r<=16.0&&!found;r+=0.65){
+        const steps=Math.max(12,Math.round(r*4));
+        for(let k=0;k<steps;k++){
+          const ang=(k/steps)*Math.PI*2;
+          const cx=c.x+Math.cos(ang)*r,cz=c.z+Math.sin(ang)*r;
+          if(!isBlocked(cx,cz)&&satisfiesAll(cx,cz,c)){
+            bestX=cx;bestZ=cz;found=true;break;
+          }
+        }
+      }
+      if(!found){
+        for(let r=3.4;r<=22.0&&!found;r+=0.75){
+          const steps=Math.max(16,Math.round(r*4));
+          for(let k=0;k<steps;k++){
+            const ang=(k/steps)*Math.PI*2;
+            const cx=c.x+Math.cos(ang)*r,cz=c.z+Math.sin(ang)*r;
+            if(!isBlocked(cx,cz)&&satisfiesHard(cx,cz)){
+              bestX=cx;bestZ=cz;found=true;break;
+            }
+          }
+        }
+      }
+      if(!found){
+        let bestScore=-1;
+        for(let gx=-19;gx<=19;gx+=2.0){
+          for(let gz=-20;gz<=maxZ;gz+=2.0){
+            if(inWater(gx,gz))continue;
+            const d=minDistToAnchors(gx,gz,c);
+            if(d>bestScore){bestScore=d;bestX=gx;bestZ=gz;}
+          }
+        }
+      }
+      c.x=bestX;c.z=bestZ;
+      const fy=this._getSurfaceFloorY?this._getSurfaceFloorY(bestX,bestZ):0;
+      c.fy=fy;c.y=fy+0.62;
+      if(c.m)c.m.position.set(c.x,c.y,c.z);
+      if(c.halo)c.halo.position.set(c.x,fy+0.04,c.z);
+      if(c.glint)c.glint.position.set(c.x,c.y+0.42,c.z);
+    }
+  }
+
   randomizeShift(){const pool=['breakfast','lunch','dinner'];const pick=pool[Math.floor(Math.random()*pool.length)];this.applyTimeOfDay(pick);return pick;}
 
   _addTallWindow(x,y,z,w=2.4,h=3.6,ry=0){
@@ -6801,15 +6972,6 @@ class WorldTourUltimateFinal{
   // V94: Random Critics' Reviews removed from win screen.
   _ensureAbilityRings(){
     if(!this.worldG)return;
-    if(!this._sneakRing){
-      const sg=new THREE.RingGeometry(2.92,3.18,36);sg.rotateX(-Math.PI/2);
-      const sm=new THREE.MeshBasicMaterial({color:0x20c997,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false});
-      this._sneakRing=new THREE.Mesh(sg,sm);this._sneakRing.visible=false;this.worldG.add(this._sneakRing);
-      const dg=new THREE.RingGeometry(5.52,5.78,42);dg.rotateX(-Math.PI/2);
-      const dm=new THREE.MeshBasicMaterial({color:0xffb703,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false});
-      this._dangerPulseRing=new THREE.Mesh(dg,dm);this._dangerPulseRing.visible=false;this.worldG.add(this._dangerPulseRing);
-      this._dangerPulseT=0;
-    }
     if(!this._lureMesh){
       this._lureMesh=this._buildRegionalLureDecoy(LEVELS[this.lvIdx].id);
       this._lureMesh.visible=false;this.worldG.add(this._lureMesh);
@@ -6820,20 +6982,6 @@ class WorldTourUltimateFinal{
         const r=new THREE.Mesh(rg,rm);r.visible=false;this.worldG.add(r);
         this._lureRipples.push({m:r,mat:rm,phase:i/3});
       }
-    }
-  }
-  _setSneak(on){
-    if(this.crouching===on)return;
-    this.crouching=on;
-    const bs=document.getElementById('t-sneak');if(bs)bs.classList.toggle('on',on);
-    this._ensureAbilityRings();
-    if(on){
-      if(this.audio.sneakOn)this.audio.sneakOn();
-      this._vibrate(10);
-      if(!this._seenSneakTip){this._seenSneakTip=true;this._showAbilityToast('SNEAK: Quiet paws! Harder to spot',true);}
-    }else{
-      if(this.audio.sneakOff)this.audio.sneakOff();
-      this._dangerPulseT=0.75;
     }
   }
   _throwLure(){if(this.hiddenUnder)return;
@@ -6909,26 +7057,6 @@ class WorldTourUltimateFinal{
   _updAbilityVfx(dt){
     this._ensureAbilityRings();
     const p=this.player,fy=this._getSurfaceFloorY(p.pos.x,p.pos.z)+0.05;
-    // Stealth teal ring + brief amber danger-radius pulse on toggle off
-    if(this._sneakRing){
-      if(this.crouching&&this.state==='playing'){
-        this._sneakRing.visible=true;
-        this._sneakRing.position.set(p.pos.x,fy,p.pos.z);
-        const pulse=0.96+Math.sin(this.gt*4.8)*0.04;
-        this._sneakRing.scale.set(pulse,1,pulse);
-        this._sneakRing.material.opacity=0.38+Math.sin(this.gt*5.5)*0.12;
-      }else{this._sneakRing.visible=false;}
-    }
-    if(this._dangerPulseRing){
-      if(this._dangerPulseT>0){
-        this._dangerPulseT=Math.max(0,this._dangerPulseT-dt);
-        this._dangerPulseRing.visible=true;
-        this._dangerPulseRing.position.set(p.pos.x,fy+0.01,p.pos.z);
-        const k=this._dangerPulseT/0.75;
-        this._dangerPulseRing.scale.setScalar(1.0+(1-k)*0.08);
-        this._dangerPulseRing.material.opacity=k*0.36;
-      }else{this._dangerPulseRing.visible=false;}
-    }
     // Lure crumb parabolic arc, bounce sparkle, and expanding golden sound ripples
     if(this._lureMesh){
       if(this.lureT>0&&this.lurePos){
@@ -9584,7 +9712,7 @@ class WorldTourUltimateFinal{
         c.y=fl+0.42;c.m.position.y=c.y;
       }
     });
-    [[this.keyPos.x,this.keyPos.y+1.1,this.keyPos.z],[this.cheesePos.x,this.cheesePos.y+1.4,this.cheesePos.z],[L.escapeWin[0],L.escapeWin[1]+.6,L.escapeWin[2]]].forEach(([x,y,z])=>this._addColl('star',x,y,z));
+    [[this.keyPos.x+(this.keyPos.x>0?-3.8:3.8),0.62,this.keyPos.z+(this.keyPos.z>0?-3.2:3.2)],[this.cheesePos.x+(this.cheesePos.x>0?-4.2:4.2),0.62,this.cheesePos.z+3.8],[L.escapeWin[0]+(L.escapeWin[0]>0?-4.2:4.2),0.62,L.escapeWin[2]+3.6]].forEach(([x,y,z])=>this._addColl('star',x,y,z));
     // V53: Guarantee ZERO pizzas or stars sit outdoors (z > frontWallZ - 1.2) on ANY level!
     const _inMaxZ=this._getFrontWallZ()-1.2;
     this.colls.forEach(c=>{
@@ -9617,6 +9745,7 @@ class WorldTourUltimateFinal{
         }
       });
     }
+    this._enforceStarSeparation();
 
     // Cohesive, charming NPCs!
     this.chefV=buildChef(L.headChef,L.toolType,true);this.worldG.add(this.chefV.root);
@@ -10181,9 +10310,46 @@ class WorldTourUltimateFinal{
       });
     }
     if(seb)seb.addEventListener('click',()=>{this.audio.init();this._exitSecretRoom();});
+    // V115: Strict PC/desktop-only Controls screen (NEVER shown on mobile/touch!)
+    if(!this._pcControlsBound){
+      this._pcControlsBound=true;
+      const _hasHoverFine=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const _isCoarseOnly=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches&&!_hasHoverFine;
+      this._isDesktopPC=Boolean(_hasHoverFine&&!_isCoarseOnly);
+      if(this._isDesktopPC)document.body.classList.add('is-pc-desktop');
+      const _pcModal=document.getElementById('pc-controls-modal');
+      const _openPcCtrl=()=>{if(!this._isDesktopPC||!_pcModal)return;_pcModal.classList.add('show');};
+      const _closePcCtrl=()=>{if(_pcModal)_pcModal.classList.remove('show');try{stSet('wt115PcCtrlSeen','1');}catch(e){}};
+      this._openPcControls=_openPcCtrl;this._closePcControls=_closePcCtrl;
+      const _bHome=document.getElementById('btn-home-controls'),_bHud=document.getElementById('btn-hud-controls'),_bOk=document.getElementById('btn-pc-ctrl-ok'),_bX=document.getElementById('btn-pc-ctrl-x');
+      if(_bHome)_bHome.addEventListener('click',e=>{e.stopPropagation();this.audio.init();_openPcCtrl();});
+      if(_bHud)_bHud.addEventListener('click',e=>{e.stopPropagation();this.audio.init();_openPcCtrl();});
+      if(_bOk)_bOk.addEventListener('click',()=>_closePcCtrl());
+      if(_bX)_bX.addEventListener('click',()=>_closePcCtrl());
+      if(_pcModal)_pcModal.addEventListener('click',e=>{if(e.target===_pcModal)_closePcCtrl();});
+      window.addEventListener('keydown',e=>{
+        const _tag=(e.target&&e.target.tagName)||'';
+        const _typing=_tag==='INPUT'||_tag==='TEXTAREA'||(e.target&&e.target.isContentEditable);
+        if(e.code==='Escape'){
+          if(_pcModal&&_pcModal.classList.contains('show')){e.preventDefault();_closePcCtrl();return;}
+          const _ucm=document.getElementById('unlock-code-modal');
+          if(_ucm&&_ucm.classList.contains('show')){e.preventDefault();if(this._closeCodeModal)this._closeCodeModal();return;}
+          const _wm=document.getElementById('wardrobe-modal');
+          if(_wm&&_wm.classList.contains('show')){e.preventDefault();if(this._closeWardrobe)this._closeWardrobe();return;}
+        }
+        if(!_typing&&this._isDesktopPC&&!e.repeat&&(e.key==='?'||(e.code==='Slash'&&e.shiftKey))){
+          e.preventDefault();
+          if(_pcModal&&_pcModal.classList.contains('show'))_closePcCtrl();else _openPcCtrl();
+        }
+      });
+      if(this._isDesktopPC){
+        let _seen=false;try{_seen=stGet('wt115PcCtrlSeen')==='1';}catch(e){}
+        if(!_seen)setTimeout(()=>{if(this.state==='title')_openPcCtrl();},350);
+      }
+    }
     const hpBtn=document.getElementById('hide-prompt');
     if(hpBtn&&!hpBtn.dataset.bound){hpBtn.dataset.bound='1';hpBtn.addEventListener('click',e=>{e.stopPropagation();if(this.hiddenUnder){this.audio.init();this._exitHide();}});}
-    if(!this._hideKeyBound){this._hideKeyBound=true;window.addEventListener('keydown',e=>{if(this.state==='playing'&&this.hiddenUnder&&(e.code==='KeyE'||e.code==='Space')){e.preventDefault();this._exitHide();}});}
+    if(!this._hideKeyBound){this._hideKeyBound=true; /* V118: handled in unified keydown listener below so E/Space never double-fire */}
     const wb=document.getElementById('btn-home-wardrobe'),wm=document.getElementById('wardrobe-modal'),wc=document.getElementById('wm-close'),wu=document.getElementById('wm-unequip');
     if(wb)wb.addEventListener('click',()=>{this.audio.init();if(this.audio.uiClick)this.audio.uiClick();this._openWardrobe();});
     const hcb=document.getElementById('btn-home-code'),wcb=document.getElementById('btn-wm-code'),ucm=document.getElementById('unlock-code-modal'),ucc=document.getElementById('btn-code-close'),ucs=document.getElementById('btn-code-submit'),uci=document.getElementById('unlock-code-input');
@@ -10235,8 +10401,48 @@ class WorldTourUltimateFinal{
     document.getElementById('btn-win-next').addEventListener('click',()=>{this.loadLevel((this.lvIdx+1)%LEVELS.length);this.startWithSwoop();});
     document.getElementById('btn-go-menu').addEventListener('click',()=>this.showTitle());
     document.getElementById('btn-go-retry').addEventListener('click',()=>this.startWithSwoop());
-    window.addEventListener('keydown',e=>{if(this.state==='bushWait'){if(e.code==='Space'||e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();this._leapOutOfBush();return;}if(e.code==='Escape'){this.skipSwoop();return;}return;}if(this.state==='swoop'){if(e.code==='Escape'||e.code==='Enter'||e.code==='Space')this.skipSwoop();return;}this.keys[e.code]=true;if(e.code==='KeyM'){this.audio.setMuted(!this.audio.muted);this._syncMuteUI();}if(e.code==='KeyF'||(e.code==='KeyE'&&this.state==='playing')){this._throwLure();}if(e.code==='KeyC'||e.code==='ControlLeft'){this._setSneak(true);}if(this.state==='story'){if(e.code==='ArrowRight'||e.code==='Space'||e.code==='Enter'){e.preventDefault();this.advanceStory(1);}else if(e.code==='ArrowLeft')this.advanceStory(-1);else if(e.code==='Escape'){this._markStorySeen();this.startWithSwoop();}return;}if(e.code==='Space'&&this.state==='playing')e.preventDefault();});
-    window.addEventListener('keyup',e=>{this.keys[e.code]=false;if(e.code==='KeyC'||e.code==='ControlLeft'){this._setSneak(false);}});
+    // V118: Audited, zero-conflict keyboard handler matching every row on the PC Controls screen
+    window.addEventListener('keydown',e=>{
+      const _tag=(e.target&&e.target.tagName)||'';
+      if(_tag==='INPUT'||_tag==='TEXTAREA'||(e.target&&e.target.isContentEditable))return;
+      const _pcM=document.getElementById('pc-controls-modal');
+      const _wmM=document.getElementById('wardrobe-modal');
+      const _ucM=document.getElementById('unlock-code-modal');
+      if((_pcM&&_pcM.classList.contains('show'))||(_wmM&&_wmM.classList.contains('show'))||(_ucM&&_ucM.classList.contains('show'))){
+        return;
+      }
+      const _isMoveKey=e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight';
+      if(this.state==='bushWait'){
+        if(e.code==='Space'||_isMoveKey){e.preventDefault();this._leapOutOfBush();return;}
+        if(e.code==='Escape'){e.preventDefault();this.skipSwoop();return;}
+        return;
+      }
+      if(this.state==='swoop'){
+        if(e.code==='Escape'||e.code==='Enter'||e.code==='Space'){e.preventDefault();this.skipSwoop();}
+        return;
+      }
+      if(this.state==='story'){
+        if(e.code==='ArrowRight'||e.code==='Space'||e.code==='Enter'){e.preventDefault();this.advanceStory(1);}
+        else if(e.code==='ArrowLeft'){e.preventDefault();this.advanceStory(-1);}
+        else if(e.code==='Escape'){e.preventDefault();this._markStorySeen();if(this._rewatchMode){this._rewatchMode=false;this.showTitle('logo');}else{this.startWithSwoop();}}
+        return;
+      }
+      if(this.state==='playing'){
+        if(_isMoveKey||e.code==='Space')e.preventDefault();
+        if(this.hiddenUnder&&(e.code==='KeyE'||e.code==='Space')){
+          if(!e.repeat)this._exitHide();
+          this.keys['Space']=false;
+          this.keys['KeyE']=false;
+          return;
+        }
+        if(e.code==='KeyF'&&!e.repeat){this._throwLure();return;}
+        if(e.code==='KeyR'&&!e.repeat){this.camYaw=0;return;}
+      }
+      if(e.code==='KeyM'&&!e.repeat){this.audio.setMuted(!this.audio.muted);this._syncMuteUI();return;}
+      this.keys[e.code]=true;
+    });
+    window.addEventListener('keyup',e=>{this.keys[e.code]=false;});
+    window.addEventListener('blur',()=>{this.keys={};});
     // Touch controls
     const pad=document.getElementById('tpad'),knob=document.getElementById('tknob');
     let padTid=null;
@@ -10473,7 +10679,7 @@ class WorldTourUltimateFinal{
   resetRun(){
     if(this.audio&&this.audio.clearMuffle)this.audio.clearMuffle();
     const L=LEVELS[this.lvIdx];
-    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this.crouching=false;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this._dangerPulseT=0;this.inShadow=false;this.deepHidden=false;this._sneakRing=null;this._dangerPulseRing=null;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this._comboCnt=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._masterDone=false;if(this.inSecretRoom)this._restoreMainStage();this._pipeCut=null;this._secretCd=0;this._secretPipeUsed=false;const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb)_sb.classList.remove('show');const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
+    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this.inShadow=false;this.deepHidden=false;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this._comboCnt=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._masterDone=false;if(this.inSecretRoom)this._restoreMainStage();this._pipeCut=null;this._secretCd=0;this._secretPipeUsed=false;const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb)_sb.classList.remove('show');const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
     this.player.pos.set(...L.spawn);this.player.vel.set(0,0,0);this.player.yaw=Math.PI;this.player.grounded=true;this.player.hits=3;this.player.inv=0;this.player.invulnT=0;this.player.dashCd=0;this.player.dashT=0;this.player.sq=1;
     this.mouseV.root.position.copy(this.player.pos);this.mouseV.carryCheese.visible=false;this._resetPlayerVisibility();
     this.chef.pos.set(L.layout==='piazza'?4:5.5,0,L.layout==='piazza'?-14:-15.5);this.chef.hitCd=0;this.chef.avoidT=0;this.chef.atkPhase='idle';this.chef.atkT=0;this.chef.outdoorChase=false;if(this.chefV?.headG?.userData?.setMood)this.chefV.headG.userData.setMood('calm');
@@ -11397,11 +11603,16 @@ class WorldTourUltimateFinal{
     addP(pedG,new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.62,0.58,14),new THREE.MeshStandardMaterial({color:0xf8f9fa,roughness:.35})),0,0.29,0);
     const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.62,0),new THREE.MeshStandardMaterial({color:0x66f7ff,emissive:0x22b8cf,emissiveIntensity:1.15,metalness:.85,roughness:.12}));
     gem.position.set(0,1.28,0);pedG.add(gem);this.secretPedestal.gem=gem;
+    this._bonusBeamObjs=[];
     const gemRing=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.08,8,24),new THREE.MeshBasicMaterial({color:0x66f7ff,transparent:true,opacity:0.82}));
     gemRing.rotation.x=Math.PI/2;gemRing.position.set(0,0.06,0);pedG.add(gemRing);
     const gemBeam=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.68,7.5,14,1,true),new THREE.MeshBasicMaterial({color:0x66f7ff,transparent:true,opacity:0.18,side:THREE.DoubleSide,depthWrite:false}));
     gemBeam.position.set(0,4.1,0);pedG.add(gemBeam);
     this.secretPedestal.ring=gemRing;this.secretPedestal.beam=gemBeam;
+    this._bonusBeamObjs.push(gemBeam,gemRing);
+    if(this._getUnlockedOutfits&&this._getUnlockedOutfits().includes(L.id)){
+      this._hideBonusBeams(true);
+    }
     // Stepped vertical climbing shaft with interactive slide / tilt / wobble platforms!
     this.secretPlatforms=[];this.secretBounces=[];
     const mechs=cfg.mechs||{};
@@ -11584,12 +11795,53 @@ class WorldTourUltimateFinal{
       this.scene.fog=new THREE.FogExp2(0x191523,0.022);
     }
     this.player.pos.set(160,0.25,4.5);this.player.vel.set(0,0,0);
+    if(this.secretPedestal){
+      const _lvId=LEVELS[this.lvIdx]?LEVELS[this.lvIdx].id:'';
+      const _alreadyGot=Boolean(this.secretPedestal.got||(this._getUnlockedOutfits&&this._getUnlockedOutfits().includes(_lvId)));
+      if(_alreadyGot){
+        this._hideBonusBeams(true);
+      }else{
+        if(this._bonusBeamObjs)for(const o of this._bonusBeamObjs){if(o){o.visible=true;if(o.intensity!==undefined)o.intensity=1.0;}}
+        if(this.secretPedestal.beam)this.secretPedestal.beam.visible=true;
+        if(this.secretPedestal.ring)this.secretPedestal.ring.visible=true;
+        if(this.secretPedestal.light){this.secretPedestal.light.visible=true;this.secretPedestal.light.intensity=1.0;}
+      }
+    }
     if(this.secretWater){this.secretWater.y=-0.35;this.secretWater.active=false;this.secretWater.mesh.position.y=-0.85;}
     document.body.classList.add('in-secret');
     const pp=document.getElementById('pipe-prompt');if(pp)pp.classList.remove('show');
     const sb=document.getElementById('secret-badge');if(sb)sb.classList.add('show');
     const bt=document.getElementById('secret-badge-txt');
     if(bt)bt.textContent=(this.secretCfg&&this.secretCfg.valves>0)?`💎 BASEMENT — Hit ${this.secretCfg.valves} Valve(s) & Grab the Diamond!`:'💎 BASEMENT — Grab the Diamond!';
+  }
+  _hideBonusBeams(dispose=false){
+    const _kill=(o)=>{
+      if(!o)return;
+      o.visible=false;
+      if(o.intensity!==undefined)o.intensity=0;
+      if(dispose){
+        try{if(o.parent)o.parent.remove(o);}catch(e){}
+        try{if(o.geometry&&o.geometry.dispose)o.geometry.dispose();}catch(e){}
+        try{
+          if(Array.isArray(o.material))o.material.forEach(m=>{if(m&&m.dispose)m.dispose();});
+          else if(o.material&&o.material.dispose)o.material.dispose();
+        }catch(e){}
+      }
+    };
+    if(this._bonusBeamObjs&&this._bonusBeamObjs.length){
+      for(let i=0;i<this._bonusBeamObjs.length;i++)_kill(this._bonusBeamObjs[i]);
+      if(dispose)this._bonusBeamObjs.length=0;
+    }
+    if(this.secretPedestal){
+      _kill(this.secretPedestal.beam);
+      _kill(this.secretPedestal.ring);
+      _kill(this.secretPedestal.light);
+      if(dispose){
+        this.secretPedestal.beam=null;
+        this.secretPedestal.ring=null;
+        this.secretPedestal.light=null;
+      }
+    }
   }
   _restoreMainStage(){
     if(this._savedMainSolids){this.solids=this._savedMainSolids;this._savedMainSolids=null;}
@@ -11669,8 +11921,6 @@ class WorldTourUltimateFinal{
     if(this.cellarBeacon)this.cellarBeacon.visible=v&&!this.vaultUnlocked;
     if(this.hideSpots)this.hideSpots.forEach(h=>{if(h.rimMat)h.rimMat.opacity=v?0.34:0;});
     if(this._lureRipples)this._lureRipples.forEach(r=>{r.visible=v&&this.lureT>0;});
-    if(this._sneakRing)this._sneakRing.visible=v&&this.crouching;
-    if(this._dangerPulseRing)this._dangerPulseRing.visible=v&&this._dangerPulseT>0;
   }
   _isChefChasing(){
     const c=this.chef;if(!c||c.stoodDown)return false;
@@ -11892,110 +12142,147 @@ class WorldTourUltimateFinal{
       }
     }
 
-    // Collectibles: crumbs 2.4px cream dots, stars 3.2px 4-point cross/star, pizzas 3.8px orange-amber diamonds
+    // V117: Colorblind-friendly ZERO-duplicate-shape collectibles!
+    // Pass 1: Crumbs (tiny cream dots with dark rim)
     if(this.colls){
       for(let i=0;i<this.colls.length;i++){
         const c=this.colls[i];
-        if(c.got)continue;
+        if(c.got||c.type==='mini'||c.type==='star')continue;
         const cx=tx(c.x),cz=tz(c.z);
-        if(c.type==='mini'){
-          ctx.fillStyle='#ff922b';
-          ctx.strokeStyle='#1c1100';
-          ctx.lineWidth=0.8;
-          ctx.beginPath();
-          ctx.moveTo(cx,cz-4.6);
-          ctx.lineTo(cx+4.6,cz);
-          ctx.lineTo(cx,cz+4.6);
-          ctx.lineTo(cx-4.6,cz);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        }else if(c.type==='star'){
-          const r=3.8,ri=1.35;
-          ctx.fillStyle='#fff3bf';
-          ctx.strokeStyle='#332600';
-          ctx.lineWidth=0.65;
-          ctx.beginPath();
-          for(let k=0;k<8;k++){
-            const a=(k*Math.PI)/4-Math.PI/2,rad=k%2===0?r:ri;
-            if(k===0)ctx.moveTo(cx+Math.cos(a)*rad,cz+Math.sin(a)*rad);
-            else ctx.lineTo(cx+Math.cos(a)*rad,cz+Math.sin(a)*rad);
-          }
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        }else{
-          ctx.fillStyle='#fff3bf';
-          ctx.beginPath();
-          ctx.arc(cx,cz,2.9,0,Math.PI*2);
-          ctx.fill();
-        }
+        ctx.fillStyle='#fff3bf';
+        ctx.strokeStyle='rgba(0,0,0,0.65)';
+        ctx.lineWidth=0.6;
+        ctx.beginPath();
+        ctx.arc(cx,cz,2.2,0,Math.PI*2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      // Pass 2: Pizza Slices (inverted wedge triangle ▼ with warm crust edge & bold dark outline)
+      for(let i=0;i<this.colls.length;i++){
+        const c=this.colls[i];
+        if(c.got||c.type!=='mini')continue;
+        const cx=tx(c.x),cz=tz(c.z);
+        ctx.fillStyle='#ff6b6b';
+        ctx.strokeStyle='#1a0d00';
+        ctx.lineWidth=1.05;
+        ctx.beginPath();
+        ctx.moveTo(cx-4.6,cz-3.4);
+        ctx.lineTo(cx+4.6,cz-3.4);
+        ctx.lineTo(cx,cz+4.8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Crust bar across flat top edge
+        ctx.strokeStyle='#f4a261';
+        ctx.lineWidth=1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx-3.9,cz-3.0);
+        ctx.lineTo(cx+3.9,cz-3.0);
+        ctx.stroke();
       }
     }
 
-    // Signature Cheese / Vault: 5.8px golden triangle wedge
+    // Signature Cheese / Vault: large upward GOLD triangle ▲ with bold black border
     const chTgt=this.cheesePos||(L.vaultPos?{x:L.vaultPos[0],z:L.vaultPos[2]}:null);
     if(chTgt&&!this.hasCheese){
       const vx=tx(chTgt.x),vz=tz(chTgt.z);
-      ctx.fillStyle='#ffec99';
-      ctx.strokeStyle='#241800';
-      ctx.lineWidth=1.0;
+      ctx.fillStyle='#ffd43b';
+      ctx.strokeStyle='#1f1600';
+      ctx.lineWidth=1.3;
       ctx.beginPath();
-      ctx.moveTo(vx,vz-6.8);
-      ctx.lineTo(vx+6.0,vz+4.6);
-      ctx.lineTo(vx-6.0,vz+4.6);
+      ctx.moveTo(vx,vz-7.2);
+      ctx.lineTo(vx+6.4,vz+5.0);
+      ctx.lineTo(vx-6.4,vz+5.0);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
     }
 
-    // Golden Key (if not grabbed): 5.2px pulsing bright gold rotated square
+    // Golden Key (if not grabbed): pulsing bold PLUS / CROSS ✚ with black outline
     if(!this.hasKey&&this.keyPos){
       const kx=tx(this.keyPos.x),kz=tz(this.keyPos.z);
-      const pulse=1+0.18*Math.sin((this.gt||0)*7);
-      const r=5.2*pulse;
+      const pulse=1+0.14*Math.sin((this.gt||0)*7);
+      const arm=4.6*pulse,th=1.9*pulse;
       ctx.fillStyle='#ffe066';
       ctx.strokeStyle='#1f1600';
       ctx.lineWidth=1.0;
       ctx.save();
       ctx.translate(kx,kz);
-      ctx.rotate(Math.PI/4);
-      ctx.fillRect(-r*0.5,-r*0.5,r,r);
-      ctx.strokeRect(-r*0.5,-r*0.5,r,r);
+      ctx.beginPath();
+      ctx.moveTo(-th,-arm);ctx.lineTo(th,-arm);ctx.lineTo(th,-th);
+      ctx.lineTo(arm,-th);ctx.lineTo(arm,th);ctx.lineTo(th,th);
+      ctx.lineTo(th,arm);ctx.lineTo(-th,arm);ctx.lineTo(-th,th);
+      ctx.lineTo(-arm,th);ctx.lineTo(-arm,-th);ctx.lineTo(-th,-th);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
       ctx.restore();
     }
 
     // NPCs: distinct color + shape coding for instant & colorblind-friendly recognition!
-    // Head Chef: 4.4px crimson circle + 1.1px white ring
+    // Head Chef: 4.5px solid dark-crimson circle ● + crisp white border
     if(this.chef&&this.chef.pos){
-      ctx.fillStyle='#e03131';
+      ctx.fillStyle='#d62828';
       ctx.strokeStyle='#ffffff';
-      ctx.lineWidth=1.1;
+      ctx.lineWidth=1.2;
       ctx.beginPath();
-      ctx.arc(tx(this.chef.pos.x),tz(this.chef.pos.z),4.4,0,Math.PI*2);
+      ctx.arc(tx(this.chef.pos.x),tz(this.chef.pos.z),4.5,0,Math.PI*2);
       ctx.fill();
       ctx.stroke();
     }
-    // Line Cooks & Waiters: 3.4px warm coral-orange circles + 0.9px white ring
+    // Line Cooks & Waiters: 3.6px warm coral-orange hexagon ⬡ + crisp white border
     const drawCoral=(nx,nz)=>{
+      const sx=tx(nx),sz=tz(nz),hr=3.6;
       ctx.fillStyle='#ff874d';
       ctx.strokeStyle='#ffffff';
-      ctx.lineWidth=0.9;
+      ctx.lineWidth=0.95;
       ctx.beginPath();
-      ctx.arc(tx(nx),tz(nz),3.4,0,Math.PI*2);
+      for(let k=0;k<6;k++){
+        const a=(k*Math.PI)/3;
+        if(k===0)ctx.moveTo(sx+Math.cos(a)*hr,sz+Math.sin(a)*hr);
+        else ctx.lineTo(sx+Math.cos(a)*hr,sz+Math.sin(a)*hr);
+      }
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
     };
     if(this.lineCooks)for(let i=0;i<this.lineCooks.length;i++)drawCoral(this.lineCooks[i].x,this.lineCooks[i].z);
     if(this.waiters)for(let i=0;i<this.waiters.length;i++)drawCoral(this.waiters[i].x,this.waiters[i].z);
-    // Cleaner: 3.6px electric purple/magenta square + 0.9px white ring
+    // Cleaner: 3.7px solid purple/indigo square ■ + crisp white border
     if(this.cleaner&&this.cleaner.pos){
-      const cx=tx(this.cleaner.pos.x),cz=tz(this.cleaner.pos.z),s=3.6*2;
-      ctx.fillStyle='#cc5de8';
+      const cx=tx(this.cleaner.pos.x),cz=tz(this.cleaner.pos.z),s=3.7*2;
+      ctx.fillStyle='#9b5de5';
       ctx.strokeStyle='#ffffff';
-      ctx.lineWidth=0.9;
+      ctx.lineWidth=1.1;
       ctx.fillRect(cx-s*0.5,cz-s*0.5,s,s);
       ctx.strokeRect(cx-s*0.5,cz-s*0.5,s,s);
+    }
+
+    // Pass 3 (TOP LAYER): ALL uncollected 0/4 Bonus Stars ★ ALWAYS rendered clearly on top!
+    if(this.colls){
+      for(let i=0;i<this.colls.length;i++){
+        const c=this.colls[i];
+        if(c.got||c.type!=='star')continue;
+        const cx=tx(c.x),cz=tz(c.z);
+        const r=5.6,ri=2.35;
+        ctx.fillStyle='#ffd43b';
+        ctx.strokeStyle='#2b1a00';
+        ctx.lineWidth=1.15;
+        ctx.beginPath();
+        for(let k=0;k<10;k++){
+          const a=(k*Math.PI)/5-Math.PI/2,rad=k%2===0?r:ri;
+          if(k===0)ctx.moveTo(cx+Math.cos(a)*rad,cz+Math.sin(a)*rad);
+          else ctx.lineTo(cx+Math.cos(a)*rad,cz+Math.sin(a)*rad);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Soft warm-ivory inner core dot for luminance pop
+        ctx.fillStyle='#fff9db';
+        ctx.beginPath();
+        ctx.arc(cx,cz,1.45,0,Math.PI*2);
+        ctx.fill();
+      }
     }
 
     // V94: House / Mouse Holes — crisp colorblind-friendly rounded arch doorway icons (Secret Pipe stays hidden!)
@@ -12236,17 +12523,21 @@ class WorldTourUltimateFinal{
       }
     }
     if(b){ex=clamp(ex,b.minX+0.55,b.maxX-0.55);ez=clamp(ez,b.minZ+0.55,Math.min(b.maxZ-0.55,maxInZ));}
+    const sx0=p.pos.x,sy0=p.pos.y,sz0=p.pos.z;
     const fy=this._getSurfaceFloorY?this._getSurfaceFloorY(ex,ez):0;
-    p.pos.set(ex,fy+(_doPopJump?0.22:0.02),ez);p.yaw=yaw;
     if(_doPopJump){
-      p.vel.set(Math.sin(yaw)*3.6,7.2,Math.cos(yaw)*3.6);p.grounded=false;p.sq=1.28;
+      // V115: Smooth eased parabolic pop-out arc (~0.36s) + damped camera blend — ZERO instant snap!
+      this._hidePopOut={t:0,dur:0.36,x0:sx0,y0:sy0,z0:sz0,x1:ex,y1:fy+0.02,z1:ez,yaw,arcH:_wasAtPipe?1.25:0.95,wasPipe:_wasAtPipe};
+      this._camPopBlendT=0.62;
+      p.vel.set(0,0,0);p.grounded=false;p.yaw=yaw;
       if(this.audio&&this.audio.jump)try{this.audio.jump();}catch(e){}
-      if(this.pt)this.pt.spawn(new THREE.Vector3(ex,fy+0.3,ez),0x38d9a9,10,{sp:3.0,up:3.4,life:.48});
+      if(this.pt)this.pt.spawn(new THREE.Vector3(sx0,sy0+0.25,sz0),0x38d9a9,9,{sp:2.8,up:3.0,life:.42});
     }else{
-      p.vel.set(0,0,0);
+      this._hidePopOut=null;
+      p.pos.set(ex,fy+0.02,ez);p.yaw=yaw;p.vel.set(0,0,0);
+      if(this.mouseV&&this.mouseV.root){this.mouseV.root.position.set(ex,p.pos.y,ez);this.mouseV.root.rotation.y=yaw;}
     }
-    this.hiddenUnder=false;this.hiddenAtPipe=false;this._activeHideSpot=null;this._exitHideLockT=0.85;this._hideGraceT=1.8;this.tMove.x=0;this.tMove.z=0;this.keys['Space']=false;this.keys['ShiftLeft']=false;this._syncHideControlLock();
-    if(this.mouseV&&this.mouseV.root){this.mouseV.root.position.set(ex,p.pos.y,ez);this.mouseV.root.rotation.y=yaw;}
+    this.hiddenUnder=false;this.hiddenAtPipe=false;this._activeHideSpot=null;this._exitHideLockT=1.1;this._hideGraceT=1.8;this.tMove.x=0;this.tMove.z=0;this.keys['Space']=false;this.keys['ShiftLeft']=false;this._syncHideControlLock();
     this._resetPlayerVisibility();
     if(this.audio&&this.audio.bushRustle)try{this.audio.bushRustle();}catch(e){}
     else if(this.audio&&this.audio.uiClick)try{this.audio.uiClick();}catch(e){}
@@ -12378,7 +12669,7 @@ class WorldTourUltimateFinal{
         this._setExteriorVisible(true);this.state='bushWait';
         if(this.roofG){this.roofG.visible=false;this.roofMats.forEach(m=>{m.opacity=0;m.depthWrite=false;});}
         const ct=this._el('cin-text');const cb=this._el('cinematic-badge');
-        if(ct)ct.textContent='Arrows / WASD / Jump to Sneak Out!';if(cb)cb.classList.add('show');
+        if(ct)ct.textContent='Arrows / WASD / Jump to Slip Out!';if(cb)cb.classList.add('show');
       }
     }else if(this.state==='bushWait'){
       const L=LEVELS[this.lvIdx];
@@ -12508,7 +12799,7 @@ class WorldTourUltimateFinal{
         const sp=this.secretPedestal;
         if(sp.gem){sp.gem.rotation.y+=dt*3.0;sp.gem.position.y=1.02+Math.sin(this.gt*3.8)*0.12;}
         if(valvesLeft===0&&Math.hypot(this.player.pos.x-sp.x,this.player.pos.z-sp.z)<1.25&&Math.abs(this.player.pos.y-sp.y)<1.6){
-          sp.got=true;if(sp.gem)sp.gem.visible=false;
+          sp.got=true;if(sp.gem)sp.gem.visible=false;this._hideBonusBeams(true);
           const res=this._unlockWardrobeItem(LEVELS[this.lvIdx].id);
           if(res.isNew)this._justBonusPipeNew=true;
           this._addScore(1000);
@@ -12696,7 +12987,7 @@ class WorldTourUltimateFinal{
       const dx=p.pos.x-w.x,dz=p.pos.z-w.z,dist=Math.hypot(dx,dz)||1;
       const fwdX=Math.sin(w.ry||0),fwdZ=Math.cos(w.ry||0),dot=(dx*fwdX+dz*fwdZ)/dist;
       const sameFloor=Math.abs(p.pos.y)<1.8;
-      const wDetR=(this.crouching?3.2:6.4)*this._getDiffParams().detMult;
+      const wDetR=6.4*this._getDiffParams().detMult;
       const sees=this.state==='playing'&&!this.hiddenUnder&&!this._playerIsOutside()&&!((this._hideGraceT||0)>0)&&sameFloor&&dist<wDetR&&dot>0.52&&(!this._hasLineOfSight||this._hasLineOfSight(w.x,w.z,p.pos.x,p.pos.z,0.42));
       const wLured=this.state==='playing'&&this.lureT>0&&this.lurePos;
       if(wLured&&w.mode!=='lure'){w.mode='lure';w.alertT=0;w.chaseT=0;if(w.v.quest)w.v.quest.visible=true;if(w.v.alert)w.v.alert.visible=false;if(w.v.headG?.userData?.setMood)w.v.headG.userData.setMood('susp');}
@@ -13252,12 +13543,11 @@ class WorldTourUltimateFinal{
     const dx=p.pos.x-c.pos.x,dz=p.pos.z-c.pos.z,dist=Math.hypot(dx,dz)||1;
     const fwdX=Math.sin(c.yaw),fwdZ=Math.cos(c.yaw),dot=(dx*fwdX+dz*fwdZ)/dist;
     // V105: Cleaner requires ALL 4 conditions: indoors/unhidden, dist<=8.5u, forward vision cone (dot>=0.25), clear LOS!
-    const clDetR=Math.min(8.2,(this.crouching?3.0:7.2)*this._getDiffParams().detMult);
+    const clDetR=Math.min(8.2,7.2*this._getDiffParams().detMult);
     const clMinDot=Math.max(0.35,Math.cos(cv.halfFov));
     const graceActive=(this._hideGraceT||0)>0;
     const sameFloor=Math.abs(p.pos.y-c.pos.y)<1.6;
     const hasLos=dist<=clDetR&&sameFloor&&Boolean(this._hasLineOfSight&&this._hasLineOfSight(c.pos.x,c.pos.z,p.pos.x,p.pos.z,0.42));
-    const closeSneak=this.crouching&&!this.hiddenUnder&&!pOut&&!graceActive&&sameFloor&&dist>=3.0&&dist<5.0&&dot>=clMinDot&&hasLos;
     const sees=this.state==='playing'&&!this.hiddenUnder&&!pOut&&!graceActive&&sameFloor&&dist<=clDetR&&dot>=clMinDot&&hasLos;
     const lured=(this.lureT>0&&this.lurePos);
 
@@ -13297,8 +13587,7 @@ class WorldTourUltimateFinal{
           c.retreatStkT=0;c.retreatStkX=c.pos.x;c.retreatStkZ=c.pos.z;
           cv.alert.visible=false;cv.quest.visible=true;cv.coneMat.color.setHex(0xffcb3c);
         }
-      }else if(closeSneak&&c.mode!=='return'){cv.quest.visible=true;}
-      else if(c.mode==='return'||c.searchT>0){if(c.searchT>0)c.searchT=Math.max(0,c.searchT-dt);cv.quest.visible=c.searchT>0||(c.shrugT||0)>0;}
+      }else if(c.mode==='return'||c.searchT>0){if(c.searchT>0)c.searchT=Math.max(0,c.searchT-dt);cv.quest.visible=c.searchT>0||(c.shrugT||0)>0;}
       else{cv.quest.visible=false;}
     }
 
@@ -13425,7 +13714,7 @@ class WorldTourUltimateFinal{
       const dx=p.pos.x-c.x,dz=p.pos.z-c.z,dist=Math.hypot(dx,dz)||1;
       const fwdX=Math.sin(c.ry),fwdZ=Math.cos(c.ry),dot=(dx*fwdX+dz*fwdZ)/dist;
       const sameFloor=Math.abs(p.pos.y)<1.8;
-      const lcDetR=(this.crouching?3.2:6.8)*this._getDiffParams().detMult;
+      const lcDetR=6.8*this._getDiffParams().detMult;
       const sees=this.state==='playing'&&!this.hiddenUnder&&!this._playerIsOutside()&&!((this._hideGraceT||0)>0)&&sameFloor&&dist<lcDetR&&dot>0.42&&(!this._hasLineOfSight||this._hasLineOfSight(c.x,c.z,p.pos.x,p.pos.z,0.42));
       if(this.lureT>0&&this.lurePos){
         c.mode='lure';c.alertT=0;c.chaseT=0;c.atkPhase='idle';c.atkT=0;
@@ -13453,8 +13742,7 @@ class WorldTourUltimateFinal{
             c.v.alert.visible=true;c.v.quest.visible=false;
           }
         }else{
-          const closeSn=this.crouching&&!this.hiddenUnder&&!this._playerIsOutside()&&!((this._hideGraceT||0)>0)&&sameFloor&&dist>=3.2&&dist<5.2&&dot>0.4&&(!this._hasLineOfSight||this._hasLineOfSight(c.x,c.z,p.pos.x,p.pos.z,0.42));
-          c.alertT=Math.max(0,c.alertT-dt*2);c.v.quest.visible=closeSn;c.v.alert.visible=false;
+          c.alertT=Math.max(0,c.alertT-dt*2);c.v.quest.visible=false;c.v.alert.visible=false;
           this._stepKitchenDuty(c,c,c.v,dt,i+1,false);
           if(c.v.root)c.v.root.position.set(c.x,this._getSurfaceFloorY(c.x,c.z),c.z);
         }
@@ -13551,12 +13839,40 @@ class WorldTourUltimateFinal{
     // Closet/hiding low-pass audio muffle!
     if(this.audio.setMuffled)this.audio.setMuffled(this.state==='playing'&&Boolean(this.hiddenUnder)&&!this.inSecretRoom);
     this.audio.hasKey=!!this.hasKey;
-    // Crouch-stealth squash pose
-    if(this.mouseV&&this.mouseV.root){const hs=this.HERO_SC||0.60;if(this.crouching){this.mouseV.root.scale.y=lerp(this.mouseV.root.scale.y,hs*0.56,Math.min(1,dt*14));this.mouseV.root.scale.x=lerp(this.mouseV.root.scale.x,hs*1.18,Math.min(1,dt*14));this.mouseV.root.scale.z=lerp(this.mouseV.root.scale.z,hs*1.18,Math.min(1,dt*14));this.mouseV.root.rotation.z=Math.sin(this.gt*12)*0.09*Math.min(1,Math.hypot(p.vel.x,p.vel.z)/2.0);}else{this.mouseV.root.scale.y=lerp(this.mouseV.root.scale.y,hs,Math.min(1,dt*12));this.mouseV.root.scale.x=lerp(this.mouseV.root.scale.x,hs,Math.min(1,dt*12));this.mouseV.root.scale.z=lerp(this.mouseV.root.scale.z,hs,Math.min(1,dt*12));this.mouseV.root.rotation.z=lerp(this.mouseV.root.rotation.z,0,Math.min(1,dt*12));}}
+    // Smooth player scale recovery (from jump/dash/tunnel crawl)
+    if(this.mouseV&&this.mouseV.root){const hs=this.HERO_SC||0.60;this.mouseV.root.scale.y=lerp(this.mouseV.root.scale.y,hs,Math.min(1,dt*12));this.mouseV.root.scale.x=lerp(this.mouseV.root.scale.x,hs,Math.min(1,dt*12));this.mouseV.root.scale.z=lerp(this.mouseV.root.scale.z,hs,Math.min(1,dt*12));this.mouseV.root.rotation.z=lerp(this.mouseV.root.rotation.z,0,Math.min(1,dt*12));}
     // Wildlife scatter reaction when mouse dashes near!
-    if(p.dashT>0&&this.wildlife){this.wildlife.forEach(w=>{if(w.g&&Math.hypot(w.g.position.x-p.pos.x,w.g.position.z-p.pos.z)<4.5)w.g.position.y=Math.max(w.g.position.y,0.45);});}if(p.grounded&&len>.15)this.audio.stepFoot((LEVELS[this.lvIdx].id==='japan'||LEVELS[this.lvIdx].id==='kyoto')?'wood':'stone',len*(p.dashT>0?8.8:5.2),dt,this.crouching);
+    if(p.dashT>0&&this.wildlife){this.wildlife.forEach(w=>{if(w.g&&Math.hypot(w.g.position.x-p.pos.x,w.g.position.z-p.pos.z)<4.5)w.g.position.y=Math.max(w.g.position.y,0.45);});}if(p.grounded&&len>.15)this.audio.stepFoot((LEVELS[this.lvIdx].id==='japan'||LEVELS[this.lvIdx].id==='kyoto')?'wood':'stone',len*(p.dashT>0?8.8:5.2),dt);
     if(this._exitHideLockT>0)this._exitHideLockT=Math.max(0,this._exitHideLockT-dt);
     if(this._hideGraceT>0)this._hideGraceT=Math.max(0,this._hideGraceT-dt);
+    if(this._camPopBlendT>0)this._camPopBlendT=Math.max(0,this._camPopBlendT-dt);
+    // V115: Active smooth parabolic pop-out animation from hiding spot or bonus pipe
+    if(this._hidePopOut){
+      const po=this._hidePopOut;
+      po.t+=dt;
+      const k=Math.min(1,po.t/po.dur);
+      const easeOut=1-Math.pow(1-k,3);
+      const cx=lerp(po.x0,po.x1,easeOut),cz=lerp(po.z0,po.z1,easeOut);
+      const cy=lerp(po.y0,po.y1,easeOut)+Math.sin(k*Math.PI)*po.arcH;
+      p.pos.set(cx,cy,cz);p.vel.set(0,0,0);p.yaw=po.yaw;p.grounded=false;
+      if(mv&&mv.root){
+        const hs=this.HERO_SC||0.60;
+        // Squash -> stretch on rise -> soft land squash -> upright 1.0
+        const sy=k<0.22?lerp(0.68,1.26,k/0.22):k<0.78?lerp(1.26,0.94,(k-0.22)/0.56):lerp(0.94,0.78,(k-0.78)/0.22);
+        const sxz=1/Math.sqrt(Math.max(0.55,sy));
+        mv.root.position.set(cx,cy,cz);mv.root.rotation.y=po.yaw;
+        mv.root.scale.set(hs*sxz,hs*sy,hs*sxz);
+        mv.root.visible=true;
+      }
+      if(k>=1){
+        p.pos.set(po.x1,po.y1,po.z1);p.grounded=true;p.sq=0.78;p.vel.set(0,0,0);
+        if(mv&&mv.root){mv.root.position.set(po.x1,po.y1,po.z1);mv.root.rotation.y=po.yaw;}
+        if(this.pt)this.pt.spawn(new THREE.Vector3(po.x1,po.y1+0.16,po.z1),0xfff0c2,8,{sp:2.6,up:1.6,life:.36});
+        if(this.audio&&this.audio.land)try{this.audio.land(0.45);}catch(e){}
+        this._hidePopOut=null;
+      }
+      return;
+    }
     // V97: When already nestled inside an alcove hideout, skip collider push-out so mouse stays INSIDE!
     if(!this.hiddenAtPipe&&!(this.hiddenUnder&&!this.hiddenAtPipe&&this._activeHideSpot)){
       this._physicsMove(p.pos,p.vel,.23,dt,true);
@@ -13843,7 +14159,7 @@ class WorldTourUltimateFinal{
     const _chDx=p.pos.x-c.pos.x,_chDz=p.pos.z-c.pos.z,_chDist=Math.hypot(_chDx,_chDz)||1;
     const _chYaw=(cv.root?cv.root.rotation.y:(c.yaw||0));
     const _chDot=(_chDx*Math.sin(_chYaw)+_chDz*Math.cos(_chYaw))/_chDist;
-    const _chDetR=(this.crouching?3.4:8.6)*this._getDiffParams().detMult;
+    const _chDetR=8.6*this._getDiffParams().detMult;
     const _chHasLos=_chDist<=_chDetR&&(!this._hasLineOfSight||this._hasLineOfSight(c.pos.x,c.pos.z,p.pos.x,p.pos.z,0.45));
     const _chSees=this.state==='playing'&&!this.hiddenUnder&&!_pOut&&!((this._hideGraceT||0)>0)&&Math.abs(p.pos.y-c.pos.y)<2.2&&_chDist<=_chDetR&&_chDot>=0.35&&_chHasLos;
     // V108 Zone-based aggression: Head Chef guards Kitchen & Cheese zone ONLY (until player grabs the Cheese!)
@@ -14314,9 +14630,10 @@ class WorldTourUltimateFinal{
     if(b&&this.state==='playing'){tx=clamp(tx,b.minX+0.38,b.maxX-0.38);tz=clamp(tz,b.minZ+0.38,b.maxZ-0.38);}
     const ty=p.pos.y+ht*(0.72+0.28*(safeDist/maxDist));
     const sh=this.shake>0?(Math.random()-.5)*this.shake*.55:0;
-    this.camera.position.lerp(this._v3cam.set(tx+sh,ty+sh,tz),Math.min(1,dt*10));
+    const _camRate=(this._hidePopOut||this._camPopBlendT>0)?4.5:10;
+    this.camera.position.lerp(this._v3cam.set(tx+sh,ty+sh,tz),Math.min(1,dt*_camRate));
     const tgtFov=p.dashT>0?60:54;if(Math.abs(this.camera.fov-tgtFov)>.05){this.camera.fov=lerp(this.camera.fov,tgtFov,Math.min(1,dt*10));this.camera.updateProjectionMatrix();}
-    this.camera.lookAt(p.pos.x,p.pos.y+(inCellar?.44:.52),p.pos.z-.75);
+    this.camera.lookAt(p.pos.x-sx*.75,p.pos.y+(inCellar?.44:.52),p.pos.z-cz*.75);
   }
 }
 
@@ -14325,5 +14642,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <div id="cinematic-badge"><span id="cin-text"></span><span id="cinematic-skip-hint">TAP TO SKIP</span></div>
+<div id="pc-controls-modal" role="dialog" aria-modal="true" aria-label="PC Keyboard Controls">
+  <div class="pc-ctrl-card">
+    <div class="pc-ctrl-head">
+      <div>
+        <div class="pc-ctrl-title">PC Keyboard Controls</div>
+        <div class="pc-ctrl-sub">Live keybindings for Cheese Escape: World Tour</div>
+      </div>
+      <button type="button" class="pc-ctrl-close" id="btn-pc-ctrl-x" aria-label="Close Controls">&times;</button>
+    </div>
+    <div class="pc-ctrl-grid">
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Forward / Back</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">W</kbd>/<kbd class="pc-kbd">S</kbd> or <kbd class="pc-kbd">↑</kbd>/<kbd class="pc-kbd">↓</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Left / Right</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">A</kbd>/<kbd class="pc-kbd">D</kbd> or <kbd class="pc-kbd">←</kbd>/<kbd class="pc-kbd">→</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Jump</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">Space</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Dash</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">Shift</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Throw Lure</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">F</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Exit Hiding Spot</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">E</kbd> / <kbd class="pc-kbd">Space</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Camera Rotate</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">Q</kbd> / <kbd class="pc-kbd">E</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Reset Camera</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">R</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Mute Audio</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">M</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">PC Controls Guide</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">?</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Skip Intro / Next</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">Enter</kbd> / <kbd class="pc-kbd">Space</kbd></span></div>
+      <div class="pc-ctrl-row"><span class="pc-ctrl-lbl">Skip / Close Modal</span><span class="pc-ctrl-keys"><kbd class="pc-kbd">Esc</kbd></span></div>
+    </div>
+    <div class="pc-ctrl-note">Desktop-only tip: <kbd class="pc-kbd">W</kbd><kbd class="pc-kbd">A</kbd><kbd class="pc-kbd">S</kbd><kbd class="pc-kbd">D</kbd> &amp; Arrow keys move relative to the camera (<kbd class="pc-kbd">Q</kbd>/<kbd class="pc-kbd">E</kbd> rotate, <kbd class="pc-kbd">R</kbd> resets). <kbd class="pc-kbd">F</kbd> throws a lure without spinning the camera; <kbd class="pc-kbd">E</kbd> or <kbd class="pc-kbd">Space</kbd> exits hiding spots/pipes. Story slides also support <kbd class="pc-kbd">←</kbd>/<kbd class="pc-kbd">→</kbd>.</div>
+    <div class="pc-ctrl-actions">
+      <button type="button" class="pc-ctrl-ok" id="btn-pc-ctrl-ok">Got it</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
