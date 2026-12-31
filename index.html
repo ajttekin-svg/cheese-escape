@@ -2954,6 +2954,187 @@
     color:#f1f3f5;border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:15px;font-weight:700;
   }
   .pc-ctrl-close:hover{background:rgba(255,255,255,0.18);}
+
+  /* === V122: LOCKED TOP-RIGHT CONTROLS, FIXED COMBO SLOT, AUTO-FADE HINT & ZERO-OVERLAP MOBILE BANNERS === */
+  .hud-row:first-child{
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    padding-right:196px!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+  }
+  .hud-row:first-child .pill{
+    flex:0 1 auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+  #hud-top-actions{
+    position:fixed!important;
+    top:max(10px,env(safe-area-inset-top,0px))!important;
+    right:max(18px,env(safe-area-inset-right,0px))!important;
+    left:auto!important;
+    z-index:30!important;
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    gap:6px!important;
+    pointer-events:auto!important;
+  }
+  body.in-menu #hud-top-actions,
+  body.in-wardrobe #hud-top-actions{
+    display:none!important;
+  }
+  /* Fixed reserved top-left slot for Combo Ring (zero layout shift on show/hide!) */
+  #combo-bar-wrap{
+    position:fixed!important;
+    top:calc(max(10px,env(safe-area-inset-top,0px)) + 54px)!important;
+    left:max(18px,env(safe-area-inset-left,0px))!important;
+    right:auto!important;
+    transform:none!important;
+    width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;
+    z-index:25!important;
+    pointer-events:none!important;
+  }
+  /* Stealth/Outside badge sits cleanly beside the reserved combo slot so combo never moves it */
+  #state-badge{
+    position:fixed!important;
+    top:calc(max(10px,env(safe-area-inset-top,0px)) + 60px)!important;
+    left:calc(max(18px,env(safe-area-inset-left,0px)) + 48px)!important;
+    right:auto!important;
+    z-index:25!important;
+    pointer-events:none!important;
+  }
+  /* Mini-map & legend cleanly below locked top-right button cluster */
+  #minimap-wrap{
+    top:calc(max(10px,env(safe-area-inset-top,0px)) + 54px)!important;
+    right:max(18px,env(safe-area-inset-right,0px))!important;
+    left:auto!important;
+  }
+  #minimap-legend{
+    top:calc(max(10px,env(safe-area-inset-top,0px)) + 54px + 118px)!important;
+    right:max(18px,env(safe-area-inset-right,0px))!important;
+    left:auto!important;
+  }
+  /* Top-center objective arrow pill */
+  #key-finder{
+    top:calc(max(10px,env(safe-area-inset-top,0px)) + 56px)!important;
+    left:50%!important;
+    transform:translateX(-50%)!important;
+    max-width:min(220px,calc(100vw - 420px))!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    z-index:26!important;
+  }
+  /* Auto-fade bottom hint / objective banner (~4s smooth opacity fade) */
+  #hud-obj{
+    transition:opacity .45s ease,transform .35s ease,visibility .45s ease!important;
+  }
+  #hud-obj.auto-faded{
+    opacity:0!important;
+    transform:translateY(6px)!important;
+    pointer-events:none!important;
+  }
+  @media(max-height:500px){
+    .hud{
+      padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))!important;
+    }
+    .hud-row:first-child{
+      padding-right:138px!important;
+    }
+    .hud-row:first-child .pill{
+      padding:4px 10px!important;
+      gap:7px!important;
+      font-size:11.5px!important;
+      border-radius:14px!important;
+    }
+    .hud-row:first-child .pill .stat{font-size:11px!important;gap:3px!important;}
+    .hud-row:first-child .pill .hearts{font-size:13.5px!important;gap:1px!important;}
+    .hud-row:first-child .pill .shift-pill{padding:2px 7px!important;font-size:10px!important;}
+    #hud-top-actions{
+      top:max(8px,env(safe-area-inset-top,0px))!important;
+      right:max(12px,env(safe-area-inset-right,0px))!important;
+      gap:5px!important;
+    }
+    #hud-top-actions .btn-icon{
+      min-width:38px!important;min-height:38px!important;
+      width:38px!important;height:38px!important;
+      border-radius:10px!important;font-size:15px!important;
+    }
+    #combo-bar-wrap{
+      top:calc(max(8px,env(safe-area-inset-top,0px)) + 44px)!important;
+      left:max(12px,env(safe-area-inset-left,0px))!important;
+      right:auto!important;
+      width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;
+    }
+    #combo-bar-wrap #combo-ring-svg{width:36px!important;height:36px!important;}
+    #combo-bar-wrap .cb-mult{font-size:11.5px!important;}
+    #state-badge{
+      top:calc(max(8px,env(safe-area-inset-top,0px)) + 49px)!important;
+      left:calc(max(12px,env(safe-area-inset-left,0px)) + 44px)!important;
+      right:auto!important;
+      padding:3px 9px!important;
+      font-size:9.5px!important;
+    }
+    #minimap-wrap{
+      top:calc(max(8px,env(safe-area-inset-top,0px)) + 44px)!important;
+      right:max(12px,env(safe-area-inset-right,0px))!important;
+      width:168px!important;height:92px!important;
+    }
+    #minimap-legend{
+      top:calc(max(8px,env(safe-area-inset-top,0px)) + 44px + 96px)!important;
+      right:max(12px,env(safe-area-inset-right,0px))!important;
+      width:168px!important;max-width:168px!important;
+    }
+    #key-finder{
+      top:calc(max(8px,env(safe-area-inset-top,0px)) + 46px)!important;
+      max-width:min(190px,calc(100vw - 380px))!important;
+      font-size:10.5px!important;
+      padding:4px 10px!important;
+    }
+    #chef-tracker{
+      top:calc(max(8px,env(safe-area-inset-top,0px)) + 46px)!important;
+      right:calc(max(12px,env(safe-area-inset-right,0px)) + 178px)!important;
+      font-size:10px!important;
+      padding:3px 9px!important;
+    }
+    body.mm-collapsed #chef-tracker{
+      right:calc(max(12px,env(safe-area-inset-right,0px)) + 46px)!important;
+    }
+    #hud-obj{
+      max-width:min(360px,calc(100vw - 350px))!important;
+      padding:4px 12px!important;
+      font-size:10.5px!important;
+      line-height:1.2!important;
+      white-space:normal!important;
+      text-align:center!important;
+    }
+    #ability-toast{
+      top:auto!important;
+      bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 44px)!important;
+      max-width:min(360px,calc(100vw - 350px))!important;
+      font-size:10px!important;
+      padding:4px 10px!important;
+      white-space:normal!important;
+      text-align:center!important;
+      line-height:1.2!important;
+    }
+    #lock-banner{
+      top:34%!important;
+      font-size:15px!important;
+      padding:8px 18px!important;
+      max-width:min(380px,68vw)!important;
+      text-align:center!important;
+      border-width:3px!important;
+    }
+    #water-alert{
+      top:calc(max(8px,env(safe-area-inset-top,0px)) + 84px)!important;
+      font-size:10.5px!important;
+      padding:4px 12px!important;
+    }
+  }
 </style>
 </head>
 <body class="in-menu">
@@ -3067,12 +3248,12 @@
         <span class="stat">⏱ <span class="num" id="hud-time">0.0s</span></span>
         <span class="stat score-pill">🏆 <span class="num" id="hud-score">0</span></span>
       </div>
-      <div style="display:flex;gap:6px;pointer-events:auto">
-        <button class="btn-icon pc-only-btn" id="btn-hud-controls" type="button" title="PC Controls (?)" aria-label="PC Controls">?</button>
-        <button class="btn-icon" id="btn-mute" title="Mute / Unmute (M)">🔊</button>
-        <button class="btn-icon fs-btn" id="btn-fs" title="Enter Fullscreen" aria-label="Toggle Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M15 4h4a1 1 0 0 1 1 1v4"/><path d="M20 15v4a1 1 0 0 1-1 1h-4"/><path d="M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
-        <button class="btn-icon" id="btn-home" title="World Tour Menu">🏠</button>
-      </div>
+    </div>
+    <div id="hud-top-actions" class="hud-top-actions" role="group" aria-label="Game controls">
+      <button class="btn-icon pc-only-btn" id="btn-hud-controls" type="button" title="PC Controls (?)" aria-label="PC Controls">?</button>
+      <button class="btn-icon" id="btn-mute" title="Mute / Unmute (M)">🔊</button>
+      <button class="btn-icon fs-btn" id="btn-fs" title="Enter Fullscreen" aria-label="Toggle Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M15 4h4a1 1 0 0 1 1 1v4"/><path d="M20 15v4a1 1 0 0 1-1 1h-4"/><path d="M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
+      <button class="btn-icon" id="btn-home" title="World Tour Menu">🏠</button>
     </div>
     <div class="hud-row" style="justify-content:center">
       <div class="hud-bot"><div class="obj-chip" id="hud-obj">🔑 Find the Golden Key!</div></div>
@@ -12169,10 +12350,10 @@ class WorldTourUltimateFinal{
     const targetW=Math.round(cssW*dpr),targetH=Math.round(cssH*dpr);
     if(cvs.width!==targetW||cvs.height!==targetH){cvs.width=targetW;cvs.height=targetH;}
     const ct=document.getElementById('chef-tracker');
-    if(ct){const wantR=`calc(max(18px,env(safe-area-inset-right,0px)) + ${cssW+10}px)`;if(ct.style.right!==wantR)ct.style.right=wantR;}
+    if(ct){const safeR=isShort?'max(12px,env(safe-area-inset-right,0px))':'max(18px,env(safe-area-inset-right,0px))';const wantR=`calc(${safeR} + ${cssW+10}px)`;if(ct.style.right!==wantR)ct.style.right=wantR;}
     const leg=document.getElementById('minimap-legend');
     if(leg){
-      const baseTop=isShort?'max(10px,env(safe-area-inset-top,0px)) + 44px':'max(14px,env(safe-area-inset-top,0px)) + 50px';
+      const baseTop=isShort?'max(8px,env(safe-area-inset-top,0px)) + 44px':'max(10px,env(safe-area-inset-top,0px)) + 54px';
       const wantTop=`calc(${baseTop} + ${cssH+4}px)`;
       if(leg.style.top!==wantTop)leg.style.top=wantTop;
       if(leg.style.maxWidth!==cssW+'px')leg.style.maxWidth=cssW+'px';
@@ -12217,10 +12398,10 @@ class WorldTourUltimateFinal{
     if(wrap.style.width!==cssW+'px')wrap.style.width=cssW+'px';
     if(wrap.style.height!==cssH+'px')wrap.style.height=cssH+'px';
     const ct=this._el('chef-tracker');
-    if(ct){const wantR=`calc(max(18px,env(safe-area-inset-right,0px)) + ${cssW+10}px)`;if(ct.style.right!==wantR)ct.style.right=wantR;}
+    if(ct){const safeR=isShort?'max(12px,env(safe-area-inset-right,0px))':'max(18px,env(safe-area-inset-right,0px))';const wantR=`calc(${safeR} + ${cssW+10}px)`;if(ct.style.right!==wantR)ct.style.right=wantR;}
     const leg=this._el('minimap-legend');
     if(leg){
-      const baseTop=isShort?'max(10px,env(safe-area-inset-top,0px)) + 44px':'max(14px,env(safe-area-inset-top,0px)) + 50px';
+      const baseTop=isShort?'max(8px,env(safe-area-inset-top,0px)) + 44px':'max(10px,env(safe-area-inset-top,0px)) + 54px';
       const wantTop=`calc(${baseTop} + ${cssH+4}px)`;
       if(leg.style.top!==wantTop)leg.style.top=wantTop;
       if(leg.style.maxWidth!==cssW+'px')leg.style.maxWidth=cssW+'px';
@@ -12557,11 +12738,20 @@ class WorldTourUltimateFinal{
       const ang=Math.atan2(_tgtPos.x-this.player.pos.x,-(_tgtPos.z-this.player.pos.z))-Math.PI/2;
       kfa.style.transform=`rotate(${(ang*180/Math.PI).toFixed(1)}deg)`;
     }
-    if(this.hasCheese){obj.textContent='CHEESE ACQUIRED — RUN! Out the back window!';obj.classList.add('chase');}
-    else if(this.vaultUnlocked){obj.textContent=LEVELS[this.lvIdx].vaultType==='cellar'?'VAULT CRACKED — Down the cellar for the Brie!':'VAULT CRACKED — Grab the prize cheese!';obj.classList.remove('chase');}
-    else if(this.hasKey){obj.textContent='KEY SWIPED — Unlock the Cheese Vault!';obj.classList.remove('chase');}
-    else if(showKf){obj.textContent='Follow the golden arrow to the Key!';obj.classList.remove('chase');}
-    else{obj.textContent='Step 1: Swipe the Golden Key!';obj.classList.remove('chase');}
+    let _nextObjTxt='Step 1: Swipe the Golden Key!',_nextObjChase=false;
+    if(this.hasCheese){_nextObjTxt='CHEESE ACQUIRED — RUN! Out the back window!';_nextObjChase=true;}
+    else if(this.vaultUnlocked){_nextObjTxt=LEVELS[this.lvIdx].vaultType==='cellar'?'VAULT CRACKED — Down the cellar for the Brie!':'VAULT CRACKED — Grab the prize cheese!';}
+    else if(this.hasKey){_nextObjTxt='KEY SWIPED — Unlock the Cheese Vault!';}
+    else if(showKf){_nextObjTxt='Follow the golden arrow to the Key!';}
+    if(this._lastObjTxt!==_nextObjTxt||this._lastObjLv!==this.lvIdx){
+      this._lastObjTxt=_nextObjTxt;
+      this._lastObjLv=this.lvIdx;
+      obj.textContent=_nextObjTxt;
+      obj.classList.toggle('chase',_nextObjChase);
+      obj.classList.remove('auto-faded');
+      if(this._objFadeTimer){clearTimeout(this._objFadeTimer);this._objFadeTimer=null;}
+      this._objFadeTimer=setTimeout(()=>{if(obj)obj.classList.add('auto-faded');},4000);
+    }
     // V109: Always show EXIT HIDING SPOT when hidden (ANY hiding spot OR bonus return pipe!)
     const hpEl=this._el('hide-prompt');
     if(hpEl&&this.state==='playing'&&!this.inSecretRoom&&this.player){
