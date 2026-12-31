@@ -3693,7 +3693,7 @@
     <h2>Rotate to Landscape</h2>
     <p>Turn your phone sideways to play <b>Cheese Escape: World Tour</b> comfortably!</p>
   </div>
-  <div id="version-badge" aria-label="Game version">v.1.36</div>
+  <div id="version-badge" aria-label="Game version">v.1.38</div>
   <div id="tiny-err"></div>
 
 </div>
@@ -3703,7 +3703,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.36';
+const GAME_VERSION = 'v.1.38';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -5956,7 +5956,7 @@ function mkComicGlyphSprite(glyph,fillCol,scale=0.92){
     ctx.strokeStyle='#ffffff';ctx.lineWidth=26;ctx.strokeText(glyph,64,68);
     ctx.strokeStyle='#201210';ctx.lineWidth=14;ctx.strokeText(glyph,64,68);
     ctx.fillStyle=fillCol;ctx.fillText(glyph,64,68);
-    tex=new THREE.CanvasTexture(c);
+    tex=new THREE.CanvasTexture(c);tex.userData=tex.userData||{};tex.userData.shared=true;
     _comicGlyphCache[key]=tex;
   }
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false}));
@@ -5966,8 +5966,8 @@ function mkComicGlyphSprite(glyph,fillCol,scale=0.92){
 }
 let _angerSteamGeo=null,_angerSteamMat=null;
 function _attachAngerFx(parentG,yBase){
-  if(!_angerSteamGeo)_angerSteamGeo=new THREE.SphereGeometry(0.14,7,6);
-  if(!_angerSteamMat)_angerSteamMat=new THREE.MeshBasicMaterial({color:0xf8f9fa,transparent:true,opacity:0.86,depthWrite:false});
+  if(!_angerSteamGeo){_angerSteamGeo=new THREE.SphereGeometry(0.14,7,6);_angerSteamGeo.userData.shared=true;}
+  if(!_angerSteamMat){_angerSteamMat=new THREE.MeshBasicMaterial({color:0xf8f9fa,transparent:true,opacity:0.86,depthWrite:false});_angerSteamMat.userData.shared=true;}
   const fxG=new THREE.Group();fxG.position.set(0,yBase,0);fxG.visible=false;parentG.add(fxG);
   const puffs=[];
   [-0.44,0.44].forEach((sx,i)=>{
@@ -10393,6 +10393,7 @@ class WorldTourUltimateFinal{
   }
   loadLevel(idx){
     this.lvIdx=idx;const L=LEVELS[idx];this.audio.country=L.music;this._syncMinimapSize();
+    this.inSecretRoom=false;this._wardrobePreviewOpen=false;if(this.wardrobeStageG)this.wardrobeStageG.visible=false;if(this.worldG)this.worldG.visible=true;document.body.classList.remove('in-secret','in-wardrobe');
     this._disposeGroup(this.worldG);this._playerShadow=null;this._chefShadow=null;this.rugPatternId=null;
     this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
     this.zones=[];this.activeZoneIdx=0;this.hideSpots=[];this.shiftColls=[];this.diners=[];this.waiters=[];this.lineCooks=[];this.frontMats=[];this.midMats=[];this.cellarCutMats=[];this.hangingLights=[];this.candles=[];this.logs=[];this.waterZones=[];this.winMats=[];this.beamMats=[];this.frogs=[];this.fish=[];this.wildlife=[];this.ambientPts=[];this.swingers=[];
@@ -12229,7 +12230,7 @@ class WorldTourUltimateFinal{
     if(grp){grp.visible=true;grp.traverse(o=>{if(o.isMesh){o.visible=true;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m){m.opacity=1;m.depthWrite=true;m.transparent=false;m.needsUpdate=false;}});}});}
     if(mats)mats.forEach(m=>{if(m){m.opacity=1;m.depthWrite=true;m.transparent=false;}});
   }
-  startWithSwoop(){this._hideAll();document.body.classList.remove('in-menu');this.resetRun();this.state='swoop';this.swoopT=0;this._awaitingFirstMove=true;this.audio.mode='loading';document.getElementById('hud').classList.remove('hidden');const L=LEVELS[this.lvIdx],sp=ROOF_EXTERIOR_SPECS[L.id]||ROOF_EXTERIOR_SPECS.paris;const cb=document.getElementById('cinematic-badge'),ct=document.getElementById('cin-text');if(ct)ct.textContent=`${L.flag} ${(L.cityCountry||L.country).toUpperCase()} · ${sp.name}`;if(cb)cb.classList.add('show');document.body.classList.add('in-cinematic');this._setExteriorVisible(false);this._restoreGroupSolid(this.roofG,this.roofMats);this._restoreGroupSolid(this.frontWallG,this.frontMats);this._restoreGroupSolid(this.midWallG,this.midMats);try{this.audio.key();}catch(e){}}
+  startWithSwoop(){this._hideAll();this.inSecretRoom=false;this._wardrobePreviewOpen=false;if(this.wardrobeStageG)this.wardrobeStageG.visible=false;if(this.worldG)this.worldG.visible=true;document.body.classList.remove('in-menu','in-secret','in-wardrobe');this.resetRun();this.state='swoop';this.swoopT=0;this._awaitingFirstMove=true;this.audio.mode='loading';document.getElementById('hud').classList.remove('hidden');const L=LEVELS[this.lvIdx],sp=ROOF_EXTERIOR_SPECS[L.id]||ROOF_EXTERIOR_SPECS.paris;const cb=document.getElementById('cinematic-badge'),ct=document.getElementById('cin-text');if(ct)ct.textContent=`${L.flag} ${(L.cityCountry||L.country).toUpperCase()} · ${sp.name}`;if(cb)cb.classList.add('show');document.body.classList.add('in-cinematic');this._setExteriorVisible(false);this._restoreGroupSolid(this.roofG,this.roofMats);this._restoreGroupSolid(this.frontWallG,this.frontMats);this._restoreGroupSolid(this.midWallG,this.midMats);try{this.audio.key();}catch(e){}}
 
   _buildZones(L){
     const defs=ZONE_DEFS[L.id]||ZONE_DEFS.paris;
@@ -13276,8 +13277,9 @@ class WorldTourUltimateFinal{
         else if(isPenult){px=2.4;pz=-2.8;}
         else if(isTop){px=0.0;pz=-5.0;}
       }else{
-        if(isThird){px=-3.8;pz=2.0;}
-        else if(isPenult){px=3.4;pz=-0.2;}
+        // V137: Sign-aware comfortable hops into the top back-wall exit pipe (ALL L1-L9 steps <= 66% of base Rmax, zero dash required!)
+        if(isThird){const _pRef=xPat[(i-1+xPat.length)%xPat.length];px=_pRef>0.5?1.4:(_pRef<-0.5?-1.4:-1.4);pz=1.2;}
+        else if(isPenult){const _pPrev=this.secretPlatforms[i-1]?this.secretPlatforms[i-1].baseX:0;px=_pPrev>0?-1.2:1.2;pz=-1.4;}
         else if(isTop){px=0.0;pz=-5.0;}
       }
       const _pw=(cfg.platW||2.7);
