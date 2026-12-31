@@ -3667,16 +3667,16 @@ function stSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 
 // === DISTINCT WORLD TOUR LEVEL CONFIGS (3 COMPLETELY DIFFERENT ARCHITECTURES) ===
 const FACADE_PALETTES={
-  paris:    {wainscot:0x6e1f2d,trim:0xf5ebd6,plinth:0x3d141c,stripe:0xc9a24b,flowers:[0xff6b81,0xffe066,0xffffff]},
-  italy:    {wainscot:0xb85233,trim:0x6b7c3c,plinth:0x5e2a1b,stripe:0xf4d37c,flowers:[0xff595e,0xffca3a,0xff924c]},
-  japan:    {wainscot:0x362419,trim:0xc93b2b,plinth:0x1f140e,stripe:0xe6b85c,flowers:[0xffa8c5,0xffffff,0xffd6e0]},
-  australia:{wainscot:0x1c7288,trim:0xf4f7f8,plinth:0x10404d,stripe:0xf5c542,flowers:[0x4dabf7,0xffe066,0xffffff]},
-  russia:   {wainscot:0x1d4078,trim:0xe0b64a,plinth:0x102242,stripe:0xf0d27a,flowers:[0xff6b6b,0xffffff,0xffd43b]},
-  germany:  {wainscot:0x27593d,trim:0xc28e54,plinth:0x163322,stripe:0xe8c488,flowers:[0xff6b6b,0xffa94d,0xffe066]},
-  venice:   {wainscot:0xc96b63,trim:0xf7ecd8,plinth:0x6e3631,stripe:0x20a4b8,flowers:[0xff85a1,0xfff3bf,0x74c0fc]},
-  kyoto:    {wainscot:0x24345c,trim:0xb8a363,plinth:0x151f38,stripe:0xd94848,flowers:[0xffa8c5,0xfff3bf,0x94d82d]},
-  amsterdam:{wainscot:0x1f523a,trim:0xa84b36,plinth:0x123022,stripe:0xf2e6cc,flowers:[0xff4d6d,0xffc300,0xffffff]},
-  alpine:   {wainscot:0x8a5b38,trim:0x4a5b6e,plinth:0x472e1c,stripe:0xe6edf5,flowers:[0xff595e,0xffffff,0xffd43b]}
+  paris:    {wainscot:0x8a222a,trim:0xf5ebd6,plinth:0x4a1419,stripe:0xf4efe6,flowers:[0xe63946,0xff924c,0xffffff]},
+  italy:    {wainscot:0x346b3e,trim:0xf2e5cc,plinth:0x6e3a1f,stripe:0xf6f0e2,flowers:[0xff595e,0xffca3a,0xffffff]},
+  japan:    {wainscot:0x3b2619,trim:0x9e1f2b,plinth:0x1f140e,stripe:0xe6b85c,flowers:[0xffb3c8,0xffffff,0xffd6e0]},
+  australia:{wainscot:0x246a8a,trim:0xf4f7f8,plinth:0x164459,stripe:0xffffff,flowers:[0x4dabf7,0xffe066,0xffffff]},
+  russia:   {wainscot:0x22558a,trim:0xf0e4c8,plinth:0x5e281d,stripe:0xd9ad3c,flowers:[0xff6b6b,0xffffff,0xffd43b]},
+  germany:  {wainscot:0x4f331e,trim:0xf0e4cb,plinth:0x2c1b10,stripe:0xc28e54,flowers:[0xe63946,0xffa94d,0xffe066]},
+  venice:   {wainscot:0x3b6e52,trim:0xf5ecdc,plinth:0x8f5d4e,stripe:0x20a4b8,flowers:[0xff85a1,0xfff3bf,0xffffff]},
+  kyoto:    {wainscot:0x472d1e,trim:0xf0e3c8,plinth:0x291810,stripe:0xc93b2b,flowers:[0xe64935,0xffa94d,0xffd43b]},
+  amsterdam:{wainscot:0x214d38,trim:0xf0e9dc,plinth:0x153023,stripe:0xf2e6cc,flowers:[0xff4d6d,0xffc300,0xff8fab]},
+  alpine:   {wainscot:0x6b4326,trim:0xeef5fc,plinth:0x47382b,stripe:0xb82929,flowers:[0xe63946,0xffffff,0xffd43b]}
 };
 const SECRET_CONFIGS={
   paris:    {plats:6,  waterSpd:0.36, valves:0, bounce:false, stepDy:1.12, platW:3.1, platCol:0xb8844c, wallCol:0x382d28, theme:'bistro',  mechs:{2:'slide'}},
@@ -6160,16 +6160,16 @@ const COUNTRY_EXTERIOR_CFG = {
   alpine:    { fogNear:76, fogFar:192, grassA:0x487a42, grassB:0xe3ecf2, curb:0xa89f94, hill:0x586b7a, bldg:'chalet',    birds:6, birdCol:0x3d2e22, birdSpan:1.65, fx:'snow',   boat:false }
 };
 const ROOF_EXTERIOR_SPECS = {
-  paris:     {name:'LE PETIT BISTRO',   roofCol:'#303d54', roofAcc:'#526585', facBg:'#e3d1b3', facAcc:'#6b1e2a', roofStyle:'mansard',  facStyle:'limestone', signBg:'#521520', signFg:'#f8dfa0', smoke:true},
-  italy:     {name:"NONNA'S TRATTORIA", roofCol:'#a64829', roofAcc:'#c8643a', facBg:'#deb47a', facAcc:'#5c2c18', roofStyle:'barrel',   facStyle:'stucco',    signBg:'#3a5c2c', signFg:'#ffe8b8', smoke:true},
-  japan:     {name:'SAKURA IZAKAYA',    roofCol:'#28303d', roofAcc:'#455061', facBg:'#d8c2a4', facAcc:'#8c1d30', roofStyle:'kawara',   facStyle:'cedar',     signBg:'#2e1c18', signFg:'#ffd8b0', smoke:false},
-  australia: {name:'HARBOUR CAFÉ',      roofCol:'#2e5b78', roofAcc:'#6291ad', facBg:'#d8cbb4', facAcc:'#1a566e', roofStyle:'sail',     facStyle:'weather',   signBg:'#14435a', signFg:'#fff1cc', smoke:false},
-  russia:    {name:'GOLDEN SAMOVAR',    roofCol:'#1f5440', roofAcc:'#d8e6ed', facBg:'#cbb08c', facAcc:'#6b1a24', roofStyle:'cupola',   facStyle:'folk',      signBg:'#4d121a', signFg:'#ffd866', smoke:true},
-  germany:   {name:'PRETZEL & BEER',    roofCol:'#363a42', roofAcc:'#575c68', facBg:'#dfd0b2', facAcc:'#472c1a', roofStyle:'gable',    facStyle:'fachwerk',  signBg:'#224066', signFg:'#ffe39e', smoke:true},
-  venice:    {name:'CANAL TRATTORIA',   roofCol:'#9e4b30', roofAcc:'#bf6b46', facBg:'#d69b80', facAcc:'#dfd0be', roofStyle:'barrel',   facStyle:'venetian',  signBg:'#1c5244', signFg:'#ffe8ba', smoke:true},
-  kyoto:     {name:'KOI TEA HOUSE',     roofCol:'#303b36', roofAcc:'#506157', facBg:'#cbb496', facAcc:'#2c1d16', roofStyle:'pagoda',   facStyle:'shoji',     signBg:'#241a15', signFg:'#ffdfa0', smoke:false},
-  amsterdam: {name:'CANAL BAKERY',      roofCol:'#333942', roofAcc:'#555f6e', facBg:'#8f3f30', facAcc:'#e6d9c4', roofStyle:'dutch',    facStyle:'dutchbrick',signBg:'#1d3e6e', signFg:'#f5efe2', smoke:true},
-  alpine:    {name:'FONDUE CHALET',     roofCol:'#4c3120', roofAcc:'#e4eef5', facBg:'#7d5030', facAcc:'#b82929', roofStyle:'chalet',   facStyle:'logcabin',  signBg:'#452018', signFg:'#ffdf78', smoke:true}
+  paris:     {name:'LE PETIT BISTRO',   roofCol:'#34465e', roofAcc:'#5a7191', facBg:'#efe4ce', facAcc:'#8a222a', roofStyle:'mansard',  facStyle:'limestone', signBg:'#521520', signFg:'#f7d97e', smoke:true},
+  italy:     {name:"NONNA'S TRATTORIA", roofCol:'#b84b26', roofAcc:'#d46b3e', facBg:'#e8c184', facAcc:'#346b3e', roofStyle:'barrel',   facStyle:'stucco',    signBg:'#3a5c2c', signFg:'#fff2cf', smoke:true},
+  japan:     {name:'SAKURA IZAKAYA',    roofCol:'#253042', roofAcc:'#415169', facBg:'#f0e2c8', facAcc:'#9e1f2b', roofStyle:'kawara',   facStyle:'cedar',     signBg:'#2e1c18', signFg:'#ffd9df', smoke:false},
+  australia: {name:'HARBOUR CAFÉ',      roofCol:'#7c8b94', roofAcc:'#a37558', facBg:'#efeae0', facAcc:'#246a8a', roofStyle:'sail',     facStyle:'weather',   signBg:'#14435a', signFg:'#fff4cc', smoke:false},
+  russia:    {name:'GOLDEN SAMOVAR',    roofCol:'#ad4a33', roofAcc:'#e8f1f8', facBg:'#b8533b', facAcc:'#f0e4c8', roofStyle:'cupola',   facStyle:'folk',      signBg:'#4d121a', signFg:'#ffd966', smoke:true},
+  germany:   {name:'PRETZEL & BEER',    roofCol:'#8c3826', roofAcc:'#b55238', facBg:'#f0e5cc', facAcc:'#4a301d', roofStyle:'gable',    facStyle:'fachwerk',  signBg:'#224066', signFg:'#fff5df', smoke:true},
+  venice:    {name:'CANAL TRATTORIA',   roofCol:'#b35436', roofAcc:'#cf7452', facBg:'#e8c2a8', facAcc:'#f5ecdc', roofStyle:'barrel',   facStyle:'venetian',  signBg:'#1c5244', signFg:'#ffe8b8', smoke:false},
+  kyoto:     {name:'KOI TEA HOUSE',     roofCol:'#3b3532', roofAcc:'#5e524a', facBg:'#f2e6cb', facAcc:'#4a2f20', roofStyle:'pagoda',   facStyle:'shoji',     signBg:'#241a15', signFg:'#f5d08a', smoke:false},
+  amsterdam: {name:'CANAL BAKERY',      roofCol:'#b8552e', roofAcc:'#d47348', facBg:'#944332', facAcc:'#f0e9dc', roofStyle:'dutch',    facStyle:'dutchbrick',signBg:'#1d3e6e', signFg:'#ffde73', smoke:true},
+  alpine:    {name:'FONDUE CHALET',     roofCol:'#593822', roofAcc:'#f0f6fc', facBg:'#754b2c', facAcc:'#c4bdb0', roofStyle:'chalet',   facStyle:'logcabin',  signBg:'#452018', signFg:'#ffdf78', smoke:true}
 };
 function mkRoofTex(spec){
   const cv=document.createElement('canvas');cv.width=256;cv.height=256;const c=cv.getContext('2d');
@@ -8287,6 +8287,8 @@ class WorldTourUltimateFinal{
       fxCount=nFx;
     }
 
+    // === V125 POSTCARD-MATCHED 3D REGIONAL LANDSCAPE PROPS (ZERO COLLIDERS, GROUNDED!) ===
+    this._addPostcardLandscape(L,extG,horG,cfg,noSh);
     this._v76Audit=this._v76Audit||[];
     this._v76Audit.push({id,bldgCount,waterFeature,bridgeCount,treeCount,grassCount,propCount,orbitVisible:true});
 
@@ -8808,6 +8810,407 @@ class WorldTourUltimateFinal{
     this.frontFacadeZ=z;
   }
 
+
+  // === V125: POSTCARD-ACCURATE 3D LANDSCAPE PROPS (ALL 10 LEVELS, ZERO COLLIDERS, GROUNDED FLUSH) ===
+  _addPostcardLandscape(L,extG,horG,cfg,noSh){
+    const id=L.id||'paris';
+    const b=L.bounds||{minX:-24,maxX:24,minZ:-26,maxZ:20};
+    const fZ=L.layout==='canal'?9.2:(this.frontFacadeZ||17.0);
+    const lX=b.minX, rX=b.maxX, bZ=b.minZ;
+    const mkM=(hex,r=.82,m=0,opts={})=>new THREE.MeshStandardMaterial({color:hex,roughness:r,metalness:m,...opts});
+    const addG=(parent,mesh,x,yBase,z,h)=>{mesh.position.set(x,yBase+h*0.5,z);mesh.castShadow=false;mesh.receiveShadow=false;parent.add(mesh);return mesh;};
+    const ironM=mkM(0x22262e,.42,.72);
+    const woodM=mkM(0x5d3d24,.84);
+    const stoneM=mkM(0xd8d0c0,.82);
+    const warmM=new THREE.MeshBasicMaterial({color:0xffdf8e});
+    const snowM=mkM(0xf2f7fc,.90);
+    this._v125LandAudit=this._v125LandAudit||[];
+    let added=0;
+
+    // Shared mini helpers
+    const addLampPost=(x,z)=>{
+      addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.10,.16,3.8,6),ironM),x,0,z,3.8);
+      addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.24,.18,.18,6),ironM),x,3.78,z,.18);
+      addG(extG,new THREE.Mesh(new THREE.OctahedronGeometry(.26,0),warmM),x,3.96,z,.46);
+      addG(extG,new THREE.Mesh(new THREE.ConeGeometry(.32,.22,6),ironM),x,4.38,z,.22);
+      added++;
+    };
+    const addBoxwood=(x,z,potCol=0xa85636,leafCol=0x3a7a42,sc=1)=>{
+      addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.42*sc,.30*sc,.62*sc,8),mkM(potCol,.78)),x,0,z,.62*sc);
+      addG(extG,new THREE.Mesh(new THREE.SphereGeometry(.52*sc,8,6),mkM(leafCol,.88)),x,.56*sc,z,.88*sc);
+      added++;
+    };
+    const addSpruce=(x,z,sc=1,snowy=false)=>{
+      addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.22*sc,.28*sc,1.6*sc,6),woodM),x,0,z,1.6*sc);
+      const leafM=mkM(snowy?0x2d5444:0x2e5e3a,.88);
+      [[1.7,2.4,1.2],[1.3,2.2,2.8],[0.88,1.9,4.2]].forEach(([rad,h,yb])=>{
+        addG(extG,new THREE.Mesh(new THREE.ConeGeometry(rad*sc,h*sc,7),leafM),x,yb*sc,z,h*sc);
+        if(snowy){
+          addG(extG,new THREE.Mesh(new THREE.ConeGeometry(rad*0.72*sc,h*0.42*sc,7),snowM),x,(yb+h*0.60)*sc,z,h*0.42*sc);
+        }
+      });
+      added++;
+    };
+    const addSplitFence=(x0,z0,x1,z1)=>{
+      const dx=x1-x0,dz=z1-z0,len=Math.hypot(dx,dz),ang=Math.atan2(dx,dz);
+      const posts=Math.max(2,Math.round(len/2.8));
+      for(let i=0;i<=posts;i++){
+        const t=i/posts;
+        addG(extG,new THREE.Mesh(new THREE.BoxGeometry(.18,.95,.18),woodM),x0+dx*t,0,z0+dz*t,.95);
+      }
+      [.36,.74].forEach(ry=>{
+        const rl=new THREE.Mesh(new THREE.BoxGeometry(.10,.10,len),woodM);
+        rl.position.set((x0+x1)/2,ry,(z0+z1)/2);rl.rotation.y=ang;extG.add(rl);
+      });
+      added++;
+    };
+    const addFirewood=(x,z,rotY=0)=>{
+      const fg=new THREE.Group();fg.position.set(x,0,z);fg.rotation.y=rotY;extG.add(fg);
+      const barkM=mkM(0x52341e,.92),endM=mkM(0xc49562,.86);
+      for(let row=0;row<3;row++){
+        const cnt=4-row;
+        for(let c=0;c<cnt;c++){
+          const lg=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.85,6),barkM);
+          lg.rotation.x=Math.PI/2;
+          lg.position.set((c-(cnt-1)/2)*.29,.14+row*.24,0);
+          fg.add(lg);
+          const cap=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.87,6),endM);
+          cap.rotation.x=Math.PI/2;cap.position.copy(lg.position);fg.add(cap);
+        }
+      }
+      added++;
+    };
+
+    if(id==='paris'){
+      // Classic Parisian black iron lamps + sidewalk bollards + corner boxwood planters
+      addLampPost(lX-3.4,fZ+3.8);
+      addLampPost(rX+3.4,fZ+3.8);
+      addLampPost(lX-5.2,bZ+6.0);
+      addLampPost(rX+5.2,bZ+6.0);
+      addBoxwood(lX-1.6,fZ+2.2,0xb86643,0x3f8046,1.05);
+      addBoxwood(rX+1.6,fZ+2.2,0xb86643,0x3f8046,1.05);
+      [-1.0,1.0].forEach(sd=>{
+        const bx=sd<0?lX-2.8:rX+2.8;
+        [fZ+1.2,fZ-1.4].forEach(bz=>addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.11,.14,.85,6),ironM),bx,0,bz,.85));
+      });
+    }else if(id==='italy'){
+      // Slender Tuscan cypress trees framing rolling hills + low warm-stone courtyard walls
+      const cypM=mkM(0x2e572b,.90);
+      const addCypress=(x,z,sc=1)=>{
+        addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.16*sc,.22*sc,1.4*sc,6),woodM),x,0,z,1.4*sc);
+        addG(extG,new THREE.Mesh(new THREE.ConeGeometry(.82*sc,6.4*sc,8),cypM),x,1.2*sc,z,6.4*sc);
+        added++;
+      };
+      addCypress(lX-6.2,fZ-1.5,1.05);addCypress(lX-8.8,bZ+8.5,1.25);addCypress(lX-5.4,bZ-4.0,1.15);
+      addCypress(rX+6.2,fZ-1.5,1.05);addCypress(rX+8.8,bZ+8.5,1.20);addCypress(rX+5.4,bZ-4.0,1.10);
+      // Low Tuscan stone terrace walls outside side edges
+      const terraM=mkM(0xc99c6e,.86);
+      [-1,1].forEach(sd=>{
+        const wx=sd<0?lX-4.6:rX+4.6;
+        addG(extG,new THREE.Mesh(new THREE.BoxGeometry(.85,1.05,11.0),terraM),wx,0,fZ-8.0,1.05);
+        addG(extG,new THREE.Mesh(new THREE.BoxGeometry(1.05,.18,11.2),stoneM),wx,1.05,fZ-8.0,.18);
+        addBoxwood(wx,fZ-2.0,0xb85233,0x497d38,0.95);
+        added++;
+      });
+    }else if(id==='japan'){
+      // Sakura cherry blossom trees flanking the izakaya + warm wooden A-frame menu stands
+      const sakM=mkM(0xffb5c8,.82), sak2M=mkM(0xffdbe5,.84);
+      const addSakura=(x,z,sc=1)=>{
+        addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.24*sc,.34*sc,3.4*sc,6),woodM),x,0,z,3.4*sc);
+        [[0,3.6,0,2.1],[-1.2,3.1,0.5,1.4],[1.1,3.3,-0.4,1.5],[0.3,4.3,0.4,1.3]].forEach(([ox,oy,oz,r],i)=>{
+          addG(extG,new THREE.Mesh(new THREE.DodecahedronGeometry(r*sc,0),i%2===0?sakM:sak2M),x+ox*sc,oy*sc,z+oz*sc,r*1.2*sc);
+        });
+        added++;
+      };
+      addSakura(lX-5.8,fZ-1.2,1.1);addSakura(rX+5.8,fZ-1.2,1.15);
+      addSakura(lX-6.8,bZ+6.5,1.2);addSakura(rX+6.8,bZ+6.5,1.1);
+      // Warm stone lanterns flanking exterior corners
+      [lX-2.8,rX+2.8].forEach(lx=>{
+        addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.26,.34,1.25,6),stoneM),lx,0,fZ+2.6,1.25);
+        addG(extG,new THREE.Mesh(new THREE.BoxGeometry(.48,.48,.48),warmM),lx,1.25,fZ+2.6,.48);
+        addG(extG,new THREE.Mesh(new THREE.ConeGeometry(.56,.34,4),stoneM),lx,1.73,fZ+2.6,.34);
+        added++;
+      });
+    }else if(id==='australia'){
+      // Tall curved coastal palms + blue harbour post-and-rail balustrade + distant white sailboat sails
+      const palmM=mkM(0x3f8a42,.80), tealM=mkM(0x246a8a,.58);
+      const addPalm=(x,z,tilt=0.14)=>{
+        const pg=new THREE.Group();pg.position.set(x,0,z);extG.add(pg);
+        for(let s=0;s<6;s++){
+          const seg=new THREE.Mesh(new THREE.CylinderGeometry(.18-s*.015,.22-s*.015,1.35,6),mkM(0x7c5a3c,.88));
+          seg.position.set(s*tilt*1.1,.65+s*1.25,0);seg.rotation.z=-tilt;pg.add(seg);
+        }
+        const tx=5*tilt*1.1, ty=7.6;
+        for(let f=0;f<6;f++){
+          const a=(f/6)*Math.PI*2;
+          const fr=new THREE.Mesh(new THREE.BoxGeometry(.55,.08,3.2),palmM);
+          fr.position.set(tx+Math.sin(a)*1.4,ty-0.2,Math.cos(a)*1.4);
+          fr.rotation.y=a;fr.rotation.x=0.38;pg.add(fr);
+        }
+        added++;
+      };
+      addPalm(rX+5.4,fZ-2.5,0.12);
+      addPalm(lX-5.8,fZ-4.5,-0.10);
+      addPalm(rX+7.2,bZ+6.0,0.14);
+      // Blue coastal boardwalk rail flanking sides
+      [-1,1].forEach(sd=>{
+        const rx=sd<0?lX-3.2:rX+3.2;
+        for(let i=0;i<=4;i++)addG(extG,new THREE.Mesh(new THREE.BoxGeometry(.16,1.05,.16),tealM),rx,0,fZ-12+i*3.0,1.05);
+        addG(extG,new THREE.Mesh(new THREE.BoxGeometry(.14,.10,12.2),tealM),rx,.96,fZ-6.0,.10);
+        addG(extG,new THREE.Mesh(new THREE.BoxGeometry(.10,.08,12.2),tealM),rx,.52,fZ-6.0,.08);
+      });
+      addBoxwood(rX+1.9,fZ+2.0,0xc0663d,0x3a8744,1.0);
+    }else if(id==='russia'){
+      // Snowy spruce trees flanking corners + classic black iron lamp post
+      addSpruce(lX-5.4,fZ+1.2,1.15,true);
+      addSpruce(rX+5.4,fZ+1.2,1.05,true);
+      addSpruce(lX-7.2,bZ+8.0,1.3,true);
+      addSpruce(rX+7.2,bZ+8.0,1.25,true);
+      addLampPost(lX-2.8,fZ+3.8);
+      addLampPost(rX+2.8,fZ+3.8);
+      // Low rounded snowdrifts flanking outer wall base
+      [lX-2.2,rX+2.2].forEach(sx=>{
+        const sd=new THREE.Mesh(new THREE.SphereGeometry(1.5,8,6),snowM);
+        sd.scale.set(1.4,0.34,1.1);sd.position.set(sx,0.14,fZ+0.9);extG.add(sd);added++;
+      });
+    }else if(id==='germany'){
+      // Bavarian split-rail meadow fences + stacked firewood + lush pines
+      addSplitFence(lX-6.5,fZ-1.5,lX-3.2,fZ+3.5);
+      addSplitFence(rX+3.2,fZ+3.5,rX+6.5,fZ-1.5);
+      addFirewood(lX-1.6,fZ-5.5,Math.PI/2);
+      addFirewood(rX+1.6,fZ-5.5,Math.PI/2);
+      addSpruce(lX-8.0,bZ+5.0,1.25,false);
+      addSpruce(rX+8.0,bZ+5.0,1.20,false);
+      addBoxwood(lX-2.2,fZ+2.0,0x995232,0x3c7d3b,1.0);
+      addBoxwood(rX+2.2,fZ+2.0,0x995232,0x3c7d3b,1.0);
+    }else if(id==='venice'){
+      // Wooden canal mooring poles (pali) + docked sleek dark gondola beside canal edge
+      const poleM=mkM(0x4a311e,.88), gondM=mkM(0x1e2026,.32,.25);
+      [-14,-7,7,14].forEach(px=>{
+        const pz=fZ+4.8+(Math.abs(px)%3)*0.4;
+        addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,3.1,7),poleM),px,-0.6,pz,3.1);
+        addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.28,7),mkM(0xc93b3b,.6)),px,1.9,pz,.28);
+        added++;
+      });
+      // Classic Venetian gondola silhouette floating safely in the canal strip
+      const gg=new THREE.Group();gg.position.set(11.5,-0.10,fZ+5.6);gg.rotation.y=0.06;extG.add(gg);
+      const hull=new THREE.Mesh(new THREE.BoxGeometry(5.6,.52,1.25),gondM);hull.position.y=0.22;gg.add(hull);
+      [-1,1].forEach(sd=>{
+        const tip=new THREE.Mesh(new THREE.ConeGeometry(.42,1.45,5),gondM);
+        tip.rotation.z=sd*1.12;tip.position.set(sd*3.15,.62,0);gg.add(tip);
+      });
+      const seat=new THREE.Mesh(new THREE.BoxGeometry(1.1,.28,.98),mkM(0xa62632,.7));
+      seat.position.set(0,.52,0);gg.add(seat);
+      added++;
+    }else if(id==='kyoto'){
+      // Vermilion torii gate framing left garden path + autumn crimson/amber maples + stone lantern
+      const toriiM=mkM(0xc42b23,.52), darkCapM=mkM(0x211d1c,.65);
+      const tg=new THREE.Group();tg.position.set(lX-4.8,0,fZ+0.8);tg.rotation.y=0.28;extG.add(tg);
+      [-1.4,1.4].forEach(px=>addG(tg,new THREE.Mesh(new THREE.CylinderGeometry(.19,.24,4.2,8),toriiM),px,0,0,4.2));
+      addG(tg,new THREE.Mesh(new THREE.BoxGeometry(4.1,.30,.34),toriiM),0,3.25,0,.30);
+      addG(tg,new THREE.Mesh(new THREE.BoxGeometry(4.8,.36,.44),toriiM),0,4.15,0,.36);
+      addG(tg,new THREE.Mesh(new THREE.BoxGeometry(5.1,.16,.54),darkCapM),0,4.48,0,.16);
+      added++;
+      // Vibrant autumn crimson & amber maple trees flanking the teahouse
+      const mapleCols=[0xd93829,0xef7b2c,0xf0a830];
+      const addMaple=(x,z,sc=1,ci=0)=>{
+        addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.22*sc,.30*sc,3.2*sc,6),woodM),x,0,z,3.2*sc);
+        [[0,3.4,0,2.0],[-1.1,2.9,0.4,1.4],[1.1,3.1,-0.3,1.4]].forEach(([ox,oy,oz,r],i)=>{
+          addG(extG,new THREE.Mesh(new THREE.DodecahedronGeometry(r*sc,0),mkM(mapleCols[(ci+i)%3],.84)),x+ox*sc,oy*sc,z+oz*sc,r*1.15*sc);
+        });
+        added++;
+      };
+      addMaple(lX-6.8,bZ+8.0,1.2,0);addMaple(rX+5.8,fZ+0.5,1.15,1);addMaple(rX+7.0,bZ+6.5,1.25,0);
+      // Stone garden lantern on right
+      addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.28,.38,1.2,6),stoneM),rX+2.9,0,fZ+2.2,1.2);
+      addG(extG,new THREE.Mesh(new THREE.BoxGeometry(.48,.46,.48),warmM),rX+2.9,1.2,fZ+2.2,.46);
+      addG(extG,new THREE.Mesh(new THREE.ConeGeometry(.58,.34,4),stoneM),rX+2.9,1.66,fZ+2.2,.34);
+      added++;
+    }else if(id==='amsterdam'){
+      // Colorful red/yellow/pink tulip planter beds + wooden cheese cart loaded with Gouda wheels!
+      const tCols=[0xe63946,0xffd43b,0xff758f];
+      const addTulipBox=(x,z,w=2.8)=>{
+        addG(extG,new THREE.Mesh(new THREE.BoxGeometry(w,.52,.92),woodM),x,0,z,.52);
+        const n=Math.max(5,Math.round(w*2.6));
+        for(let i=0;i<n;i++){
+          const fx=x-w*0.42+i*(w*0.84/(n-1));
+          addG(extG,new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.34,5),mkM(0x3b8744,.85)),fx,.48,z,.34);
+          addG(extG,new THREE.Mesh(new THREE.SphereGeometry(.14,6,5),mkM(tCols[i%3],.65)),fx,.78,z,.24);
+        }
+        added++;
+      };
+      addTulipBox(lX-3.2,fZ+2.4,3.0);
+      addTulipBox(rX+3.2,fZ+2.4,3.0);
+      addTulipBox(-9.5,fZ+2.9,2.8);
+      addTulipBox(9.5,fZ+2.9,2.8);
+      // Charming wooden cheese cart near right corner (well clear of spawn!)
+      const cg=new THREE.Group();cg.position.set(rX+2.4,0,fZ-1.4);cg.rotation.y=-0.35;extG.add(cg);
+      addG(cg,new THREE.Mesh(new THREE.BoxGeometry(2.1,.28,1.25),woodM),0,.48,0,.28);
+      [-.85,.85].forEach(wx=>[-.66,.66].forEach(wz=>{
+        const wh=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.12,10),woodM);
+        wh.rotation.x=Math.PI/2;wh.position.set(wx,.38,wz);cg.add(wh);
+      }));
+      const goudaM=mkM(0xf2b72e,.48);
+      [[-.55,0],[-.02,0],[.52,0],[-.28,.34],[.26,.34]].forEach(([gx,gy])=>{
+        addG(cg,new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.26,10),goudaM),gx,.76+gy,0,.26);
+      });
+      added++;
+    }else if(id==='alpine'){
+      // Snow-laden spruce trees + split-rail alpine fence + stacked firewood + stone path drifts
+      addSpruce(lX-5.6,fZ+0.6,1.25,true);
+      addSpruce(rX+5.6,fZ+0.6,1.20,true);
+      addSpruce(lX-7.8,bZ+6.5,1.4,true);
+      addSpruce(rX+7.8,bZ+6.5,1.35,true);
+      addSplitFence(lX-6.8,fZ-2.5,lX-3.0,fZ+2.8);
+      addSplitFence(rX+3.0,fZ+2.8,rX+6.8,fZ-2.5);
+      addFirewood(lX-1.5,fZ-4.8,Math.PI/2);
+      addFirewood(rX+1.5,fZ-4.8,Math.PI/2);
+      [lX-2.6,rX+2.6].forEach(sx=>{
+        const sd=new THREE.Mesh(new THREE.SphereGeometry(1.7,8,6),snowM);
+        sd.scale.set(1.4,0.36,1.15);sd.position.set(sx,0.16,fZ+1.2);extG.add(sd);added++;
+      });
+    }
+    this._v125LandAudit.push({id,propsAdded:added});
+  }
+
+  // === V125: POSTCARD-ACCURATE 3D FACADE & ARCHITECTURAL DETAILS (ALL 10 LEVELS, ZERO Z-FIGHTING) ===
+  _addPostcardFacadeDetails(L,eg,rg,ctx){
+    const {cx,cz,frontZ,backZ,leftX,rightX,wallTop,rw,rd,rm,fm,trimM,goldM,ironM,stoneM,shutterM,woodPostM,glassM,bulbM,awnMat,addP}=ctx;
+    const id=L.id||'paris';
+    const snowM=this._cutMat(this.roofMats,{color:0xf2f7fb,roughness:.92});
+    this._v125FacAudit=this._v125FacAudit||[];
+    let details=0;
+
+    if(id==='paris'){
+      // Crimson bistro pilasters flanking ground floor + flower boxes on front mansard dormers
+      [-18,-10.5,10.5,18].forEach(ox=>{
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(.42,wallTop*0.48,.22),trimM),cx+ox,wallTop*0.24,frontZ+0.14);
+        details++;
+      });
+      // Classic mansard dormer flower boxes
+      [-10,-3,4,11].forEach(dx=>{
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(1.6,.24,.28),woodPostM),cx+dx,wallTop+1.16,cz+rd*0.41+1.14);
+        [-.48,0,.48].forEach((fx,fi)=>addP(rg,new THREE.Mesh(new THREE.SphereGeometry(.14,6,5),_basMat({color:fi===1?0xff924c:0xe63946})),cx+dx+fx,wallTop+1.34,cz+rd*0.41+1.16));
+        details++;
+      });
+    }else if(id==='italy'){
+      // Climbing Tuscan grapevine wrapping right front corner & upper eaves
+      const vineM=_stdMat({color:0x3f7836,roughness:.88});
+      for(let i=0;i<7;i++){
+        const vy=1.2+i*0.95;
+        addP(eg,new THREE.Mesh(new THREE.DodecahedronGeometry(.36+(i%2)*.10,0),vineM),rightX+.16,vy,frontZ+.16-(i>3?(i-3)*.55:0));
+      }
+      for(let i=0;i<6;i++){
+        addP(eg,new THREE.Mesh(new THREE.DodecahedronGeometry(.34+(i%2)*.08,0),vineM),rightX-1.0-i*1.2,4.45+(i%2)*.18,frontZ+.20);
+      }
+      // Warm terracotta flower pots flanking front piers
+      [leftX+1.4,rightX-1.4].forEach(px=>{
+        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(.42,.30,.60,8),_stdMat({color:0xb85233,roughness:.82})),px,.30,frontZ+.55);
+        addP(eg,new THREE.Mesh(new THREE.SphereGeometry(.46,8,6),vineM),px,.82,frontZ+.55);
+      });
+      details+=2;
+    }else if(id==='japan'){
+      // Deep crimson 3-panel noren doorway curtain + glowing red chochin paper lanterns
+      const norenM=_stdMat({color:0xa8202c,roughness:.76,side:THREE.DoubleSide});
+      [-1.05,0,1.05].forEach(nx=>{
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(.96,1.35,.06),norenM),cx+nx,3.35,frontZ+.28);
+      });
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(3.5,.10,.10),woodPostM),cx,4.05,frontZ+.28);
+      const redLanM=_basMat({color:0xff5d3b});
+      [-7.2,-12.5,7.2,12.5].forEach(lx=>{
+        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.42,5),ironM),cx+lx,wallTop-.18,frontZ+.65);
+        const ln=new THREE.Mesh(new THREE.SphereGeometry(.38,8,6),redLanM);
+        ln.scale.set(0.95,1.25,0.95);addP(eg,ln,cx+lx,wallTop-.65,frontZ+.65);
+        details++;
+      });
+    }else if(id==='australia'){
+      // Crisp coastal white/teal corrugated awning trim + side serving counter bar
+      const tealM=_stdMat({color:0x246a8a,roughness:.58});
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.98,.28,.22),tealM),cx,wallTop-.12,frontZ+.18);
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(6.8,.22,1.1),woodPostM),rightX+.55,1.55,cz+2.0);
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(6.8,.12,1.45),awnMat),rightX+.72,3.65,cz+2.0).rotation.z=-0.32;
+      details+=2;
+    }else if(id==='russia'){
+      // Carved cream gingerbread zig-zag fascia trim along front & sides
+      for(let ox=-rw*0.44;ox<=rw*0.44;ox+=1.6){
+        addP(eg,new THREE.Mesh(new THREE.ConeGeometry(.38,.52,4),trimM),cx+ox,wallTop-.30,frontZ+.24).rotation.z=Math.PI;
+      }
+      // Snow caps along upper front window sills
+      [-14,-7.8,7.8,14].forEach(ox=>{
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(2.7,.16,.44),snowM),cx+ox,4.58,frontZ+.30);
+      });
+      details+=2;
+    }else if(id==='germany'){
+      // Authentic Bavarian half-timber (fachwerk) beams & X-braces across upper front wall
+      const timberM=_stdMat({color:0x4a301d,roughness:.84});
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.96,.24,.18),timberM),cx,4.15,frontZ+.14);
+      [-17.2,-11.0,-4.8,4.8,11.0,17.2].forEach(tx=>{
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(.22,wallTop-4.15,.18),timberM),cx+tx,(wallTop+4.15)/2,frontZ+.14);
+      });
+      [-14.1,-7.9,7.9,14.1].forEach(bx=>{
+        [-1,1].forEach(sd=>{
+          const br=new THREE.Mesh(new THREE.BoxGeometry(.16,3.2,.16),timberM);
+          br.rotation.z=sd*0.62;br.position.set(cx+bx,7.0,frontZ+.15);eg.add(br);
+        });
+      });
+      details+=3;
+    }else if(id==='venice'){
+      // Romantic arched colonnade loggia columns along front lower edge (clear of entrance!)
+      [-16.5,-11.5,-6.5,6.5,11.5,16.5].forEach(px=>{
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(.72,.28,.72),stoneM),cx+px,.14,frontZ+.48);
+        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,3.6,8),stoneM),cx+px,2.08,frontZ+.48);
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(.68,.24,.68),stoneM),cx+px,3.96,frontZ+.48);
+        details++;
+      });
+      // Cream stone balcony cornice tying the colonnade
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.94,.26,.65),stoneM),cx,4.16,frontZ+.42);
+    }else if(id==='kyoto'){
+      // Glowing cream oval paper lanterns at all 4 eaves corners + wooden engawa railing accents
+      const creamLanM=_basMat({color:0xfff0c2});
+      [[leftX-.55,frontZ+.55],[rightX+.55,frontZ+.55],[leftX-.55,backZ-.55],[rightX+.55,backZ-.55]].forEach(([lx,lz])=>{
+        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.48,5),ironM),lx,wallTop-.15,lz);
+        const ln=new THREE.Mesh(new THREE.SphereGeometry(.42,8,6),creamLanM);
+        ln.scale.set(0.92,1.28,0.92);addP(eg,ln,lx,wallTop-.65,lz);
+        details++;
+      });
+      [-1,1].forEach(sd=>{
+        const rx=sd<0?leftX-.68:rightX+.68;
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(.18,.12,rd*0.72),woodPostM),rx,1.18,cz);
+        for(let oz=-rd*0.32;oz<=rd*0.32;oz+=2.4)addP(eg,new THREE.Mesh(new THREE.BoxGeometry(.14,1.18,.14),woodPostM),rx,.59,cz+oz);
+      });
+    }else if(id==='amsterdam'){
+      // Iconic white-trimmed Dutch curved bell gable accents + glowing golden cheese wheel window displays
+      const goudaM=_stdMat({color:0xf2b72e,roughness:.44});
+      [-14,-7.8,7.8,14].forEach(ox=>{
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(2.6,.22,.26),stoneM),cx+ox,4.45,frontZ+.16);
+      });
+      [-13.5,-8.5,8.5,13.5].forEach(ox=>{
+        [1.1,1.65].forEach((gy,gi)=>{
+          const wh=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.16,10),goudaM);
+          wh.rotation.x=Math.PI/2;wh.position.set(cx+ox,gy,frontZ+.22);eg.add(wh);
+        });
+        details++;
+      });
+    }else if(id==='alpine'){
+      // Carved wooden second-floor balcony railing with snow cap + icicles along eaves
+      const balM=_stdMat({color:0x633f24,roughness:.84});
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.58,.18,.88),balM),cx,4.35,frontZ+.52);
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.58,.14,.14),balM),cx,5.28,frontZ+.88);
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.59,.14,.20),snowM),cx,5.42,frontZ+.88);
+      for(let bx=-rw*0.26;bx<=rw*0.26;bx+=0.85){
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(.12,.88,.12),balM),cx+bx,4.82,frontZ+.88);
+      }
+      // Subtle translucent icicles hanging beneath front roof overhang
+      const iceM=_basMat({color:0xdaf0ff,transparent:true,opacity:.82});
+      for(let ix=-rw*0.44;ix<=rw*0.44;ix+=2.1){
+        const ih=0.45+(Math.abs(Math.round(ix))%3)*0.22;
+        addP(eg,new THREE.Mesh(new THREE.ConeGeometry(.09,ih,5),iceM),cx+ix,wallTop-.18-ih*0.5,frontZ+.52).rotation.x=Math.PI;
+      }
+      details+=2;
+    }
+    this._v125FacAudit.push({id,details});
+  }
+
   _buildRestaurantRoofAndExterior(L){
     const spec=ROOF_EXTERIOR_SPECS[L.id]||ROOF_EXTERIOR_SPECS.paris;
     const fp=FACADE_PALETTES[L.id]||FACADE_PALETTES.paris;
@@ -9189,6 +9592,8 @@ class WorldTourUltimateFinal{
       addP(eg,new THREE.Mesh(new THREE.SphereGeometry(.20,7,5),bulbM),rightX+.28,3.6,lz);
     });
 
+    // === 9. V125 POSTCARD-MATCHED FACADE & ARCHITECTURAL DETAILS ===
+    this._addPostcardFacadeDetails(L,eg,rg,{cx,cz,frontZ,backZ,leftX,rightX,wallTop,rw,rd,rm,fm,trimM,goldM,ironM,stoneM,shutterM,woodPostM,glassM,bulbM,awnMat,addP});
     this.roofAudit.push({id:L.id,name:spec.name,roofStyle:spec.roofStyle,facStyle:spec.facStyle,hasTex:!!(roofTex&&facTex&&signTex&&awnTex),wall:[wallMinX,wallMaxX,wallMinZ,wallMaxZ],roof:[cx-sealW/2,cx+sealW/2,cz-sealD/2,cz+sealD/2],frontOverhang:+(cz+sealD/2-wallMaxZ).toFixed(2),windows:14,quoins:4,festoon:3,hangingSign:true,sideProps:true});
   }
 
