@@ -2886,7 +2886,8 @@
   .mg-mini{width:9px!important;height:9px!important;background:#ff6b6b!important;border:none!important;border-top:2px solid #f4a261!important;border-radius:0!important;transform:none!important;clip-path:polygon(0% 0%,100% 0%,50% 100%)!important;filter:drop-shadow(0 0 0.7px #1a0d00)!important;}
   .mg-crumb{width:6px!important;height:6px!important;background:#fff3bf!important;border:1px solid #1f1600!important;border-radius:50%!important;}
   .mg-star{width:10px!important;height:10px!important;background:#ffd43b!important;border:none!important;clip-path:polygon(50% 0%,62% 36%,100% 36%,69% 58%,80% 96%,50% 72%,20% 96%,31% 58%,0% 36%,38% 36%)!important;filter:drop-shadow(0 0 0.8px #2b1a00)!important;}
-  .mg-key{width:9px!important;height:9px!important;background:#ffe066!important;border:none!important;border-radius:0!important;transform:none!important;clip-path:polygon(35% 0%,65% 0%,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0% 65%,0% 35%,35% 35%)!important;filter:drop-shadow(0 0 0.7px #1f1600)!important;}
+  .mg-key{width:13px!important;height:9px!important;background:none!important;border:none!important;border-radius:0!important;transform:none!important;clip-path:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;filter:none!important;}
+  .mg-key svg{width:100%!important;height:100%!important;display:block!important;overflow:visible!important;}
   .mg-hole{background:#141820!important;border:1.5px solid #63e6be!important;border-radius:50% 50% 1px 1px!important;}
   .mg-chef{background:#d62828!important;border:1.2px solid #fff!important;border-radius:50%!important;}
   .mg-clean{background:#9b5de5!important;border:1.2px solid #fff!important;border-radius:1px!important;}
@@ -2899,6 +2900,7 @@
     .v113-mg-row{gap:2px 6px!important;}
     .v113-mg-bonuses{font-size:7.2px!important;gap:1.5px 6px!important;}
     .mg-ico{width:6.5px!important;height:6.5px!important;}
+    .mg-key{width:11px!important;height:7.5px!important;}
   }
 
   /* === V115: PC-ONLY Controls Overlay & Toggle Buttons (HIDDEN on mobile/touch!) === */
@@ -3165,7 +3167,7 @@
           <span class="v113-mg-chip"><i class="mg-ico mg-mini"></i>Pizza Slice <b>+150</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-crumb"></i>Crumb <b>+50</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-star"></i>Star <b>+300</b></span>
-          <span class="v113-mg-chip"><i class="mg-ico mg-key"></i>Key <b>+500</b></span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-key" aria-hidden="true"><svg viewBox="0 0 24 14" xmlns="http://www.w3.org/2000/svg"><path fill="#facc15" stroke="#1e293b" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd" d="M6.5 1.8a5.2 5.2 0 1 0 4.65 7.5H16.2v3.1h2.4V9.3h1.6v3.6h2.4V6.2H11.15A5.2 5.2 0 0 0 6.5 1.8zm0 3.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></i>Key <b>+500</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-hole"></i>Hole <b>×2</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-chef"></i>Chef</span>
           <span class="v113-mg-chip"><i class="mg-ico mg-clean"></i>Cleaner</span>
@@ -6363,6 +6365,7 @@ class WorldTourUltimateFinal{
     if(this.tod==='breakfast'){
       const _bfPts=_isCanal?[[-4.2,.5,6.8],[4.6,.5,6.4]]:[[-4.2,.5,12.2],[4.6,.5,11.6]];
       _bfPts.forEach(([x,y,z])=>{this._addColl('crumb',x,y,z);const c=this.colls[this.colls.length-1];if(c)this.shiftColls.push(c);});
+      if(this._auditAndFixCollectibles)this._auditAndFixCollectibles();
     }else if(this.tod==='dinner'){
       const _dnPts=_isCanal?[[-5.0,.6,7.2],[5.0,.6,6.8]]:[[-5.0,.6,9.2],[5.0,.6,8.4]];
       _dnPts.forEach(([x,y,z])=>{this._addColl('star',x,y,z);const c=this.colls[this.colls.length-1];if(c)this.shiftColls.push(c);});
@@ -6370,110 +6373,244 @@ class WorldTourUltimateFinal{
     }
   }
   _enforceStarSeparation(){
-    // V119: Guarantee EVERY star collectible is >= 3.2u horizontally from Key, Signature Cheese, Vault,
-    // Mouse Holes, and other pickups so zero stars ever overlap an objective icon on the mini-map or in 3D.
-    if(!this.colls||!this.colls.length)return;
+    return this._auditAndFixCollectibles();
+  }
+  _auditAndFixCollectibles(){
+    // V121: Comprehensive 10-level collectible obtainability audit!
+    // Checks every star, pizza (mini), croissant (crumb), and Golden Key against:
+    //  1. Actual level bounds / exterior & interior walls (>= 0.85u clearance)
+    //  2. All solid counters, tables, props, hiding alcoves & arches (>= 0.85u) + narrow-slot wedge check
+    //  3. Locked vaults (keeps non-cheese pickups strictly outside)
+    //  4. Canal water zones (requires solid pier/deck/log) & jump-reachable height
+    //  5. Star >= 3.25u horizontal separation from Golden Key / Cheese / Vault / Holes / Exit
+    // Nudges blocked items to nearest verified open floor spot, or removes unplaceable extras
+    // so HUD denominators (computed from this.colls) reflect 100% obtainable items.
     const L=LEVELS[this.lvIdx];
-    const minSep=3.25;
-    const minPickupSep=2.45;
-    const maxZ=(this._getFrontWallZ?this._getFrontWallZ():14)-1.5;
-    const minZ=-22.5,minX=-21.0,maxX=21.0;
-    const hardAnchors=[];
-    if(this.keyPos)hardAnchors.push({x:this.keyPos.x,z:this.keyPos.z,r:minSep});
-    if(this.cheesePos)hardAnchors.push({x:this.cheesePos.x,z:this.cheesePos.z,r:minSep});
-    if(this.vaultPos)hardAnchors.push({x:this.vaultPos.x,z:this.vaultPos.z,r:minSep});
-    if(this.mouseTunnels)for(const mt of this.mouseTunnels)hardAnchors.push({x:mt.x,z:mt.z,r:minSep});
-    if(L&&L.escapeWin)hardAnchors.push({x:L.escapeWin[0],z:L.escapeWin[2],r:minSep});
+    if(!L||!this.colls)return{levelId:L?L.id:'?',moved:0,removed:0,counts:{crumb:0,mini:0,star:0},keyOk:true};
+    const b=L.bounds||{minX:-20,maxX:20,minZ:-26,maxZ:26};
+    const frontWallZ=this._getFrontWallZ?this._getFrontWallZ():b.maxZ;
+    const WALL_PAD=0.85;
+    const SOLID_PAD=0.85;
+    const KEY_MIN_SEP=3.25;
+    const ANCHOR_SEP=3.0;
+    const PICKUP_SEP=2.2;
 
     const inWater=(x,z)=>{
-      if(!this.waterZones)return false;
+      if(!this.waterZones||!this.waterZones.length)return false;
       for(const wz of this.waterZones){
-        if(x>wz.minX-0.3&&x<wz.maxX+0.3&&z>wz.minZ-0.3&&z<wz.maxZ+0.3)return true;
-      }
-      return false;
-    };
-    const isBlocked=(x,z)=>{
-      if(x<minX||x>maxX||z<minZ||z>maxZ)return true;
-      if(inWater(x,z))return true;
-      if(this.solids){
-        for(const s of this.solids){
-          if(s.disabled||s.isTableTop)continue;
-          if(L&&L.id==='japan'&&s.w>=20&&s.d>=12&&s.y1<=0.9)continue;
-          if(s.y1>0.95&&Math.abs(x-s.x)<s.w/2+0.55&&Math.abs(z-s.z)<s.d/2+0.55)return true;
+        if(x>wz.minX-0.35&&x<wz.maxX+0.35&&z>wz.minZ-0.35&&z<wz.maxZ+0.35){
+          const onDeck=this.solids&&this.solids.some(s=>!s.disabled&&s.y1>0.1&&s.y1<=1.2&&Math.abs(x-s.x)<=s.w/2-0.1&&Math.abs(z-s.z)<=s.d/2-0.1);
+          if(!onDeck)return true;
         }
       }
       return false;
     };
-    const minDistToAnchors=(x,z,skipObj)=>{
-      let md=999;
-      for(const a of hardAnchors){const d=Math.hypot(x-a.x,z-a.z);if(d<md)md=d;}
-      for(const o of this.colls){
-        if(o===skipObj||o.got)continue;
-        if(o.type==='star'||o.type==='mini'){
-          const d=Math.hypot(x-o.x,z-o.z);
-          if(d<md)md=d;
+
+    const inVault=(x,z)=>{
+      if(!L.vaultPos)return false;
+      const vx=L.vaultPos[0],vz=L.vaultPos[2];
+      if(L.vaultType==='cellar'){
+        return (Math.abs(x-vx)<3.1&&z<vz+2.8&&z>vz-12.0);
+      }
+      return (Math.abs(x-vx)<3.45&&Math.abs(z-vz)<3.45);
+    };
+
+    const hitsSolid=(x,z,pad,py=0.45)=>{
+      if(!this.solids)return false;
+      for(const s of this.solids){
+        if(s.disabled||s.prop==='deck')continue;
+        if(L.id==='japan'&&s.w>=20&&s.d>=12&&s.y1<=0.9)continue;
+        // Skip thin floor pads or surfaces far below the pickup if intentionally elevated
+        if(s.y1<=0.12)continue;
+        if(s.isTableTop&&py>=s.y1-0.15&&py<=s.y1+0.95)continue;
+        if(Math.abs(x-s.x)<s.w/2+pad&&Math.abs(z-s.z)<s.d/2+pad){
+          if(s.y1>0.9||s.prop==='hideWallSeal'||s.prop==='v34arch'||s.prop==='solid'||py<s.y1+0.15){
+            return true;
+          }
         }
       }
-      return md;
+      return false;
     };
-    const satisfiesHard=(x,z)=>{
-      for(const a of hardAnchors)if(Math.hypot(x-a.x,z-a.z)<a.r)return false;
-      return true;
+
+    const isWallEdge=(x,z,pad)=>{
+      if(x<b.minX+pad||x>b.maxX-pad)return true;
+      if(z<b.minZ+pad||z>b.maxZ-pad)return true;
+      return false;
     };
-    const satisfiesAll=(x,z,skipObj)=>{
-      if(!satisfiesHard(x,z))return false;
-      for(const o of this.colls){
-        if(o===skipObj||o.got)continue;
-        if(o.type==='star'||o.type==='mini'){
-          if(Math.hypot(x-o.x,z-o.z)<minPickupSep)return false;
+
+    const inNarrowSlot=(x,z,checkDist=0.92)=>{
+      const blk=(px,pz)=>isWallEdge(px,pz,0.35)||hitsSolid(px,pz,0.18,0.5)||Math.abs(pz-frontWallZ)<0.5;
+      const xNarrow=blk(x+checkDist,z)&&blk(x-checkDist,z);
+      const zNarrow=blk(x,z+checkDist)&&blk(x,z-checkDist);
+      return xNarrow||zNarrow;
+    };
+
+    const isValidPickupSpot=(x,z,type,py=0.5,checkTables=true)=>{
+      if(isWallEdge(x,z,WALL_PAD))return false;
+      // Keep indoor pickups strictly inside front wall (and never straddling the wall line)
+      if(type==='star'||type==='mini'){
+        if(z>frontWallZ-WALL_PAD)return false;
+      }else{
+        if(Math.abs(z-frontWallZ)<WALL_PAD+0.15)return false;
+      }
+      if(inWater(x,z))return false;
+      if(inVault(x,z))return false;
+      if(hitsSolid(x,z,SOLID_PAD,py))return false;
+      if(inNarrowSlot(x,z,0.92))return false;
+      if(checkTables&&this.tables){
+        for(const t of this.tables){
+          if(Math.hypot(x-t.x,z-t.z)<(t.r||1.35)+SOLID_PAD+0.15)return false;
+        }
+      }
+      if(this.diners){
+        for(const d of this.diners){
+          if(Math.hypot(x-d.baseX,z-d.baseZ)<1.15)return false;
         }
       }
       return true;
     };
 
-    for(const c of this.colls){
-      if(c.type!=='star')continue;
-      if(satisfiesAll(c.x,c.z,c)&&!inWater(c.x,c.z)&&c.z<=maxZ)continue;
-      let bestX=c.x,bestZ=c.z,found=false;
-      for(let r=3.4;r<=16.0&&!found;r+=0.65){
-        const steps=Math.max(12,Math.round(r*4));
-        for(let k=0;k<steps;k++){
-          const ang=(k/steps)*Math.PI*2;
-          const cx=c.x+Math.cos(ang)*r,cz=c.z+Math.sin(ang)*r;
-          if(!isBlocked(cx,cz)&&satisfiesAll(cx,cz,c)){
-            bestX=cx;bestZ=cz;found=true;break;
-          }
+    // Audit Golden Key against exterior walls & locked vault (keep valid loft/rafter elevation)
+    let keyOk=true;
+    if(this.keyPos){
+      const kx=this.keyPos.x,kz=this.keyPos.z;
+      const kWallBad=isWallEdge(kx,kz,0.65)||inVault(kx,kz);
+      if(kWallBad){
+        keyOk=false;
+        const nkx=Math.max(b.minX+1.2,Math.min(b.maxX-1.2,kx));
+        const nkz=Math.max(b.minZ+1.2,Math.min(b.maxZ-1.2,kz));
+        this.keyPos.x=nkx;this.keyPos.z=nkz;
+        if(this.keyG){this.keyG.position.x=nkx;this.keyG.position.z=nkz;}
+        if(this.keyBeacon){this.keyBeacon.position.x=nkx;this.keyBeacon.position.z=nkz;}
+        keyOk=!inVault(nkx,nkz);
+      }
+    }
+
+    const hardAnchors=[];
+    if(this.keyPos)hardAnchors.push({x:this.keyPos.x,z:this.keyPos.z,r:KEY_MIN_SEP});
+    if(this.cheesePos)hardAnchors.push({x:this.cheesePos.x,z:this.cheesePos.z,r:ANCHOR_SEP});
+    if(this.vaultPos)hardAnchors.push({x:this.vaultPos.x,z:this.vaultPos.z,r:ANCHOR_SEP});
+    if(this.mouseTunnels)for(const mt of this.mouseTunnels)hardAnchors.push({x:mt.x,z:mt.z,r:2.6});
+    if(L.escapeWin)hardAnchors.push({x:L.escapeWin[0],z:L.escapeWin[2],r:ANCHOR_SEP});
+
+    const satisfiesStarAnchors=(x,z)=>{
+      for(const a of hardAnchors){
+        if(Math.hypot(x-a.x,z-a.z)<a.r)return false;
+      }
+      return true;
+    };
+    const satisfiesStarSpacing=(x,z,skipObj)=>{
+      if(!satisfiesStarAnchors(x,z))return false;
+      for(const o of this.colls){
+        if(o===skipObj||o.got)continue;
+        if(o.type==='star'||o.type==='mini'){
+          if(Math.hypot(x-o.x,z-o.z)<PICKUP_SEP)return false;
         }
       }
-      if(!found){
-        for(let r=3.4;r<=22.0&&!found;r+=0.75){
-          const steps=Math.max(16,Math.round(r*4));
-          for(let k=0;k<steps;k++){
-            const ang=(k/steps)*Math.PI*2;
-            const cx=c.x+Math.cos(ang)*r,cz=c.z+Math.sin(ang)*r;
-            if(!isBlocked(cx,cz)&&satisfiesHard(cx,cz)){
-              bestX=cx;bestZ=cz;found=true;break;
-            }
-          }
-        }
+      return true;
+    };
+    const satisfiesBasicSpacing=(x,z,skipObj)=>{
+      for(const o of this.colls){
+        if(o===skipObj||o.got)continue;
+        if(Math.hypot(x-o.x,z-o.z)<1.25)return false;
       }
-      if(!found){
-        let bestScore=-1;
-        for(let gx=-19;gx<=19;gx+=2.0){
-          for(let gz=-20;gz<=maxZ;gz+=2.0){
-            if(inWater(gx,gz))continue;
-            const d=minDistToAnchors(gx,gz,c);
-            if(d>bestScore){bestScore=d;bestX=gx;bestZ=gz;}
-          }
-        }
-      }
-      c.x=bestX;c.z=bestZ;
-      const fy=this._getSurfaceFloorY?this._getSurfaceFloorY(bestX,bestZ):0;
-      c.fy=fy;c.y=fy+0.62;
+      return true;
+    };
+
+    const _place=(c,nx,nz)=>{
+      c.x=nx;c.z=nz;
+      const fy=this._getSurfaceFloorY?this._getSurfaceFloorY(nx,nz):0;
+      const off=c.type==='star'?0.62:0.42;
+      c.fy=fy;c.y=fy+off;
       if(c.m)c.m.position.set(c.x,c.y,c.z);
       if(c.halo)c.halo.position.set(c.x,fy+0.04,c.z);
       if(c.glint)c.glint.position.set(c.x,c.y+0.42,c.z);
+    };
+
+    let moved=0,removed=0;
+    const toRemove=[];
+
+    for(const c of this.colls){
+      if(c.got)continue;
+      const fy=this._getSurfaceFloorY?this._getSurfaceFloorY(c.x,c.z):0;
+      const isStar=c.type==='star';
+      const tooHigh=(c.y-fy>2.15)&&!(this.solids&&this.solids.some(s=>!s.disabled&&s.y1>0.1&&Math.abs(c.x-s.x)<=s.w/2+0.2&&Math.abs(c.z-s.z)<=s.d/2+0.2&&c.y>=s.y1-0.2&&c.y<=s.y1+0.95));
+      const baseOk=isValidPickupSpot(c.x,c.z,c.type,c.y,true);
+      const starOk=!isStar||satisfiesStarSpacing(c.x,c.z,c);
+
+      if(baseOk&&starOk&&!tooHigh){
+        continue;
+      }
+      if(baseOk&&starOk&&tooHigh){
+        _place(c,c.x,c.z);
+        moved++;
+        continue;
+      }
+
+      // Search expanding rings around original position for a verified open reachable spot
+      let found=false,bestX=c.x,bestZ=c.z;
+      const trySpot=(tx,tz,strict)=>{
+        if(!isValidPickupSpot(tx,tz,c.type,0.5,true))return false;
+        if(isStar){
+          return strict?satisfiesStarSpacing(tx,tz,c):satisfiesStarAnchors(tx,tz);
+        }
+        return strict?satisfiesBasicSpacing(tx,tz,c):true;
+      };
+
+      for(let pass=0;pass<2&&!found;pass++){
+        const strict=(pass===0);
+        for(let r=0.8;r<=20.0&&!found;r+=0.65){
+          const steps=Math.max(16,Math.round(r*4));
+          for(let k=0;k<steps;k++){
+            const ang=(k/steps)*Math.PI*2;
+            const tx=c.x+Math.cos(ang)*r,tz=c.z+Math.sin(ang)*r;
+            if(trySpot(tx,tz,strict)){bestX=tx;bestZ=tz;found=true;break;}
+          }
+        }
+      }
+
+      // Full-floor fallback grid scan
+      if(!found){
+        const maxGridZ=(isStar||c.type==='mini')?(frontWallZ-1.2):(b.maxZ-1.2);
+        let bestDist=999;
+        for(let gx=b.minX+1.4;gx<=b.maxX-1.4;gx+=1.4){
+          for(let gz=b.minZ+1.4;gz<=maxGridZ;gz+=1.4){
+            if(!trySpot(gx,gz,false))continue;
+            const d=Math.hypot(gx-c.x,gz-c.z);
+            if(d<bestDist){bestDist=d;bestX=gx;bestZ=gz;found=true;}
+          }
+        }
+      }
+
+      if(found){
+        _place(c,bestX,bestZ);
+        moved++;
+      }else{
+        toRemove.push(c);
+      }
     }
+
+    // Remove any pickup with zero valid open spot so HUD totals stay 100% obtainable
+    if(toRemove.length){
+      for(const c of toRemove){
+        if(c.m&&c.m.parent)c.m.parent.remove(c.m);
+        if(c.halo&&c.halo.parent)c.halo.parent.remove(c.halo);
+        if(c.glint&&c.glint.parent)c.glint.parent.remove(c.glint);
+        const idx=this.colls.indexOf(c);
+        if(idx>=0)this.colls.splice(idx,1);
+        if(this.shiftColls){
+          const si=this.shiftColls.indexOf(c);
+          if(si>=0)this.shiftColls.splice(si,1);
+        }
+        removed++;
+      }
+    }
+
+    const counts={crumb:0,mini:0,star:0};
+    for(const c of this.colls){if(counts[c.type]!==undefined)counts[c.type]++;}
+    this.lastCollectibleAudit={levelId:L.id,moved,removed,counts,keyOk};
+    if(this._updateHUD&&this._el&&this._el('hud-crumbs'))try{this._updateHUD();}catch(_e){}
+    return this.lastCollectibleAudit;
   }
 
   randomizeShift(){const pool=['breakfast','lunch','dinner'];const pick=pool[Math.floor(Math.random()*pool.length)];this.applyTimeOfDay(pick);return pick;}
@@ -10215,7 +10352,7 @@ class WorldTourUltimateFinal{
     this._buildNavGrid();
     this._buildComedyProps(L);
     this._buildSecretPipeAndRoom(L);
-    this.diff=this.lvIdx/Math.max(1,LEVELS.length-1);this.randomizeShift();this._refreshBadges();this.resetRun();
+    this.diff=this.lvIdx/Math.max(1,LEVELS.length-1);this.randomizeShift();this._auditAndFixCollectibles();this._refreshBadges();this.resetRun();
   }
 
   _mkTrap(x,y,z){
@@ -12198,24 +12335,43 @@ class WorldTourUltimateFinal{
       ctx.stroke();
     }
 
-    // Golden Key (if not grabbed): pulsing bold PLUS / CROSS ✚ with black outline
+    // V120: Golden Key (if not grabbed): pulsing vector-drawn KEY silhouette (bow w/ hole, shaft, 2 teeth)
     if(!this.hasKey&&this.keyPos){
       const kx=tx(this.keyPos.x),kz=tz(this.keyPos.z);
       const pulse=1+0.14*Math.sin((this.gt||0)*7);
-      const arm=4.6*pulse,th=1.9*pulse;
-      ctx.fillStyle='#ffe066';
-      ctx.strokeStyle='#1f1600';
-      ctx.lineWidth=1.0;
       ctx.save();
       ctx.translate(kx,kz);
+      ctx.scale(pulse,pulse);
+      ctx.lineJoin='round';
+      ctx.lineCap='round';
+      // Bold dark ink outer stroke pass for seamless unified silhouette
+      ctx.strokeStyle='#1e293b';
+      ctx.lineWidth=2.4;
       ctx.beginPath();
-      ctx.moveTo(-th,-arm);ctx.lineTo(th,-arm);ctx.lineTo(th,-th);
-      ctx.lineTo(arm,-th);ctx.lineTo(arm,th);ctx.lineTo(th,th);
-      ctx.lineTo(th,arm);ctx.lineTo(-th,arm);ctx.lineTo(-th,th);
-      ctx.lineTo(-arm,th);ctx.lineTo(-arm,-th);ctx.lineTo(-th,-th);
-      ctx.closePath();
-      ctx.fill();
+      ctx.arc(-3.2,0,3.2,0,Math.PI*2);
       ctx.stroke();
+      ctx.beginPath();
+      ctx.rect(-0.5,-1.25,7.0,2.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.rect(2.5,1.0,1.45,2.7);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.rect(4.8,1.0,1.55,3.2);
+      ctx.stroke();
+      // Crisp gold fill pass (#facc15)
+      ctx.fillStyle='#facc15';
+      ctx.beginPath();
+      ctx.arc(-3.2,0,3.2,0,Math.PI*2);
+      ctx.fill();
+      ctx.fillRect(-0.5,-1.25,7.0,2.5);
+      ctx.fillRect(2.5,1.0,1.45,2.7);
+      ctx.fillRect(4.8,1.0,1.55,3.2);
+      // Punch bow ring hole with dark ink contrast
+      ctx.fillStyle='#1e293b';
+      ctx.beginPath();
+      ctx.arc(-3.2,0,1.3,0,Math.PI*2);
+      ctx.fill();
       ctx.restore();
     }
 
