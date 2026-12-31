@@ -712,6 +712,8 @@
     transition:opacity .22s ease,transform .24s cubic-bezier(.22,1.2,.36,1);
   }
   #game-toast.show{opacity:1;transform:translate(-50%,0) scale(1);}
+  #hud-obj{transition:opacity .15s ease;}
+  body.toast-active #hud-obj{opacity:0!important;pointer-events:none!important;}
   #game-toast.toast-pizza{border-color:#ff8787;box-shadow:0 6px 20px rgba(0,0,0,0.5),0 0 14px rgba(255,107,107,0.45);}
   #game-toast.toast-complete{border-color:#ffe066;background:linear-gradient(135deg,#33240a,#1c1626);color:#ffe885;box-shadow:0 6px 24px rgba(0,0,0,0.55),0 0 22px rgba(255,212,59,0.65);}
   #game-toast.toast-cat{border-color:#74c0fc;box-shadow:0 6px 18px rgba(0,0,0,0.48),0 0 12px rgba(116,192,252,0.4);}
@@ -888,13 +890,14 @@
     background:rgba(255,212,59,.22);border-color:#ffd43b;color:#fff8dc;
     box-shadow:0 0 10px rgba(255,212,59,.28);
   }
-  #win-tour-complete{display:none;text-align:left;background:linear-gradient(180deg,rgba(255,212,59,.16),rgba(32,201,151,.10));border:2px solid rgba(255,212,59,.62);border-radius:14px;padding:9px 12px;margin:7px 0 9px;font-size:12px;line-height:1.35;color:#fff6dc}
+  #win-tour-complete{display:none;text-align:left;background:linear-gradient(180deg,rgba(20,24,38,0.97),rgba(14,17,28,0.99));border:2px solid rgba(255,212,59,.78);border-radius:14px;padding:10px 12px;margin:6px 0 8px;font-size:12px;line-height:1.36;color:#f8f9fa;box-shadow:0 6px 18px rgba(0,0,0,0.34);max-height:210px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
   #win-tour-complete.show{display:block}
-  #win-tour-complete .wtc-head{font-weight:900;font-size:13px;color:#ffd43b;margin-bottom:4px;letter-spacing:.2px;text-align:center}
-  #win-tour-complete .wtc-lead{margin:0 0 6px;color:#fff8e8;text-align:center;font-size:11.5px}
-  #win-tour-complete ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
-  #win-tour-complete li{display:flex;gap:6px;align-items:flex-start;font-size:11.2px;color:#eef4f8}
-  #win-tour-complete li b{color:#ffe066}
+  #win-tour-complete .wtc-head{font-weight:900;font-size:13px;color:#ffd43b;margin-bottom:4px;letter-spacing:.25px;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,0.6)}
+  #win-tour-complete .wtc-lead{margin:0 0 6px;color:#f1f5f9;text-align:center;font-size:11.4px;font-weight:600;line-height:1.32}
+  #win-tour-complete .wtc-feedback{margin:6px 0 0;padding:6px 9px;border-radius:9px;background:rgba(255,212,59,0.12);border:1px solid rgba(255,212,59,0.42);color:#fff3bf;font-size:11px;font-weight:700;text-align:center;line-height:1.3}
+  #win-tour-complete ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+  #win-tour-complete li{display:flex;gap:6px;align-items:flex-start;font-size:11.1px;color:#f8f9fa;line-height:1.32}
+  #win-tour-complete li b{color:#ffd43b}
   #win-replay-unlocks{
     display:flex;flex-direction:column;gap:3px;
     margin:4px 0 6px;padding:6px 10px;border-radius:10px;
@@ -906,9 +909,14 @@
   .wru-row.new{color:#ffe066;font-weight:900;}
   .wru-row.miss{color:#ffd8a8;}
   @media(max-height:460px){
-    #win-screen .modal-card{padding:10px 14px!important;}
-    #win-medal{font-size:34px!important;}
+    #win-screen .modal-card{padding:8px 14px!important;max-height:94dvh!important;overflow-y:auto!important;}
+    #win-medal{font-size:30px!important;}
     #win-replay-unlocks{padding:4px 8px;font-size:9.5px;margin:3px 0 5px;}
+    #win-tour-complete{padding:7px 10px;margin:4px 0 6px;max-height:132px;}
+    #win-tour-complete .wtc-head{font-size:12px;}
+    #win-tour-complete .wtc-lead{font-size:10.5px;margin-bottom:4px;}
+    #win-tour-complete li{font-size:10.3px;}
+    #win-tour-complete .wtc-feedback{font-size:10px;padding:4px 7px;margin-top:5px;}
   }
 
   /* === V53: HIDE ALCOVE PROXIMITY PROMPT === */
@@ -3621,12 +3629,13 @@
         <div class="wtc-head">🎉 Thank You for Playing Cheese Escape: World Tour!</div>
         <p class="wtc-lead">You outsmarted every chef across all 10 stops! Ready for more? Here's what's next:</p>
         <ul>
-          <li><span>🎩</span><span><b>Unlock &amp; Rock Every Costume:</b> Visit the Wardrobe to mix hats, outfits, backpacks &amp; mouse skins.</span></li>
-          <li><span>🥐</span><span><b>100% Collectibles:</b> Sweep every croissant, pizza &amp; star for bonus fanfares and extra-life buffs.</span></li>
-          <li><span>👻</span><span><b>Master Every Medal:</b> Chase <b>Ghost Stealth</b>, <b>No Hits</b>, and <b>Gold Time</b> stars on all 10 stops.</span></li>
+          <li><span>🎩</span><span><b>Unlock Every Costume:</b> Visit the Wardrobe to mix hats, outfits, backpacks &amp; mouse skins.</span></li>
+          <li><span>🥐</span><span><b>100% Collectibles:</b> Grab every croissant, pizza &amp; star for fanfares and extra-life buffs.</span></li>
+          <li><span>👻</span><span><b>Master Every Medal:</b> Chase <b>Ghost Stealth</b>, <b>No Hits</b>, and <b>Gold Time</b> on all 10 stops.</span></li>
           <li><span>💧</span><span><b>Conquer Bonus Basements:</b> Find every secret pipe and outrun the rising water climb.</span></li>
-          <li><span>🌅</span><span><b>Chase High Scores Across Shifts:</b> Replay levels to beat your best time &amp; score every shift!</span></li>
+          <li><span>🌅</span><span><b>Beat Your Best Shift:</b> Replay any stop across shifts to climb your personal high score!</span></li>
         </ul>
+        <p class="wtc-feedback">💬 Enjoyed the tour? Please share your feedback — favorite stop, toughest jump, or ideas for what to add next!</p>
       </div>
       <div class="stats-grid">
         <div class="stats-box">TIME<b id="win-time">0.0s</b></div>
@@ -3685,7 +3694,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.30';
+const GAME_VERSION = 'v.1.31';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -8109,7 +8118,13 @@ class WorldTourUltimateFinal{
       addLawn(-34,30,18,14,grassBM,true);
       addLawn(34,30,18,14,grassBM,true);
     }
-    addLawn(0,-42,56,14,grassBM,true);
+    if(['australia','russia','venice','amsterdam','alpine'].includes(id)){
+      // V131: Keep center escape corridor (x=-12..+12) 100% open for sled/boat/jetty getaways!
+      addLawn(-21,-42,18,14,grassBM,true);
+      addLawn(21,-42,18,14,grassBM,true);
+    }else{
+      addLawn(0,-42,56,14,grassBM,true);
+    }
     // Curved meadow mounds on side margins
     [[-46,-2,9,2.1,14],[46,-4,10,2.2,13],[-28,-48,14,2.4,10],[28,-48,14,2.6,10]].forEach(([mx,mz,mw,mh,md],mi)=>{
       const mdM=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),mi%2===0?grassAM:grassBM);
@@ -8331,11 +8346,12 @@ class WorldTourUltimateFinal{
       waterFeature='Kremlin Wall & Turrets';
       // Red-brick Kremlin-style crenellated perimeter wall behind the square
       const krM=mkM(0x9e2a2b,.76);
-      addP(extG,new THREE.Mesh(new THREE.BoxGeometry(118,7.2,2.8),krM),0,3.6,-48);
-      [-48,-24,0,24,48].forEach(tx=>{
-        addP(extG,new THREE.Mesh(new THREE.BoxGeometry(5.8,12.5,5.8),krM),tx,6.25,-48);
-        addP(extG,new THREE.Mesh(new THREE.ConeGeometry(4.4,7.2,4),mkM(0x2b6e4e,.65)),tx,16.0,-48).rotation.y=Math.PI/4;
-        addP(extG,new THREE.Mesh(new THREE.SphereGeometry(.55,6,5),mkM(0xd9ad3c,.3,.7)),tx,19.8,-48);
+      // V131: Push Kremlin wall & turrets clear behind Russia's sled escape lane (x=0 open to -56)
+      addP(extG,new THREE.Mesh(new THREE.BoxGeometry(118,7.2,2.8),krM),0,3.6,-56);
+      [-48,-24,-12,12,24,48].forEach(tx=>{
+        addP(extG,new THREE.Mesh(new THREE.BoxGeometry(5.8,12.5,5.8),krM),tx,6.25,-56);
+        addP(extG,new THREE.Mesh(new THREE.ConeGeometry(4.4,7.2,4),mkM(0x2b6e4e,.65)),tx,16.0,-56).rotation.y=Math.PI/4;
+        addP(extG,new THREE.Mesh(new THREE.SphereGeometry(.55,6,5),mkM(0xd9ad3c,.3,.7)),tx,19.8,-56);
         propCount+=3;
       });
     }else if(id==='germany'){
@@ -8403,7 +8419,9 @@ class WorldTourUltimateFinal{
     }else if(id==='alpine'){
       waterFeature='Alpine Glacial Lake';
       addWaterRibbon(0,-50,128,16,0x2ca2c9,0xe6edf5,true);
-      addArchedBridge(0,-50,4.8,18,0x7c4f2d,0,0x4d321f);bridgeCount++;
+      // V131: Keep x=0 sled-escape lane 100% open (no center bridge blocking Alpine toboggan!)
+      addArchedBridge(-18,-50,4.8,18,0x7c4f2d,0,0x4d321f);bridgeCount++;
+      addArchedBridge(18,-50,4.8,18,0x7c4f2d,0,0x4d321f);bridgeCount++;
       // Ski rack, sleigh & split-rail fences
       addP(extG,new THREE.Mesh(new THREE.BoxGeometry(2.8,.35,1.2),mkM(0x7c4f2d,.78)),-30,.45,25);
       addP(extG,new THREE.Mesh(new THREE.BoxGeometry(2.2,.25,.12),mkM(0xc92a2a,.5)),-30,.95,25).rotation.z=0.35;
@@ -10610,7 +10628,7 @@ class WorldTourUltimateFinal{
       this._addFrogOnPad(-9.2,13.5);this._addFrogOnPad(9.6,12.2);
       this._addSwimmingFish(-6.0,13.2,2.6,0xff6b35,0);
       this._addSwimmingFish(5.8,14.2,2.8,0xffcb3c,2.1);
-      this._addBirdOrAnimal('duck',-2.5,0,15.2);
+      this._addBirdOrAnimal('duck',-6.2,0,19.4);
       this._addPlant(isKyoto?'bamboo':'tulip',-13.5,19.2);
       this._addPlant(isKyoto?'bamboo':'herb',13.5,19.2);
       this._addMicroDetails(-4.2,19.8,'chalk');this._addMicroDetails(6.8,19.5,'rope');
@@ -10868,7 +10886,7 @@ class WorldTourUltimateFinal{
       const bg=new THREE.Group();bg.position.set(bx,0,bz);this.worldG.add(bg);
       // Lush natural grassy garden patch underneath BOTH bush and tall tree!
       const patchG=new THREE.Group();patchG.position.set(bx+sideSign*1.0,0,bz-0.45);this.worldG.add(patchG);
-      const turfM=new THREE.MeshStandardMaterial({color:rg.turf,roughness:.92});
+      const turfM=new THREE.MeshStandardMaterial({color:rg.turf,roughness:.92,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
       const patchBase=new THREE.Mesh(new THREE.CylinderGeometry(2.65,2.85,.09,22),turfM);patchBase.scale.set(1.22,1,0.88);patchBase.position.y=0.035;patchBase.receiveShadow=true;patchG.add(patchBase);
       // V83: Warm rounded river-pebble edging around the mossy turf patch (ZERO harsh white dodecahedrons!)
       const edgeStoneM=new THREE.MeshStandardMaterial({color:0x7c6f5f,roughness:.88});
@@ -10884,12 +10902,12 @@ class WorldTourUltimateFinal{
         const ga=(gi/14)*Math.PI*2+0.2,gr=1.78+(gi%3)*0.42;
         const tx=Math.cos(ga)*gr*1.08,tz=Math.sin(ga)*gr*0.76;
         if(tz>0.45&&Math.abs(tx)<1.2)continue; // keep burrow mouth path open!
-        const frond=addP(patchG,new THREE.Mesh(new THREE.SphereGeometry(.12,7,5),gi%2?tuftM:fernM),tx,.14,tz);
+        const frond=addP(patchG,new THREE.Mesh(new THREE.SphereGeometry(.12,7,5),gi%2?tuftM:fernM),tx,.155,tz);
         frond.scale.set(1.3,.65,.9);
       }
       // V83: Cozy storybook soil pad, curved timber burrow arch, dark tunnel hollow & warm pebble ring
-      addP(bg,new THREE.Mesh(new THREE.CircleGeometry(1.56,22),new THREE.MeshBasicMaterial({color:0x132615,transparent:true,opacity:.26})),0,.085,0).rotation.x=-Math.PI/2;
-      addP(bg,new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.34,.07,20),new THREE.MeshStandardMaterial({color:0x5e4129,roughness:.95})),0,.08,0);
+      addP(bg,new THREE.Mesh(new THREE.CircleGeometry(1.56,22),new THREE.MeshBasicMaterial({color:0x132615,transparent:true,opacity:.26,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})),0,.092,0).rotation.x=-Math.PI/2;
+      addP(bg,new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.34,.07,20),new THREE.MeshStandardMaterial({color:0x5e4129,roughness:.95,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})),0,.095,0);
       // Curved wooden/earthen arched tunnel entrance nestled into the bush
       const archWoodM=new THREE.MeshStandardMaterial({color:0x6d4528,roughness:.76});
       const archRimM=new THREE.MeshStandardMaterial({color:0x8c5d37,roughness:.72});
@@ -10922,7 +10940,7 @@ class WorldTourUltimateFinal{
         const stx=-sideSign*(sti*0.36)+Math.sin(sti*0.8)*0.12;
         const stz=0.58-sti*0.36;
         if(sti===0)continue;
-        addP(bg,new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.04,10),stepStoneM),stx,.085,-stz).scale.set(1.15,1,0.85);
+        addP(bg,new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.04,10),stepStoneM),stx,.105,-stz).scale.set(1.15,1,0.85);
       }
       // Woody stems/twigs peeking beneath the canopy
       const twigM=new THREE.MeshStandardMaterial({color:0x604129,roughness:.9});
@@ -11072,10 +11090,10 @@ class WorldTourUltimateFinal{
     }else if(this.exitType==='sled'){
       // REAL glistening snowy slope + timber alpine side rails + snow pines + wooden sled w/ curved runners!
       const snowM=new THREE.MeshStandardMaterial({color:0xf1f6fa,roughness:.75});
-      const slope=new THREE.Mesh(new THREE.BoxGeometry(9.6,.35,14.5),snowM);slope.position.set(ex0,-.55,ez0-4.2);slope.rotation.x=0.14;slope.receiveShadow=true;this.worldG.add(slope);
-      [-4.2,4.2].forEach(rx=>{const rail=addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(.22,.65,13.0),new THREE.MeshStandardMaterial({color:0x6e4726})),ex0+rx,.1,ez0-4.0);rail.rotation.x=0.14;});
+      const slope=new THREE.Mesh(new THREE.BoxGeometry(9.6,.35,15.5),snowM);slope.position.set(ex0,-.38,ez0-5.2);slope.rotation.x=0.095;slope.receiveShadow=true;this.worldG.add(slope);
+      [-4.2,4.2].forEach(rx=>{const rail=addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(.22,.65,14.0),new THREE.MeshStandardMaterial({color:0x6e4726})),ex0+rx,.26,ez0-5.0);rail.rotation.x=0.095;});
       [-5.6,5.6].forEach(px=>{addP(this.worldG,new THREE.Mesh(new THREE.ConeGeometry(1.35,3.2,8),new THREE.MeshStandardMaterial({color:0x2b5e3c})),ex0+px,1.7,ez0-2.5);addP(this.worldG,new THREE.Mesh(new THREE.ConeGeometry(.95,2.2,8),snowM),ex0+px,2.7,ez0-2.5);});
-      const vg=new THREE.Group();vg.position.set(ex0,0.06,ez0);
+      const vg=new THREE.Group();vg.position.set(ex0,0.22,ez0);vg.rotation.x=0.095;
       const sm=new THREE.MeshStandardMaterial({color:0xb54830,roughness:.54});
       addP(vg,new THREE.Mesh(new THREE.BoxGeometry(2.6,.22,1.5),sm),0,.32,0);
       [-.62,.62].forEach(rz=>addP(vg,new THREE.Mesh(new THREE.BoxGeometry(2.8,.08,.12),new THREE.MeshStandardMaterial({color:0xd0d8e0,metalness:.85})),0,.12,rz));
@@ -13157,8 +13175,9 @@ class WorldTourUltimateFinal{
       let px=xPat[i%xPat.length];
       let pz=isAlpSec?((i%2===0)?1.6:-0.8):((i%2===0)?2.2:-1.4);
       if(isAlpSec){
-        if(isThird){px=-2.2;pz=1.2;}
-        else if(isPenult){px=0.8;pz=-1.6;}
+        // V131: Widen i=8 -> i=9 (was 0.89u!) to 4.00u, then 3.00u -> 3.12u (harder & mathematically reachable!)
+        if(isThird){px=0.2;pz=-0.8;}
+        else if(isPenult){px=2.4;pz=-2.8;}
         else if(isTop){px=0.0;pz=-5.0;}
       }else{
         if(isThird){px=-3.8;pz=2.0;}
@@ -13435,8 +13454,9 @@ class WorldTourUltimateFinal{
     else if(variant==='cat')el.classList.add('toast-cat');
     void el.offsetWidth;
     el.classList.add('show');
+    document.body.classList.add('toast-active');
     clearTimeout(this._toastTimer);
-    this._toastTimer=setTimeout(()=>el.classList.remove('show'),dur);
+    this._toastTimer=setTimeout(()=>{el.classList.remove('show');document.body.classList.remove('toast-active');},dur);
   }
   _triggerCompleteHighlight(){
     const fl=document.getElementById('complete-flash');
@@ -14337,7 +14357,8 @@ class WorldTourUltimateFinal{
           this._pipeCut=null;
           this.state='playing';
           document.body.classList.remove('in-cinematic');
-          if(this._showToast)this._showToast(pc.dir==='in'?'SECRET BASEMENT! Grab the glowing Diamond!':'Back in the pipe — tap EXIT HIDING SPOT to hop out!');
+          // V131: No duplicate #game-toast on basement entry (#secret-badge already shows the single banner + EXIT button!)
+          if(pc.dir!=='in'&&this._showToast)this._showToast('Back in the pipe — tap EXIT HIDING SPOT to hop out!');
         }
       }
       this._updCam(dt);
@@ -14471,10 +14492,10 @@ class WorldTourUltimateFinal{
           this.mouseV.root.rotation.y=Math.PI;
           if(Math.sin(this.gt*18)>0.35)this.pt.spawn(this._v3b.set(ex,.26,(ez-0.9)-j*7.5+1.3),0xe7f5ff,2,{sp:2.8,up:1.4,life:.45});
         }else if(this.exitType==='sled'){
-          if(this.exitVehicleG){this.exitVehicleG.position.z=ez-j*8.2;this.exitVehicleG.position.y=0.06-j*1.15;}
-          this.mouseV.root.position.set(ex,0.58-j*1.15,ez-j*8.2);
+          if(this.exitVehicleG){this.exitVehicleG.position.z=ez-j*9.0;this.exitVehicleG.position.y=0.22-j*0.86;this.exitVehicleG.rotation.x=0.095;}
+          this.mouseV.root.position.set(ex,0.72-j*0.86,ez-j*9.0);
           this.mouseV.root.rotation.y=Math.PI;
-          if(Math.sin(this.gt*18)>0.35)this.pt.spawn(this._v3b.set(ex,.25-j*1.15,ez-j*8.2+1.2),0xffffff,3,{sp:3.2,up:2.0,life:.45});
+          if(Math.sin(this.gt*18)>0.35)this.pt.spawn(this._v3b.set(ex,.35-j*0.86,ez-j*9.0+1.2),0xffffff,3,{sp:3.2,up:2.0,life:.45});
         }else{
           this.mouseV.root.position.set(ex,0.12+Math.abs(Math.sin(j*Math.PI*4))*0.42,lerp(ez+1.8,ez-7.0,j));
           this.mouseV.root.rotation.y=Math.PI;
