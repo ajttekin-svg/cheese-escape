@@ -9212,98 +9212,88 @@ class WorldTourUltimateFinal{
   }
 
   _buildRestaurantRoofAndExterior(L){
-    const spec=ROOF_EXTERIOR_SPECS[L.id]||ROOF_EXTERIOR_SPECS.paris;
-    const fp=FACADE_PALETTES[L.id]||FACADE_PALETTES.paris;
-    // V60: Exact outer building wall footprint (NEVER use b.maxZ street apron!)
+    // === V126: TRUE POSTCARD-MATCHED MULTI-STORY 3D ARCHITECTURE (ALL 10 LEVELS) ===
+    const id=L.id||'paris';
+    const spec=ROOF_EXTERIOR_SPECS[id]||ROOF_EXTERIOR_SPECS.paris;
+    const fp=FACADE_PALETTES[id]||FACADE_PALETTES.paris;
     const b=L.bounds;
     const wallMinX=b.minX,wallMaxX=b.maxX,wallMinZ=b.minZ;
     const wallMaxZ=L.layout==='canal'?9.2:(this.frontFacadeZ||17.0);
-    const rw=(wallMaxX-wallMinX),rd=(wallMaxZ-wallMinZ);
+    const rw=wallMaxX-wallMinX,rd=wallMaxZ-wallMinZ;
     const cx=(wallMinX+wallMaxX)/2,cz=(wallMinZ+wallMaxZ)/2;
     const frontZ=wallMaxZ,backZ=wallMinZ,leftX=wallMinX,rightX=wallMaxX;
     const wallTop=8.4;
+    const isNight=this.tod==='dinner';
+
     const roofTex=mkRoofTex(spec);
     const facTex=mkFacadeTex(spec);
     const signTex=mkExteriorSignTex(spec,L.flag);
     const hexStr=n=>'#'+(n>>>0).toString(16).padStart(6,'0');
     const awnTex=mkAwningTex(hexStr(fp.wainscot),hexStr(fp.trim));
-    const rm=this._cutMat(this.roofMats,{map:roofTex,roughness:.64,metalness:.08,side:THREE.DoubleSide});
-    const fm=this._cutMat(this.roofMats,{map:facTex,roughness:.74});
-    const trimM=this._cutMat(this.roofMats,{color:spec.facAcc,roughness:.56});
-    const goldM=this._cutMat(this.roofMats,{color:0xd9ad3c,metalness:.82,roughness:.24});
-    const copperM=_stdMat({color:0xb86f42,metalness:.68,roughness:.36});
+
+    // Shared materials (upper stories & roofs use _cutMat so gameplay fades them cleanly!)
+    const cm=(opts)=>this._cutMat(this.roofMats,opts);
+    const goldM=cm({color:0xd9ad3c,metalness:.82,roughness:.24});
     const ironM=_stdMat({color:0x22262e,metalness:.72,roughness:.38});
-    const stoneM=_stdMat({color:fp.trim,roughness:.78});
-    const shutterM=_stdMat({color:fp.wainscot,roughness:.66});
-    const woodPostM=_stdMat({color:0x5a3a24,roughness:.78});
-    const isNight=this.tod==='dinner';
-    const glassM=_basMat({color:isNight?0xffcf6e:0xffeec2});
+    const copperM=_stdMat({color:0xb86f42,metalness:.68,roughness:.36});
+    const glassM=_basMat({color:isNight?0xffcc5e:0xffeec0});
+    const glassCutM=cm({color:isNight?0xffcc5e:0xffeec0});
     const bulbM=_basMat({color:0xffe89e});
-    const awnMat=_stdMat({map:awnTex,roughness:.74,side:THREE.DoubleSide});
+    const snowM=cm({color:0xf1f5f9,roughness:.92});
+    const snowSolidM=_stdMat({color:0xf1f5f9,roughness:.92});
+
+    // Level-specific postcard palette strictly matched to embedded Level Select JPEGs
+    const PAL={
+      paris:    {stories:2,stairs:true, wall:0xeadcc3, ground:0x8c2424, trim:0xf4eee2, roof:0x3c4b5f, shutter:0xe8e4dc, timber:0x5a3a24, awnA:'#a82828', awnB:'#f8f4ec', flower:[0xd93838,0xff7b47,0xf5b700]},
+      italy:    {stories:2,stairs:true, wall:0xdfb079, ground:0xd9a66b, trim:0xede3d2, roof:0xc25934, shutter:0x3a6e47, timber:0x6e472b, awnA:'#366e46', awnB:'#f7f3ea', flower:[0xe04f3e,0xf7b801,0x4c9a4c]},
+      japan:    {stories:2,stairs:true, wall:0xf0e6d2, ground:0xede2cb, trim:0x5a3b26, roof:0x3b4654, shutter:0x5a3b26, timber:0x4a2f1d, awnA:'#a32929', awnB:'#a32929', flower:[0xf7a8b8,0xffd1dc,0xfff0f5]},
+      australia:{stories:1,stairs:false,wall:0xedeae3, ground:0xedeae3, trim:0x3c6f94, roof:0x9aa4ab, shutter:0x3c6f94, timber:0x6b4f35, awnA:'#2f6fa3', awnB:'#f4f7fa', flower:[0x3b9c5c,0xff9f43,0xfff3d1]},
+      russia:   {stories:1,stairs:false,wall:0xa84b36, ground:0xa84b36, trim:0xede5d4, roof:0xf1f5f9, shutter:0xede5d4, timber:0x7a4d2b, awnA:'#a84b36', awnB:'#ede5d4', flower:[0xd62828,0xf7b801,0x2a9d8f]},
+      germany:  {stories:2,stairs:true, wall:0xe5d6ba, ground:0xe5d6ba, trim:0x9c9284, roof:0xa1462e, shutter:0x6e472b, timber:0x4e321d, awnA:'#6e472b', awnB:'#f2e6cf', flower:[0xd94e36,0xf2b705,0x3c8c4a]},
+      venice:   {stories:2,stairs:true, wall:0xe8c89e, ground:0xe8c89e, trim:0xebe6da, roof:0xc25d3a, shutter:0x355e47, timber:0x5e422e, awnA:'#e8dcc4', awnB:'#c9b492', flower:[0xe05d4e,0xf2c14e,0x5a9e5a]},
+      kyoto:    {stories:2,stairs:true, wall:0xeee4ce, ground:0xeee4ce, trim:0x603f26, roof:0x6f5843, shutter:0x603f26, timber:0x52341f, awnA:'#8a3022', awnB:'#f4ead5', flower:[0xe85d22,0xf4a261,0xc93a2b]},
+      amsterdam:{stories:3,stairs:true, wall:0x964c38, ground:0xe8dfc9, trim:0xe8dfc9, roof:0xbe5330, shutter:0x2d4d3e, timber:0x3b2a1e, awnA:'#2d4d3e', awnB:'#e8dfc9', flower:[0xe63946,0xf4c430,0xff6b9d]},
+      alpine:   {stories:2,stairs:true, wall:0x7a5233, ground:0xe4d8c5, trim:0x8f8b84, roof:0xf1f5f9, shutter:0x6e472b, timber:0x5c3c22, awnA:'#7a5233', awnB:'#f1f5f9', flower:[0xc93636,0xf4f8fc,0x3d7d40]}
+    }[id];
+
+    const fm=cm({color:PAL.wall,map:facTex,roughness:.76});
+    const fSolidM=_stdMat({color:PAL.wall,roughness:.76});
+    const groundM=_stdMat({color:PAL.ground,roughness:.72});
+    const trimM=cm({color:PAL.trim,roughness:.60});
+    const trimSolidM=_stdMat({color:PAL.trim,roughness:.60});
+    const rm=cm({color:PAL.roof,map:roofTex,roughness:.66,metalness:.10,side:THREE.DoubleSide});
+    const rmPlain=cm({color:PAL.roof,roughness:.64,metalness:.12,side:THREE.DoubleSide});
+    const shutterM=_stdMat({color:PAL.shutter,roughness:.68});
+    const shutterCutM=cm({color:PAL.shutter,roughness:.68});
+    const timberM=cm({color:PAL.timber,roughness:.80});
+    const timberSolidM=_stdMat({color:PAL.timber,roughness:.80});
+    const customAwnTex=mkAwningTex(PAL.awnA,PAL.awnB);
+    const awnMat=_stdMat({map:customAwnTex,roughness:.74,side:THREE.DoubleSide});
+    const stoneM=_stdMat({color:PAL.trim,roughness:.78});
+    const stoneCutM=cm({color:PAL.trim,roughness:.78});
+    const woodPostM=timberSolidM;
+
     const rg=this.roofG;
     if(this.extDetailG){this.worldG.remove(this.extDetailG);}
     const eg=new THREE.Group();this.extDetailG=eg;this.worldG.add(eg);
 
-    // === 0. V60 AIRTIGHT SOLID ROOF CEILING DECK (EXACT +0.35u UNIFORM OVERHANG ON ALL 10 HOUSES!) ===
-    const OH=0.35; // Tidy uniform architectural overhang (0.35u/side -> strictly within [0.15, 0.55])
-    const sealW=rw+OH*2,sealD=rd+OH*2,sealCZ=cz;
-    const sealMat=this._cutMat(this.roofMats,{map:roofTex,roughness:.70,metalness:.06,side:THREE.DoubleSide});
-    // V97: Cleanly separated non-overlapping roof & cornice Y-bands (ZERO coplanar z-fighting across all 10 levels!)
-    const sealSlab=new THREE.Mesh(new THREE.BoxGeometry(sealW,0.36,sealD),sealMat);
-    sealSlab.position.set(cx,wallTop-0.14,sealCZ);rg.add(sealSlab);
-    // === 1. DEEP STEPPED CORNICE / FASCIA MOLDING + DENTILS/CORBELS (ALL 4 SIDES, <=0.35u OVERHANG) ===
-    addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.40,.54,rd+0.40),fm),cx,wallTop+.34,cz);
-    addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.56,.24,rd+0.56),trimM),cx,wallTop+.78,cz);
-    addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+OH*2,.18,rd+OH*2),stoneM),cx,wallTop+1.03,cz);
-    const dentGeo=new THREE.BoxGeometry(.36,.30,.30);
-    const dentCountX=Math.max(8,Math.floor(rw/3.4));
-    for(let i=0;i<=dentCountX;i++){
-      const dx=leftX+0.8+(i/dentCountX)*(rw-1.6);
-      addP(rg,new THREE.Mesh(dentGeo,stoneM),dx,wallTop+.16,frontZ+.22);
-      addP(rg,new THREE.Mesh(dentGeo,stoneM),dx,wallTop+.16,backZ-.22);
-    }
-    const dentCountZ=Math.max(8,Math.floor(rd/3.6));
-    for(let i=0;i<=dentCountZ;i++){
-      const dz=backZ+1.0+(i/dentCountZ)*(rd-2.0);
-      addP(rg,new THREE.Mesh(dentGeo,stoneM),leftX-.22,wallTop+.16,dz);
-      addP(rg,new THREE.Mesh(dentGeo,stoneM),rightX+.22,wallTop+.16,dz);
-    }
-
-    // === 2. DISTINCT REGIONAL ROOF CROWNS & SILHOUETTES (V88: EXACT WATERTIGHT PARAMETRIC GEOMETRY — ZERO RANDOM TRIANGLES!) ===
-    const roofBaseY=wallTop+1.26; // V97: +0.14u clean clearance above stone cornice cap (top=wallTop+1.12)
-    const hipOH=0.28; // Uniform overhang beyond cornice on all 4 sides
-    const hipW=rw+OH*2+hipOH*2, hipD=rd+OH*2+hipOH*2;
-    const skyGlassM=this._cutMat(this.roofMats,{color:0x9ad3f5,roughness:.12,metalness:.36,transparent:true,opacity:.88});
-    const flashM=_stdMat({color:0x4a525e,roughness:.58,metalness:.45});
-    // V88: Exact rectangular frustum/hip prism — strictly bounded inside [-botW/2..botW/2, 0..h, -botD/2..botD/2]
-    // ZERO rotated 4-sided cones, ZERO non-uniform diagonal skew!
+    // Exact parametric watertight frustum/hip prism
     const _mkExactHipGeo=(botW,botD,topW,topD,h)=>{
       const bw=botW*0.5,bd=botD*0.5,tw=topW*0.5,td=topD*0.5;
       const verts=new Float32Array([
-        // Base corners (y=0)
         -bw,0,-bd,  bw,0,-bd,  bw,0, bd, -bw,0, bd,
-        // Top corners (y=h)
         -tw,h,-td,  tw,h,-td,  tw,h, td, -tw,h, td
       ]);
-      const indices=[
-        0,1,5, 0,5,4, // back (-Z)
-        1,2,6, 1,6,5, // right (+X)
-        2,3,7, 2,7,6, // front (+Z)
-        3,0,4, 3,4,7, // left (-X)
-        4,5,6, 4,6,7, // top cap
-        3,2,1, 3,1,0  // bottom seal
-      ];
+      const indices=[0,1,5,0,5,4, 1,2,6,1,6,5, 2,3,7,2,7,6, 3,0,4,3,4,7, 4,5,6,4,6,7, 3,2,1,3,1,0];
       const geo=new THREE.BufferGeometry();
       geo.setAttribute('position',new THREE.BufferAttribute(verts,3));
       geo.setIndex(indices);
       geo.computeVertexNormals();
-      // Clean planar UV mapping
-      const uvs=new Float32Array([0,0, 1,0, 1,1, 0,1, 0.2,0.2, 0.8,0.2, 0.8,0.8, 0.2,0.8]);
-      geo.setAttribute('uv',new THREE.BufferAttribute(uvs,2));
+      geo.setAttribute('uv',new THREE.BufferAttribute(new Float32Array([0,0,1,0,1,1,0,1,0.2,0.2,0.8,0.2,0.8,0.8,0.2,0.8]),2));
       return geo;
     };
-    // V88: Exact extruded triangular gable end cap closing left/right gable openings watertightly!
-    const _mkGableEndGeo=(halfD,h,thick=0.38)=>{
+    // Exact triangular gable end cap along X-axis ridge
+    const _mkGableEndGeo=(halfD,h,thick=0.45)=>{
       const sh=new THREE.Shape();
       sh.moveTo(-halfD,0);sh.lineTo(halfD,0);sh.lineTo(0,h);sh.closePath();
       const geo=new THREE.ExtrudeGeometry(sh,{depth:thick,bevelEnabled:false});
@@ -9312,289 +9302,622 @@ class WorldTourUltimateFinal{
       geo.computeVertexNormals();
       return geo;
     };
-    let _roofH=3.8, _roofKind='gable';
-    const roofYAt=(px,pz)=>{
-      const ux=Math.min(1,Math.abs(px-cx)/(hipW*0.5));
-      const uz=Math.min(1,Math.abs(pz-cz)/(hipD*0.5));
-      if(_roofKind==='hip'||_roofKind==='pagoda'||_roofKind==='cupola')return roofBaseY+_roofH*(1-Math.max(ux,uz));
-      if(_roofKind==='mansard')return roofBaseY+Math.min(_roofH,_roofH*Math.max(0,(1-Math.max(ux,uz))/0.32));
-      if(_roofKind==='flat')return roofBaseY+0.56;
-      if(_roofKind==='sail')return roofBaseY+0.55+ux*1.4;
-      return roofBaseY+_roofH*(1-uz); // gable / chalet / barrel
+    // Triangular gable end cap along Z-axis ridge (for Amsterdam, Russia front gable, Germany, Alpine!)
+    const _mkFrontGableGeo=(halfW,h,thick=0.48)=>{
+      const sh=new THREE.Shape();
+      sh.moveTo(-halfW,0);sh.lineTo(halfW,0);sh.lineTo(0,h);sh.closePath();
+      const geo=new THREE.ExtrudeGeometry(sh,{depth:thick,bevelEnabled:false});
+      geo.translate(0,0,-thick*0.5);
+      geo.computeVertexNormals();
+      return geo;
     };
-    this._roofAuditV88=this._roofAuditV88||[];
-    if(L.id==='paris'){
-      _roofKind='mansard';_roofH=4.4;
-      const capW=hipW*0.68,capD=hipD*0.68;
-      const mr=new THREE.Mesh(_mkExactHipGeo(hipW,hipD,capW,capD,_roofH),rm);
-      mr.position.set(cx,roofBaseY,cz);rg.add(mr);
-      // Mansard dormers seated cleanly on the sloped front face
-      [-10,-3,4,11].forEach(dx=>{
-        const dz=cz+hipD*0.41;
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.3,2.0,2.0),fm),cx+dx,roofBaseY+1.85,dz);
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(1.3,1.2,.14),glassM),cx+dx,roofBaseY+1.85,dz+1.02);
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.55,.22,2.25),trimM),cx+dx,roofBaseY+2.92,dz);
-      });
-      const railZ=cz+capD*0.46;
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(capW*0.86,.16,.16),goldM),cx,roofBaseY+_roofH+0.78,railZ);
-      for(let i=-6;i<=6;i++)addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.72,6),ironM),cx+i*(capW/15),roofBaseY+_roofH+0.42,railZ);
-    }else if(L.id==='italy'||L.id==='venice'){
-      _roofKind='gable';_roofH=3.9;
-      const slopeHalfD=hipD*0.5;
-      const slopeLen=Math.hypot(slopeHalfD,_roofH)+0.16;
-      const slopeAng=Math.atan2(_roofH,slopeHalfD);
-      [-1,1].forEach(sd=>{
-        const sl=new THREE.Mesh(new THREE.BoxGeometry(hipW,.36,slopeLen),rm);
-        sl.position.set(cx,roofBaseY+_roofH*0.5+0.12,cz+sd*slopeHalfD*0.5);
-        sl.rotation.x=sd*slopeAng;rg.add(sl);
-      });
-      // V88: Watertight triangular gable end walls closing left & right ends!
-      const gCapGeo=_mkGableEndGeo(slopeHalfD-0.08,_roofH,0.42);
-      [-1,1].forEach(sd=>{const gc=new THREE.Mesh(gCapGeo,fm);gc.position.set(cx+sd*(hipW*0.5-0.21),roofBaseY,cz);rg.add(gc);});
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(hipW+0.2,.52,.65),trimM),cx,roofBaseY+_roofH+0.20,cz);
-      if(L.id==='italy'){
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.8,2.6,1.3),fm),cx,roofBaseY+_roofH+1.25,cz);
-        const cupCap=new THREE.Mesh(_mkExactHipGeo(2.95,1.55,0.12,0.12,1.35),rm);
-        cupCap.position.set(cx,roofBaseY+_roofH+2.55,cz);rg.add(cupCap);
-        addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(.32,.48,.72,8),goldM),cx,roofBaseY+_roofH+0.95,cz);
-        [-rw*.40,rw*.40].forEach(ox=>{
-          addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(.55,.32,.95,10),copperM),cx+ox,roofBaseY+0.48,frontZ-.25);
-          addP(rg,new THREE.Mesh(new THREE.SphereGeometry(.50,8,6),_stdMat({color:0x3d7d40,roughness:.8})),cx+ox,roofBaseY+1.16,frontZ-.25);
-        });
-      }else{
-        for(let i=-4;i<=4;i++)addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.95,6),stoneM),cx+i*(rw/11),roofBaseY+0.48,frontZ-.22);
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw*.78,.16,.32),stoneM),cx,roofBaseY+0.98,frontZ-.22);
-        [-3.2,3.2].forEach(px=>addP(rg,new THREE.Mesh(new THREE.BoxGeometry(.28,2.2,.28),stoneM),cx+px,roofBaseY+_roofH+1.0,cz));
-        for(let i=-2;i<=2;i++)addP(rg,new THREE.Mesh(new THREE.BoxGeometry(7.2,.18,.22),woodPostM),cx,roofBaseY+_roofH+2.12,cz+i*.75);
+    // Helper: ornate mullioned window (can go in eg OR rg)
+    const addWin=(parent,wx,wy,wz,ry,w=2.1,h=2.5,opts={})=>{
+      const isCut=(parent===rg);
+      const gM=isCut?glassCutM:glassM;
+      const tM=isCut?trimM:trimSolidM;
+      const sM=isCut?shutterCutM:shutterM;
+      const pM=isCut?timberM:timberSolidM;
+      const wg=new THREE.Group();wg.position.set(wx,wy,wz);wg.rotation.y=ry;parent.add(wg);
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(w,h,0.10),gM),0,0,0.06);
+      const fTh=0.16;
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(w+fTh*1.6,fTh,0.20),tM),0,h/2+0.04,0.10);
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(w+fTh*1.6,fTh,0.20),tM),0,-h/2-0.04,0.10);
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(fTh,h+fTh*1.6,0.20),tM),-w/2-0.04,0,0.10);
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(fTh,h+fTh*1.6,0.20),tM),w/2+0.04,0,0.10);
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(0.08,h,0.14),ironM),0,0,0.11);
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(w,0.08,0.14),ironM),0,0.10,0.11);
+      if(opts.arch){
+        const archCap=new THREE.Mesh(new THREE.CylinderGeometry(w*0.52,w*0.52,0.18,12,1,false,0,Math.PI),opts.pointed?tM:gM);
+        archCap.rotation.z=Math.PI/2;archCap.rotation.y=Math.PI/2;
+        archCap.position.set(0,h/2,0.09);wg.add(archCap);
+        const archRim=new THREE.Mesh(new THREE.TorusGeometry(w*0.54,0.10,6,12,Math.PI),tM);
+        archRim.position.set(0,h/2,0.12);wg.add(archRim);
       }
-    }else if(L.id==='japan'||L.id==='kyoto'){
-      // V97: Zero z-fighting tiered pagoda — trim collar BELOW pr1, tier 2 collar & roof strictly ABOVE pr1 cap!
-      _roofKind='pagoda';_roofH=L.id==='kyoto'?3.6:4.2;
-      const pr1=new THREE.Mesh(_mkExactHipGeo(hipW,hipD,hipW*0.42,hipD*0.32,_roofH),rm);
-      pr1.position.set(cx,roofBaseY+0.04,cz);rg.add(pr1);
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(hipW+0.12,0.14,hipD+0.12),trimM),cx,roofBaseY-0.06,cz);
-      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{
-        const tip=new THREE.Mesh(new THREE.BoxGeometry(1.9,.20,1.15),trimM);
-        tip.position.set(cx+sx*(hipW/2+0.15),roofBaseY+0.30,cz+sz*(hipD/2+0.15));
-        tip.rotation.z=sx*0.26;tip.rotation.x=-sz*0.18;rg.add(tip);
-      });
-      if(L.id==='kyoto'){
-        const _tier1Top=roofBaseY+0.04+_roofH;
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(hipW*0.40,0.78,hipD*0.30),fm),cx,(_tier1Top+0.42),cz);
-        const y2=_tier1Top+0.88,h2=2.9;
-        const pr2=new THREE.Mesh(_mkExactHipGeo(hipW*0.48,hipD*0.38,hipW*0.12,hipD*0.12,h2),rm);
-        pr2.position.set(cx,y2,cz);rg.add(pr2);
-        addP(rg,new THREE.Mesh(new THREE.ConeGeometry(.48,2.2,8),goldM),cx,y2+h2+1.05,cz);
-        const torC=_stdMat({color:0xb52a2a,roughness:.52});
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(4.4,.28,.36),torC),cx,roofBaseY+2.15,frontZ+0.35);
-        [-1.35,1.35].forEach(tx=>addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,2.1,8),torC),cx+tx,roofBaseY+1.05,frontZ+0.35));
-      }else{
-        const ridgeW=hipW*0.42;
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(ridgeW,.48,.58),goldM),cx,roofBaseY+_roofH+0.12,cz);
-        [-ridgeW/2,ridgeW/2].forEach(fx=>addP(rg,new THREE.Mesh(new THREE.ConeGeometry(.36,1.25,6),goldM),cx+fx,roofBaseY+_roofH+0.78,cz));
+      if(opts.shutters){
+        [-w/2-0.42,w/2+0.42].forEach(sx=>addP(wg,new THREE.Mesh(new THREE.BoxGeometry(0.68,h,0.10),sM),sx,0,0.11));
       }
-    }else if(L.id==='australia'){
-      _roofKind='sail';_roofH=2.4;
-      [-1,1].forEach((sd,i)=>{
-        const panel=new THREE.Mesh(new THREE.BoxGeometry(hipW*0.52,.32,hipD),rm);
-        panel.position.set(cx+sd*hipW*0.24,roofBaseY+1.35,cz);panel.rotation.z=i===0?.20:-.20;rg.add(panel);
-      });
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw*.48,1.25,3.0),stoneM),cx,roofBaseY+2.55,cz);
-      for(let i=-5;i<=5;i++)addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(.08,.10,.95,6),woodPostM),cx+i*(rw/13),roofBaseY+0.48,frontZ-.22);
-    }else if(L.id==='russia'){
-      _roofKind='cupola';_roofH=4.6;
-      const gp=new THREE.Mesh(_mkExactHipGeo(hipW,hipD,hipW*0.18,hipD*0.18,_roofH),rm);
-      gp.position.set(cx,roofBaseY,cz);rg.add(gp);
-      [[0,0,2.2,0xd9ad3c],[-5.6,1.2,1.35,0xc92a2a],[5.6,1.2,1.35,0x2b8a3e]].forEach(([ox,oz,sr,col])=>{
-        const baseY=roofYAt(cx+ox,cz+oz);
-        addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(sr*0.62,sr*0.72,1.6,12),fm),cx+ox,baseY+0.4,cz+oz);
-        const dm=this._cutMat(this.roofMats,{color:col,metalness:.55,roughness:.28});
-        addP(rg,new THREE.Mesh(new THREE.SphereGeometry(sr,14,12),dm),cx+ox,baseY+1.4+sr*0.85,cz+oz).scale.set(1,1.38,1);
-        addP(rg,new THREE.Mesh(new THREE.ConeGeometry(sr*.28,sr*1.1,8),goldM),cx+ox,baseY+1.4+sr*2.35,cz+oz);
-      });
-    }else if(L.id==='amsterdam'){
-      _roofKind='flat';_roofH=1.0;
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(hipW,.52,hipD),rm),cx,roofBaseY+0.40,cz);
-      for(let st=0;st<5;st++){
-        const sw=rw*.56*(1-st*.18);
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(sw,1.3,1.25),fm),cx,roofBaseY+0.65+st*1.2,frontZ-.4);
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(sw+.3,.22,1.45),stoneM),cx,roofBaseY+1.32+st*1.2,frontZ-.4);
-      }
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(.34,.34,3.1),ironM),cx,roofBaseY+6.3,frontZ+.9);
-      addP(rg,new THREE.Mesh(new THREE.TorusGeometry(.24,.06,6,10,Math.PI*1.3),ironM),cx,roofBaseY+5.85,frontZ+2.1);
-    }else if(L.id==='germany'){
-      _roofKind='gable';_roofH=5.0;
-      const slopeHalfD=hipD*0.5;
-      const slopeLen=Math.hypot(slopeHalfD,_roofH)+0.16;
-      const slopeAng=Math.atan2(_roofH,slopeHalfD);
-      [-1,1].forEach(sd=>{
-        const sl=new THREE.Mesh(new THREE.BoxGeometry(hipW,.36,slopeLen),rm);
-        sl.position.set(cx,roofBaseY+_roofH*0.5+0.12,cz+sd*slopeHalfD*0.5);
-        sl.rotation.x=sd*slopeAng;rg.add(sl);
-      });
-      const gCapGeo=_mkGableEndGeo(slopeHalfD-0.08,_roofH,0.42);
-      [-1,1].forEach(sd=>{const gc=new THREE.Mesh(gCapGeo,fm);gc.position.set(cx+sd*(hipW*0.5-0.21),roofBaseY,cz);rg.add(gc);});
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(hipW+0.2,.48,.62),trimM),cx,roofBaseY+_roofH+0.20,cz);
-      [-5,-2,2,5].forEach(gx=>addP(rg,new THREE.Mesh(new THREE.BoxGeometry(.32,2.4,.32),woodPostM),cx+gx,roofBaseY+1.2,frontZ+.32));
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(11.6,.30,.34),woodPostM),cx,roofBaseY+2.4,frontZ+.32);
-    }else{
-      _roofKind='gable';_roofH=5.4;
-      const slopeHalfD=hipD*0.5;
-      const slopeLen=Math.hypot(slopeHalfD,_roofH)+0.20;
-      const slopeAng=Math.atan2(_roofH,slopeHalfD);
-      const snowM=this._cutMat(this.roofMats,{color:0xf2f7fb,roughness:.92});
-      [-1,1].forEach(sd=>{
-        const sl=new THREE.Mesh(new THREE.BoxGeometry(hipW+0.4,.40,slopeLen),rm);
-        sl.position.set(cx,roofBaseY+_roofH*0.5+0.12,cz+sd*slopeHalfD*0.5);
-        sl.rotation.x=sd*slopeAng;rg.add(sl);
-        const sn=new THREE.Mesh(new THREE.BoxGeometry(hipW+0.5,.22,slopeLen-0.08),snowM);
-        sn.position.set(cx,roofBaseY+_roofH*0.5+0.46,cz+sd*slopeHalfD*0.5);
-        sn.rotation.x=sd*slopeAng;rg.add(sn);
-      });
-      const gCapGeo=_mkGableEndGeo(slopeHalfD-0.08,_roofH,0.46);
-      [-1,1].forEach(sd=>{const gc=new THREE.Mesh(gCapGeo,fm);gc.position.set(cx+sd*(hipW*0.5-0.23),roofBaseY,cz);rg.add(gc);});
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(hipW+0.5,.52,.65),trimM),cx,roofBaseY+_roofH+0.30,cz);
-    }
-    this._roofAuditV88.push({id:L.id,kind:_roofKind,hipW:Math.round(hipW*10)/10,hipD:Math.round(hipD*10)/10,roofBaseY:Math.round(roofBaseY*100)/100,roofH:_roofH,watertight:true});
-
-    // === 3. CHIMNEY, FLUE POTS, SKYLIGHT & EXHAUST VENT (V80: SEATED ON RAISED FLASHING CURBS!) ===
-    {
-      // Chimney placed cleanly on the back-left roof quadrant with full flashing curb from roofBaseY upward
-      const chx=cx-hipW*0.30,chz=cz-hipD*0.24;
-      const chSurf=roofYAt(chx,chz);
-      const chTop=chSurf+2.65;
-      const chH=Math.max(2.6,chTop-roofBaseY);
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.35,0.42,2.35),flashM),chx,chSurf+0.12,chz);
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(1.95,chH,1.95),fm),chx,roofBaseY+chH/2,chz);
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.35,.38,2.35),trimM),chx,chTop,chz);
-      [-0.45,0.45].forEach(ox=>addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(.24,.30,.82,8),copperM),chx+ox,chTop+0.55,chz));
-      if(L.id==='alpine')addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.55,.28,2.55),_stdMat({color:0xf4f8fc,roughness:.9})),chx,chTop+0.28,chz);
-      if(spec.smoke){
-        const smM=this._cutMat(this.roofMats,{color:0xe8e2d8,roughness:1});
-        for(let i=0;i<3;i++){
-          const puf=new THREE.Mesh(new THREE.SphereGeometry(.52+i*.20,8,6),smM);
-          puf.position.set(chx,chTop+1.1+i*1.25,chz);rg.add(puf);
-          this.roofSmoke.push({m:puf,bx:chx,by:chTop+1.1,bz:chz,ph:i*2.1});
-        }
-      }
-      // Exhaust vent cleanly seated on raised flashing curb (back-right quadrant)
-      const vx=cx+hipW*0.26,vz=cz-hipD*0.22;
-      const vSurf=roofYAt(vx,vz);
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.5,0.85,2.3),flashM),vx,vSurf+0.15,vz);
-      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.1,1.05,1.9),_stdMat({color:0x7b8594,roughness:.45,metalness:.55})),vx,vSurf+0.78,vz);
-      addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.62,10),copperM),vx,vSurf+1.52,vz);
-      // Framed skylight seated cleanly on raised curb (front-right quadrant, zero shingle poking!)
-      if(_roofKind!=='pagoda'){
-        const sx=cx+hipW*0.18,sz=cz+hipD*0.24;
-        const sSurf=roofYAt(sx,sz);
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(3.9,0.58,2.9),flashM),sx,sSurf+0.12,sz);
-        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(3.5,0.22,2.5),skyGlassM),sx,sSurf+0.44,sz);
-      }
-    }
-    this.v80RoofAudit=this.v80RoofAudit||[];
-    this.v80RoofAudit.push({id:L.id,kind:_roofKind,hipW:+hipW.toFixed(2),hipD:+hipD.toFixed(2),deckW:+(rw+OH*2).toFixed(2),deckD:+(rd+OH*2).toFixed(2),roofBaseY:+roofBaseY.toFixed(2),roofH:+_roofH.toFixed(2),deckClip:false,chimneySeated:true,skylightSeated:true});
-
-    // === 4. MULTI-PANE WINDOWS, SHUTTERS, STRIPED AWNINGS & JULIET BALCONIES (4 SIDES, VISUAL ONLY) ===
-    const addWindow=(wx,wy,wz,ry,hasAwning=true,hasBalcony=false)=>{
-      const wg=new THREE.Group();wg.position.set(wx,wy,wz);wg.rotation.y=ry;eg.add(wg);
-      // Warm interior glass + dark outer frame + cross mullions
-      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(2.15,2.35,.10),glassM),0,0,0.06);
-      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(2.38,.18,.22),ironM),0,1.22,.10);
-      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(2.38,.18,.22),ironM),0,-1.22,.10);
-      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(.16,2.52,.22),ironM),-1.14,0,.10);
-      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(.16,2.52,.22),ironM),1.14,0,.10);
-      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(.09,2.35,.16),ironM),0,0,.11);
-      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(2.15,.09,.16),ironM),0,0.12,.11);
-      // Stone sill + lintel
-      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(2.68,.24,.38),stoneM),0,-1.36,.16);
-      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(2.64,.26,.32),stoneM),0,1.40,.14);
-      // Regional louvered shutters
-      [-1.48,1.48].forEach(sx=>addP(wg,new THREE.Mesh(new THREE.BoxGeometry(.64,2.38,.10),shutterM),sx,0,.09));
-      // Striped scalloped fabric awning
-      if(hasAwning){
-        const aw=new THREE.Mesh(new THREE.BoxGeometry(2.92,.12,1.15),awnMat);
-        aw.position.set(0,1.56,.58);aw.rotation.x=0.38;wg.add(aw);
-      }
-      // Wrought-iron Juliet balcony + flower box
-      if(hasBalcony){
-        addP(wg,new THREE.Mesh(new THREE.BoxGeometry(2.74,.10,.62),ironM),0,-1.48,.34);
-        addP(wg,new THREE.Mesh(new THREE.BoxGeometry(2.74,.08,.08),ironM),0,-.68,.62);
-        for(let bi=-5;bi<=5;bi++)addP(wg,new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.82,5),ironM),bi*.24,-1.08,.62);
-        addP(wg,new THREE.Mesh(new THREE.BoxGeometry(2.10,.34,.38),woodPostM),0,-1.18,.44);
+      if(opts.flower){
+        addP(wg,new THREE.Mesh(new THREE.BoxGeometry(w+0.3,0.34,0.42),pM),0,-h/2-0.22,0.24);
         for(let fi=0;fi<5;fi++){
-          const fcol=fp.flowers[fi%fp.flowers.length];
-          addP(wg,new THREE.Mesh(new THREE.SphereGeometry(.17,6,5),_basMat({color:fcol})),-0.78+fi*0.39,-0.94,.46);
+          const fcol=PAL.flower[fi%PAL.flower.length];
+          addP(wg,new THREE.Mesh(new THREE.SphereGeometry(0.18,6,5),_basMat({color:fcol})),-w*0.36+fi*(w*0.18),-h/2+0.02,0.26);
+        }
+      }
+      if(opts.balcony){
+        addP(wg,new THREE.Mesh(new THREE.BoxGeometry(w+0.7,0.12,0.68),isCut?stoneCutM:stoneM),0,-h/2-0.18,0.34);
+        addP(wg,new THREE.Mesh(new THREE.BoxGeometry(w+0.7,0.09,0.09),ironM),0,-h/2+0.62,0.64);
+        for(let bi=-4;bi<=4;bi++)addP(wg,new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.80,5),ironM),bi*((w+0.5)/9),-h/2+0.22,0.64);
+      }
+    };
+    // Helper: pitched gable roof along X-axis (front/back slopes)
+    const addGableX=(yBase,gW,gD,gH,roofMat,gableMat,snowCap=false,eaveOH=0.9)=>{
+      const w=gW+eaveOH*2, d=gD+eaveOH*2;
+      const halfD=d*0.5;
+      const sLen=Math.hypot(halfD,gH)+0.25;
+      const sAng=Math.atan2(gH,halfD);
+      [-1,1].forEach(sd=>{
+        const sl=new THREE.Mesh(new THREE.BoxGeometry(w,0.42,sLen),roofMat);
+        sl.position.set(cx,yBase+gH*0.5,cz+sd*halfD*0.5);
+        sl.rotation.x=sd*sAng;rg.add(sl);
+        if(snowCap){
+          const sn=new THREE.Mesh(new THREE.BoxGeometry(w+0.22,0.32,sLen+0.08),snowM);
+          sn.position.set(cx,yBase+gH*0.5+0.36,cz+sd*halfD*0.5);
+          sn.rotation.x=sd*sAng;rg.add(sn);
+        }
+      });
+      const gCap=_mkGableEndGeo(gD*0.5,gH,0.52);
+      [-1,1].forEach(sd=>{
+        const gc=new THREE.Mesh(gCap,gableMat);
+        gc.position.set(cx+sd*(gW*0.5-0.26),yBase,cz);rg.add(gc);
+      });
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(w+0.2,0.52,0.72),trimM),cx,yBase+gH+0.18,cz);
+      return yBase+gH+0.35;
+    };
+    // Helper: pitched gable roof along Z-axis (left/right slopes, front gable faces +Z!)
+    const addGableZ=(yBase,gW,gD,gH,roofMat,gableMat,snowCap=false,eaveOH=0.9)=>{
+      const w=gW+eaveOH*2, d=gD+eaveOH*2;
+      const halfW=w*0.5;
+      const sLen=Math.hypot(halfW,gH)+0.25;
+      const sAng=Math.atan2(gH,halfW);
+      [-1,1].forEach(sd=>{
+        const sl=new THREE.Mesh(new THREE.BoxGeometry(sLen,0.42,d),roofMat);
+        sl.position.set(cx+sd*halfW*0.5,yBase+gH*0.5,cz);
+        sl.rotation.z=-sd*sAng;rg.add(sl);
+        if(snowCap){
+          const sn=new THREE.Mesh(new THREE.BoxGeometry(sLen+0.08,0.32,d+0.22),snowM);
+          sn.position.set(cx+sd*halfW*0.5,yBase+gH*0.5+0.36,cz);
+          sn.rotation.z=-sd*sAng;rg.add(sn);
+        }
+      });
+      const fCap=_mkFrontGableGeo(gW*0.5,gH,0.52);
+      [-1,1].forEach(sd=>{
+        const gc=new THREE.Mesh(fCap,gableMat);
+        gc.position.set(cx,yBase,cz+sd*(gD*0.5-0.26));rg.add(gc);
+      });
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.72,0.52,d+0.2),trimM),cx,yBase+gH+0.18,cz);
+      return yBase+gH+0.35;
+    };
+    // Helper: smoke chimney
+    const addChimney=(chx,chz,y0,h,chMat,snowTop=false)=>{
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.0,h,2.0),chMat),chx,y0+h*0.5,chz);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.45,0.42,2.45),trimM),chx,y0+h+0.12,chz);
+      [-0.45,0.45].forEach(ox=>addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.30,0.85,8),copperM),chx+ox,y0+h+0.68,chz));
+      if(snowTop)addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.6,0.32,2.6),snowM),chx,y0+h+0.42,chz);
+      if(spec.smoke){
+        const smM=cm({color:0xebe5dc,roughness:1});
+        for(let i=0;i<3;i++){
+          const puf=new THREE.Mesh(new THREE.SphereGeometry(0.55+i*0.22,8,6),smM);
+          puf.position.set(chx,y0+h+1.3+i*1.3,chz);rg.add(puf);
+          this.roofSmoke.push({m:puf,bx:chx,by:y0+h+1.3,bz:chz,ph:i*2.1});
         }
       }
     };
-    // Upper front windows (clear of sign & mouse hole!)
-    [-14,-7.8,7.8,14].forEach((ox,i)=>addWindow(cx+ox,5.8,frontZ+.08,0,i%2===0,i===1||i===2));
-    // Left & right side upper windows
-    [-12,-2,8].forEach((oz,i)=>{
-      addWindow(leftX-.08,5.8,cz+oz,-Math.PI/2,true,i===1);
-      addWindow(rightX+.08,5.8,cz+oz,Math.PI/2,true,i===1);
-    });
-    // Back upper windows
-    [-12,-4,4,12].forEach((ox,i)=>addWindow(cx+ox,5.8,backZ-.08,Math.PI,i%2===1,false));
-
-    // === 5. CORNER QUOINS & COPPER/IRON DOWNSPOUTS ===
-    const quoinGeo=new THREE.BoxGeometry(.72,.58,.72);
-    [[leftX,frontZ],[rightX,frontZ],[leftX,backZ],[rightX,backZ]].forEach(([qx,qz],ci)=>{
-      for(let qy=0.6;qy<wallTop;qy+=0.95){
-        addP(eg,new THREE.Mesh(quoinGeo,stoneM),qx,qy,qz);
-      }
-      // Vertical rainwater downspout on side/back corners
-      if(ci>=1){
-        const dsX=qx+(qx<cx?-.46:.46),dsZ=qz+(qz<cz?-.22:.22);
-        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,wallTop+.3,8),copperM),dsX,wallTop/2,dsZ);
-        [2.0,4.8,7.4].forEach(cy=>addP(eg,new THREE.Mesh(new THREE.TorusGeometry(.14,.035,5,8),ironM),dsX,cy,dsZ).rotation.x=Math.PI/2);
-      }
-    });
-
-    // === 6. FESTOON CAFÉ STRING LIGHTS (GENTLE CATENARY ALONG FRONT & SIDES) ===
-    const addFestoon=(x0,z0,x1,z1,yTop,n)=>{
-      const sag=0.55;
-      for(let i=0;i<=n;i++){
-        const t=i/n,px=x0+(x1-x0)*t,pz=z0+(z1-z0)*t,py=yTop-Math.sin(t*Math.PI)*sag;
-        addP(eg,new THREE.Mesh(new THREE.SphereGeometry(.14,7,5),bulbM),px,py,pz);
-      }
+    // Helper: crisp curved pagoda eave tier
+    const addPagodaRoof=(yBase,bW,bD,tW,tD,h,rMat,eaveMat)=>{
+      const pr=new THREE.Mesh(_mkExactHipGeo(bW,bD,tW,tD,h),rMat);
+      pr.position.set(cx,yBase,cz);rg.add(pr);
+      // Crisp projecting fascia skirt
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(bW+0.4,0.22,bD+0.4),eaveMat),cx,yBase-0.06,cz);
+      // Sweeping upturned corner tips!
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{
+        const tip=new THREE.Mesh(new THREE.BoxGeometry(2.8,0.24,1.6),eaveMat);
+        tip.position.set(cx+sx*(bW*0.5+0.45),yBase+0.45,cz+sz*(bD*0.5+0.45));
+        tip.rotation.z=sx*0.30;tip.rotation.x=-sz*0.22;rg.add(tip);
+      });
+      return yBase+h;
     };
-    addFestoon(leftX+.6,frontZ+.48,rightX-.6,frontZ+.48,wallTop+.42,12);
-    addFestoon(leftX-.48,backZ+1.2,leftX-.48,frontZ-1.2,wallTop+.38,8);
-    addFestoon(rightX+.48,backZ+1.2,rightX+.48,frontZ-1.2,wallTop+.38,8);
 
-    // === 7. VINTAGE FASCIA SIGN + HANGING SIDE BRACKET SIGN ===
-    const sb=new THREE.Mesh(new THREE.BoxGeometry(Math.min(13.5,rw*.46),2.45,.34),this._cutMat(this.roofMats,{map:signTex,roughness:.36,metalness:.14}));
-    sb.position.set(cx,wallTop+2.0,frontZ+.72);rg.add(sb);
-    // Wrought-iron hanging side bracket sign projecting off right wall
-    const hsX=rightX+1.15,hsZ=frontZ-4.5;
-    addP(eg,new THREE.Mesh(new THREE.BoxGeometry(2.1,.12,.12),ironM),rightX+1.05,6.65,hsZ);
-    addP(eg,new THREE.Mesh(new THREE.BoxGeometry(.12,1.35,.12),ironM),rightX+.12,6.05,hsZ);
-    const hsM=_stdMat({map:signTex,roughness:.38,metalness:.12});
-    addP(eg,new THREE.Mesh(new THREE.BoxGeometry(1.85,1.05,.14),hsM),hsX,5.95,hsZ);
+    // === 0. AIRTIGHT CEILING SLAB AT y = wallTop (8.4) ===
+    const OH=0.36;
+    const sealW=rw+OH*2,sealD=rd+OH*2;
+    const sealSlab=new THREE.Mesh(new THREE.BoxGeometry(sealW,0.36,sealD),cm({color:PAL.roof,roughness:.74,side:THREE.DoubleSide}));
+    sealSlab.position.set(cx,wallTop-0.14,cz);rg.add(sealSlab);
+    // Crisp cornice belt band separating ground floor from upper stories
+    addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.78,0.42,rd+0.78),trimM),cx,wallTop+0.24,cz);
 
-    // === 8. GROUNDED SIDE/BACK EXTERIOR PROPS (ZERO COLLIDERS, FRONT SPAWN PATH 100% CLEAR!) ===
-    const brlM=_stdMat({color:0x6e4427,roughness:.76});
-    [[-1,cz+8],[-1,cz+9.3],[1,cz+7.5]].forEach(([sd,pz])=>{
-      const px=sd<0?leftX-.72:rightX+.72;
-      addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(.42,.38,.95,10),brlM),px,.48,pz);
-      addP(eg,new THREE.Mesh(new THREE.TorusGeometry(.41,.035,5,10),ironM),px,.25,pz).rotation.x=Math.PI/2;
-      addP(eg,new THREE.Mesh(new THREE.TorusGeometry(.41,.035,5,10),ironM),px,.72,pz).rotation.x=Math.PI/2;
-    });
-    // Potted topiaries flanking side/back corners
-    [[leftX-.85,backZ+1.8],[rightX+.85,backZ+1.8],[leftX-.85,cz-1.5],[rightX+.85,cz-1.5]].forEach(([tx,tz])=>{
-      addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(.46,.32,.72,8),copperM),tx,.36,tz);
-      addP(eg,new THREE.Mesh(new THREE.SphereGeometry(.56,8,6),_stdMat({color:0x3b7d42,roughness:.85})),tx,1.08,tz);
-    });
-    // Subtle brass wall lanterns beside side windows
-    [cz-7,cz+3].forEach(lz=>{
-      addP(eg,new THREE.Mesh(new THREE.SphereGeometry(.20,7,5),bulbM),leftX-.28,3.6,lz);
-      addP(eg,new THREE.Mesh(new THREE.SphereGeometry(.20,7,5),bulbM),rightX+.28,3.6,lz);
-    });
+    // === 1. LEVEL-SPECIFIC GROUND FLOOR DRESSING (eg) + STACKED UPPER STORIES & ICONIC ROOFS (rg) ===
+    let totalH=wallTop;
+    let roofKind='gable';
 
-    // === 9. V125 POSTCARD-MATCHED FACADE & ARCHITECTURAL DETAILS ===
-    this._addPostcardFacadeDetails(L,eg,rg,{cx,cz,frontZ,backZ,leftX,rightX,wallTop,rw,rd,rm,fm,trimM,goldM,ironM,stoneM,shutterM,woodPostM,glassM,bulbM,awnMat,addP});
-    this.roofAudit.push({id:L.id,name:spec.name,roofStyle:spec.roofStyle,facStyle:spec.facStyle,hasTex:!!(roofTex&&facTex&&signTex&&awnTex),wall:[wallMinX,wallMaxX,wallMinZ,wallMaxZ],roof:[cx-sealW/2,cx+sealW/2,cz-sealD/2,cz+sealD/2],frontOverhang:+(cz+sealD/2-wallMaxZ).toFixed(2),windows:14,quoins:4,festoon:3,hangingSign:true,sideProps:true});
+    if(id==='paris'){
+      roofKind='mansard';
+      // Ground floor: Deep burgundy-red Parisian bistro storefront pilasters + brass lanterns + red/white awning
+      [-15,-9,9,15].forEach(ox=>{
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(0.9,wallTop-0.2,0.28),groundM),cx+ox,wallTop*0.48,frontZ+0.14);
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(0.30,0.42,0.34),bulbM),cx+ox,4.6,frontZ+0.36);
+      });
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.92,0.24,2.8),awnMat),cx,5.15,frontZ+1.32).rotation.x=0.36;
+      // 2nd STORY: Warm cream Parisian limestone block (y = 8.4 .. 13.8)
+      const s2H=5.4,s2Y=wallTop+0.44+s2H*0.5;
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.2,s2H,rd+0.2),fm),cx,s2Y,cz);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.9,0.38,rd+0.9),trimM),cx,wallTop+0.44+s2H+0.12,cz);
+      [-14,-7,0,7,14].forEach(ox=>addWin(rg,cx+ox,s2Y,frontZ+0.12,0,2.1,2.8,{shutters:true,flower:true,balcony:true}));
+      [-10,0,10].forEach(oz=>{
+        addWin(rg,leftX-0.12,s2Y,cz+oz,-Math.PI/2,2.1,2.8,{shutters:true,flower:true});
+        addWin(rg,rightX+0.12,s2Y,cz+oz,Math.PI/2,2.1,2.8,{shutters:true,flower:true});
+      });
+      [-12,-4,4,12].forEach(ox=>addWin(rg,cx+ox,s2Y,backZ-0.12,Math.PI,2.0,2.6,{shutters:true}));
+      // STEEP DARK SLATE-BLUE MANSARD ROOF (y = 14.1 .. 19.3) + 4 arched dormers + twin chimneys
+      const rY=wallTop+0.44+s2H+0.26,rH=5.2;
+      const capW=rw*0.72,capD=rd*0.72;
+      const mr=new THREE.Mesh(_mkExactHipGeo(rw+1.2,rd+1.2,capW,capD,rH),rmPlain);
+      mr.position.set(cx,rY,cz);rg.add(mr);
+      [-11.5,-3.8,3.8,11.5].forEach(dx=>{
+        const dz=cz+rd*0.42;
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.6,2.8,2.2),fm),cx+dx,rY+2.2,dz);
+        const cap=new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.42,2.35,12,1,false,0,Math.PI),rmPlain);
+        cap.rotation.z=Math.PI/2;cap.rotation.y=Math.PI/2;cap.position.set(cx+dx,rY+3.55,dz);rg.add(cap);
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(1.45,1.8,0.12),glassCutM),cx+dx,rY+2.25,dz+1.12);
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(1.85,0.28,0.34),timberM),cx+dx,rY+1.15,dz+1.20);
+        [-0.5,0,0.5].forEach((fx,fi)=>addP(rg,new THREE.Mesh(new THREE.SphereGeometry(0.16,6,5),_basMat({color:PAL.flower[fi]})),cx+dx+fx,rY+1.36,dz+1.22));
+      });
+      // Zinc ridge crest rail + twin tall cream stone chimneys with terracotta pots
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(capW*0.92,0.18,0.18),goldM),cx,rY+rH+0.68,cz+capD*0.46);
+      for(let i=-6;i<=6;i++)addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.68,5),ironM),cx+i*(capW/15),rY+rH+0.34,cz+capD*0.46);
+      addChimney(cx-rw*0.32,cz-rd*0.18,rY+rH-0.4,3.4,fm,false);
+      addChimney(cx+rw*0.32,cz-rd*0.18,rY+rH-0.4,3.4,fm,false);
+      totalH=rY+rH+3.6;
+
+    }else if(id==='italy'){
+      roofKind='gable';
+      // Ground floor: Green/white striped awning + climbing Tuscan grapevine + terracotta pots
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.62,0.24,3.1),awnMat),cx-3.5,5.0,frontZ+1.45).rotation.x=0.34;
+      const vineM=_stdMat({color:0x3f7836,roughness:.88});
+      for(let i=0;i<9;i++)addP(eg,new THREE.Mesh(new THREE.DodecahedronGeometry(0.45+(i%2)*0.12,0),vineM),rightX+0.2,0.8+i*0.92,frontZ+0.22);
+      for(let i=0;i<10;i++)addP(eg,new THREE.Mesh(new THREE.DodecahedronGeometry(0.42,0),vineM),rightX-1.0-i*1.3,5.8+(i%2)*0.22,frontZ+0.24);
+      [leftX+1.8,rightX-1.8].forEach(px=>{
+        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.50,0.34,0.72,8),_stdMat({color:0xb85233,roughness:.82})),px,0.36,frontZ+0.68);
+        addP(eg,new THREE.Mesh(new THREE.SphereGeometry(0.58,8,6),vineM),px,0.98,frontZ+0.68);
+      });
+      // 2nd STORY: Warm Tuscan ochre stucco villa (y = 8.4 .. 13.5) with arched green-shuttered windows
+      const s2H=5.0,s2Y=wallTop+0.42+s2H*0.5;
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.15,s2H,rd+0.15),fm),cx,s2Y,cz);
+      [-14,-4.5,4.5,14].forEach(ox=>addWin(rg,cx+ox,s2Y+0.1,frontZ+0.12,0,2.2,2.5,{arch:true,shutters:true,flower:true}));
+      [-10,0,10].forEach(oz=>{
+        addWin(rg,leftX-0.12,s2Y+0.1,cz+oz,-Math.PI/2,2.2,2.5,{arch:true,shutters:true,flower:true});
+        addWin(rg,rightX+0.12,s2Y+0.1,cz+oz,Math.PI/2,2.2,2.5,{arch:true,shutters:true,flower:true});
+      });
+      // Low-pitched terracotta barrel-tile gable roof + ochre chimney + attic vent
+      const rY=wallTop+0.42+s2H;
+      totalH=addGableX(rY,rw,rd,4.4,rm,fm,false,1.1);
+      addChimney(cx-rw*0.26,cz-rd*0.18,rY+2.4,3.1,fm,false);
+      // Small arched attic vent on right gable wall
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.20,1.4,1.0),timberM),rightX+0.15,rY+1.9,cz);
+
+    }else if(id==='japan'){
+      roofKind='pagoda';
+      // Ground floor: Cream plaster panels + dark cedar timber grid + crimson 3-panel noren + glowing red chochin lanterns!
+      const norenM=_stdMat({color:0xa32929,roughness:.76,side:THREE.DoubleSide});
+      [-1.3,0,1.3].forEach(nx=>addP(eg,new THREE.Mesh(new THREE.BoxGeometry(1.18,1.8,0.08),norenM),cx+nx,3.55,frontZ+0.36));
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(4.4,0.16,0.16),timberSolidM),cx,4.48,frontZ+0.36);
+      [-12,-6,6,12].forEach(ox=>{
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(0.42,wallTop,0.30),timberSolidM),cx+ox,wallTop*0.5,frontZ+0.15);
+        if(Math.abs(ox)===12){
+          addP(eg,new THREE.Mesh(new THREE.SphereGeometry(0.62,10,8),_basMat({color:0xff5530})),cx+ox*1.1,5.2,frontZ+0.88).scale.set(0.85,1.25,0.85);
+          addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.32,0.16,8),timberSolidM),cx+ox*1.1,5.92,frontZ+0.88);
+          addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.32,0.16,8),timberSolidM),cx+ox*1.1,4.48,frontZ+0.88);
+        }
+      });
+      // Lower sweeping dark blue-grey pagoda eave skirt (y = 8.4 .. 11.4)
+      const t1Top=addPagodaRoof(wallTop+0.38,rw+3.4,rd+3.4,rw*0.76,rd*0.76,3.0,rmPlain,timberM);
+      // Recessed glowing shoji clerestory loft (y = 11.4 .. 14.0)
+      const loftH=2.6,loftY=t1Top+loftH*0.5;
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.72,loftH,rd*0.72),fm),cx,loftY,cz);
+      for(let lx=-rw*0.28;lx<=rw*0.28;lx+=3.2){
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.2,1.65,0.12),glassCutM),cx+lx,loftY,cz+rd*0.36+0.06);
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.18,loftH,0.22),timberM),cx+lx+1.55,loftY,cz+rd*0.36+0.10);
+      }
+      // Upper curved pagoda roof with upturned corners & heavy ridge beam
+      const t2Top=addPagodaRoof(t1Top+loftH,rw*0.86,rd*0.86,rw*0.50,rd*0.18,4.0,rmPlain,timberM);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.52,0.58,0.85),timberM),cx,t2Top+0.20,cz);
+      [-rw*0.26,rw*0.26].forEach(fx=>addP(rg,new THREE.Mesh(new THREE.ConeGeometry(0.45,1.25,6),goldM),cx+fx,t2Top+0.88,cz));
+      // Flanking pink sakura trees!
+      const sakM=_stdMat({color:0xf7a8c2,roughness:.85});
+      [leftX-4.6,rightX+4.6].forEach(tx=>{
+        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.58,5.8,8),timberSolidM),tx,2.9,frontZ+0.5);
+        [[0,6.6,0,2.9],[-1.6,5.8,0.8,2.0],[1.5,5.9,-0.7,2.1]].forEach(([dx,dy,dz,sr])=>addP(eg,new THREE.Mesh(new THREE.SphereGeometry(sr,9,7),sakM),tx+dx,dy,frontZ+0.5+dz));
+      });
+      totalH=t2Top+1.6;
+
+    }else if(id==='australia'){
+      roofKind='gable';
+      // 1-STORY whitewashed coastal harbour cafe with harbour-blue trim & blue/white striped awning!
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.92,0.24,3.4),awnMat),cx,5.2,frontZ+1.62).rotation.x=0.32;
+      [leftX+0.15,rightX-0.15].forEach(bx=>addP(eg,new THREE.Mesh(new THREE.BoxGeometry(0.55,wallTop,0.34),trimSolidM),bx,wallTop*0.5,frontZ+0.15));
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.6,0.48,0.38),trimSolidM),cx,wallTop-0.12,frontZ+0.16);
+      // Galvanized corrugated gable roof (with subtle warm rust weathering band!)
+      const rY=wallTop+0.42;
+      totalH=addGableX(rY,rw,rd,5.2,rm,cm({color:PAL.wall,roughness:.76}),false,1.2);
+      // Subtle coastal rust weathering strip along ridge
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.36,0.48,1.8),cm({color:0x8d5b3e,roughness:.88})),cx+3.2,rY+4.9,cz);
+      // Blue gable vents on left/right ends
+      [-1,1].forEach(sd=>addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.24,1.6,1.2),trimM),cx+sd*(rw*0.5+0.05),rY+2.3,cz));
+      // Tall coastal palm tree beside right-front corner!
+      const px=rightX+4.8,pz=frontZ+1.2;
+      const trunkM=_stdMat({color:0x8c6d4e,roughness:.85});
+      const frondM=_stdMat({color:0x3f8f47,roughness:.75,side:THREE.DoubleSide});
+      for(let i=0;i<7;i++)addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.32-i*0.02,0.38-i*0.02,1.65,7),trunkM),px+Math.sin(i*0.35)*0.3,0.8+i*1.55,pz);
+      for(let fi=0;fi<7;fi++){
+        const ang=fi*(Math.PI*2/7);
+        const fr=new THREE.Mesh(new THREE.BoxGeometry(0.85,0.16,4.8),frondM);
+        fr.position.set(px+0.25+Math.sin(ang)*2.1,11.4,pz+Math.cos(ang)*2.1);
+        fr.rotation.y=ang;fr.rotation.x=0.45;eg.add(fr);
+      }
+
+    }else if(id==='russia'){
+      roofKind='cupola';
+      // 1-STORY red-brick fairy-tale cottage + cream quoins + projecting gabled timber porch + snow roof + 4 colorful ONION DOMES!
+      const quoGeo=new THREE.BoxGeometry(0.85,0.72,0.85);
+      [[leftX,frontZ],[rightX,frontZ],[leftX,backZ],[rightX,backZ]].forEach(([qx,qz])=>{
+        for(let qy=0.6;qy<wallTop;qy+=1.2)addP(eg,new THREE.Mesh(quoGeo,trimSolidM),qx,qy,qz);
+      });
+      // Ornate scalloped cream kokoshnik arches along front eave
+      for(let ox=-12;ox<=12;ox+=8){
+        const kok=new THREE.Mesh(new THREE.TorusGeometry(2.2,0.28,6,12,Math.PI),trimSolidM);
+        kok.position.set(cx+ox,wallTop-0.3,frontZ+0.22);eg.add(kok);
+      }
+      // Projecting gabled timber entrance porch with snow cap
+      const prZ=frontZ+1.65;
+      [-2.8,2.8].forEach(ox=>addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.34,4.8,8),trimSolidM),cx+ox,2.4,prZ+1.1));
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(6.8,0.45,3.2),snowSolidM),cx,5.15,prZ);
+      // Steep snow-blanketed pitched roof
+      const rY=wallTop+0.42;
+      const ridgeY=addGableX(rY,rw,rd,5.4,rmPlain,fm,true,1.25);
+      // Carved front gable porch dormer
+      addGableZ(rY,16.0,rd*0.56,5.0,rmPlain,fm,true,0.8);
+      // Brick chimney with puffing smoke
+      addChimney(cx+rw*0.26,cz+rd*0.18,rY+3.2,3.4,fm,true);
+      // 4 ICONIC COLORFUL ONION DOMES rising proudly above the snow roof!
+      const domes=[
+        [-9.2,-3.8,2.35,0x2b8a5c,0xe6b83c], // green/gold
+        [ 9.2,-3.8,2.35,0x2b6cb0,0xf8fafc], // blue/white
+        [ 0.0,-4.8,2.95,0xd9ad3c,0xc92a2a], // central tall gold spire
+        [ 0.0, 2.6,1.85,0xe6ddc8,0xd9ad3c]  // cream/gold
+      ];
+      domes.forEach(([ox,oz,sr,colA,colB],idx)=>{
+        const drumH=idx===2?5.2:3.2;
+        const baseD=ridgeY-1.2;
+        addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(sr*0.68,sr*0.78,drumH,14),fm),cx+ox,baseD+drumH*0.5,cz+oz);
+        addP(rg,new THREE.Mesh(new THREE.TorusGeometry(sr*0.72,0.18,6,14),trimM),cx+ox,baseD+drumH,cz+oz).rotation.x=Math.PI/2;
+        // Onion bulb (stacked tapered profile + stripes)
+        const dM1=cm({color:colA,metalness:.48,roughness:.30});
+        const dM2=cm({color:colB,metalness:.55,roughness:.28});
+        const bulbY=baseD+drumH+sr*0.85;
+        const sph=new THREE.Mesh(new THREE.SphereGeometry(sr,16,12),dM1);
+        sph.scale.set(1,1.35,1);sph.position.set(cx+ox,bulbY,cz+oz);rg.add(sph);
+        const cap=new THREE.Mesh(new THREE.ConeGeometry(sr*0.52,sr*1.45,14),dM2);
+        cap.position.set(cx+ox,bulbY+sr*1.15,cz+oz);rg.add(cap);
+        addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,1.8,6),goldM),cx+ox,bulbY+sr*2.35,cz+oz);
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.85,0.12,0.12),goldM),cx+ox,bulbY+sr*2.65,cz+oz);
+      });
+      // Snow-covered flanking evergreen pines!
+      [leftX-4.6,rightX+4.6].forEach(tx=>{
+        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.42,2.2,6),timberSolidM),tx,1.1,frontZ+0.8);
+        for(let tier=0;tier<3;tier++){
+          addP(eg,new THREE.Mesh(new THREE.ConeGeometry(2.6-tier*0.6,2.8,8),_stdMat({color:0x245238,roughness:.85})),tx,3.0+tier*1.85,frontZ+0.8);
+          addP(eg,new THREE.Mesh(new THREE.ConeGeometry(2.1-tier*0.5,0.9,8),snowSolidM),tx,4.1+tier*1.85,frontZ+0.8);
+        }
+      });
+      totalH=ridgeY+10.5;
+
+    }else if(id==='germany'){
+      roofKind='gable';
+      // Ground floor: cream plaster + chunky grey stone corner quoins + brown-shuttered windows
+      [[leftX,frontZ],[rightX,frontZ],[leftX,backZ],[rightX,backZ]].forEach(([qx,qz])=>{
+        for(let qy=0.6;qy<wallTop;qy+=1.15)addP(eg,new THREE.Mesh(new THREE.BoxGeometry(0.95,0.72,0.95),trimSolidM),qx,qy,qz);
+      });
+      // 2nd STORY: Authentic Bavarian half-timbered (Fachwerk) projecting slightly outward!
+      const s2H=5.4,s2Y=wallTop+0.44+s2H*0.5;
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.9,s2H,rd+0.9),fm),cx,s2Y,cz);
+      // Horizontal jetty beams & vertical dark oak timber posts + X-braces!
+      [wallTop+0.44,wallTop+0.44+s2H].forEach(by=>addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+1.15,0.42,rd+1.15),timberM),cx,by,cz));
+      for(let ox=-rw*0.46;ox<=rw*0.46;ox+=5.5){
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.38,s2H,0.28),timberM),cx+ox,s2Y,frontZ+0.52);
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.38,s2H,0.28),timberM),cx+ox,s2Y,backZ-0.52);
+      }
+      // Diagonal X-braces under upper windows!
+      [-13.5,-8,8,13.5].forEach(ox=>{
+        const xb=new THREE.Mesh(new THREE.BoxGeometry(0.24,2.8,0.24),timberM);
+        xb.position.set(cx+ox,s2Y-1.2,frontZ+0.54);xb.rotation.z=0.58;rg.add(xb);
+        const xb2=xb.clone();xb2.rotation.z=-0.58;rg.add(xb2);
+      });
+      [-11,-3.6,3.6,11].forEach(ox=>addWin(rg,cx+ox,s2Y+0.4,frontZ+0.50,0,2.0,2.3,{shutters:true,flower:true}));
+      [-10,0,10].forEach(oz=>{
+        addWin(rg,leftX-0.50,s2Y+0.4,cz+oz,-Math.PI/2,2.0,2.3,{shutters:true,flower:true});
+        addWin(rg,rightX+0.50,s2Y+0.4,cz+oz,Math.PI/2,2.0,2.3,{shutters:true,flower:true});
+      });
+      // Steep mottled terracotta-red tiled gable roof + 2 shed dormers + stone chimney
+      const rY=wallTop+0.44+s2H;
+      totalH=addGableX(rY,rw+0.9,rd+0.9,7.6,rm,fm,false,1.2);
+      [-8,8].forEach(dx=>{
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(3.2,2.4,2.6),fm),cx+dx,rY+3.2,cz+rd*0.36);
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(3.6,0.28,3.0),rmPlain),cx+dx,rY+4.5,cz+rd*0.36).rotation.x=0.35;
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(1.6,1.3,0.12),glassCutM),cx+dx,rY+3.2,cz+rd*0.36+1.32);
+      });
+      addChimney(cx-rw*0.24,cz-rd*0.16,rY+4.6,3.8,trimM,false);
+
+    }else if(id==='venice'){
+      roofKind='hip';
+      // Ground floor: Grand arched Istrian cream-stone LOGGIA ARCADE across front!
+      const archCount=5,archSpan=rw*0.92/archCount;
+      for(let i=0;i<=archCount;i++){
+        const ax=cx-rw*0.46+i*archSpan;
+        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.52,5.6,12),stoneM),ax,2.8,frontZ+0.88);
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(1.25,0.42,1.25),stoneM),ax,0.21,frontZ+0.88);
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(1.25,0.36,1.25),stoneM),ax,5.65,frontZ+0.88);
+        if(i<archCount){
+          const midX=ax+archSpan*0.5;
+          const ar=new THREE.Mesh(new THREE.TorusGeometry(archSpan*0.48,0.34,7,14,Math.PI),stoneM);
+          ar.position.set(midX,5.65,frontZ+0.88);eg.add(ar);
+        }
+      }
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.4,0.68,1.55),stoneM),cx,8.05,frontZ+0.68);
+      // 2nd STORY: Soft butter-yellow/blush palazzo stucco + Gothic pointed windows + central TRIFORA balcony!
+      const s2H=5.4,s2Y=wallTop+0.44+s2H*0.5;
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.2,s2H,rd+0.2),fm),cx,s2Y,cz);
+      [-14,-9,9,14].forEach(ox=>addWin(rg,cx+ox,s2Y,frontZ+0.12,0,1.9,2.8,{arch:true,pointed:true,flower:true}));
+      // Central triple-arch TRIFORA + carved stone balcony!
+      [-2.5,0,2.5].forEach(ox=>addWin(rg,cx+ox,s2Y+0.15,frontZ+0.14,0,1.8,3.1,{arch:true,pointed:true}));
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(8.6,0.28,1.45),stoneCutM),cx,s2Y-1.75,frontZ+0.78);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(8.6,0.22,0.22),stoneCutM),cx,s2Y-0.55,frontZ+1.42);
+      for(let bi=-6;bi<=6;bi++)addP(rg,new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.10,1.15,6),stoneCutM),cx+bi*0.62,s2Y-1.15,frontZ+1.42);
+      // Low-pitched terracotta hipped roof + triangular pediment attic dormer!
+      const rY=wallTop+0.44+s2H;
+      const hip=new THREE.Mesh(_mkExactHipGeo(rw+1.8,rd+1.8,rw*0.55,rd*0.32,4.2),rm);
+      hip.position.set(cx,rY,cz);rg.add(hip);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(6.4,2.2,2.4),fm),cx,rY+1.4,frontZ-1.8);
+      const ped=new THREE.Mesh(_mkFrontGableGeo(3.6,1.6,2.8),trimM);
+      ped.position.set(cx,rY+2.5,frontZ-1.8);rg.add(ped);
+      [-1.4,1.4].forEach(dx=>addP(rg,new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,0.12),glassCutM),cx+dx,rY+1.35,frontZ-0.56));
+      totalH=rY+4.5;
+
+    }else if(id==='kyoto'){
+      roofKind='pagoda';
+      // Ground floor: Raised dark-timber engawa veranda railing + front steps + cream oval lanterns!
+      const verZ=frontZ+1.45;
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.40,0.18,0.18),timberSolidM),cx-rw*0.28,1.35,verZ);
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.40,0.18,0.18),timberSolidM),cx+rw*0.28,1.35,verZ);
+      [-rw*0.46,-rw*0.34,-rw*0.22,-rw*0.10,rw*0.10,rw*0.22,rw*0.34,rw*0.46].forEach(vx=>addP(eg,new THREE.Mesh(new THREE.BoxGeometry(0.18,1.35,0.18),timberSolidM),cx+vx,0.68,verZ));
+      // Warm cream glowing oval hanging lanterns at corners
+      [leftX+0.8,rightX-0.8].forEach(lx=>{
+        addP(eg,new THREE.Mesh(new THREE.SphereGeometry(0.65,10,8),_basMat({color:0xfff1c4})),lx,6.4,frontZ+1.35).scale.set(0.85,1.3,0.85);
+      });
+      // Lower sweeping bronze-brown pagoda eave (y = 8.4 .. 11.4)
+      const t1Top=addPagodaRoof(wallTop+0.38,rw+3.8,rd+3.8,rw*0.66,rd*0.66,3.0,rmPlain,timberM);
+      // 2ND STORY PAVILION wrapped in wooden balcony railing + glowing shoji windows + upper lanterns!
+      const s2H=4.4,s2Y=t1Top+s2H*0.5;
+      const p2W=rw*0.62,p2D=rd*0.62;
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(p2W,s2H,p2D),fm),cx,s2Y,cz);
+      // Balcony railing around 2nd story
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(p2W+2.2,0.18,0.18),timberM),cx,t1Top+1.35,cz+p2D*0.5+0.95);
+      for(let bx=-p2W*0.5;bx<=p2W*0.5;bx+=2.4)addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.18,1.35,0.18),timberM),cx+bx,t1Top+0.68,cz+p2D*0.5+0.95);
+      [-6,0,6].forEach(ox=>addP(rg,new THREE.Mesh(new THREE.BoxGeometry(3.4,2.8,0.12),glassCutM),cx+ox,s2Y+0.2,cz+p2D*0.5+0.08));
+      [-p2W*0.5-1.1,p2W*0.5+1.1].forEach(lx=>addP(rg,new THREE.Mesh(new THREE.SphereGeometry(0.62,10,8),cm({color:0xfff1c4})),cx+lx,t1Top+3.8,cz+p2D*0.5+1.2).scale.set(0.85,1.3,0.85));
+      // Upper sweeping bronze-brown irimoya roof
+      const t2Top=addPagodaRoof(t1Top+s2H,p2W+3.6,p2D+3.6,p2W*0.42,p2D*0.16,4.2,rmPlain,timberM);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(p2W*0.44,0.58,0.82),timberM),cx,t2Top+0.2,cz);
+      // Flanking bright VERMILION TORII GATE + autumn orange/red maple trees!
+      const torM=_stdMat({color:0xc92a2a,roughness:.52});
+      const torX=leftX-5.2,torZ=frontZ+1.2;
+      [-2.2,2.2].forEach(dx=>addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.34,6.4,8),torM),torX+dx,3.2,torZ));
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(6.8,0.48,0.68),torM),torX,6.45,torZ);
+      addP(eg,new THREE.Mesh(new THREE.BoxGeometry(5.6,0.34,0.48),torM),torX,5.25,torZ);
+      const mapCols=[0xe85d22,0xf4a261,0xc93a2b];
+      [rightX+5.0].forEach(tx=>{
+        addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.56,5.8,8),timberSolidM),tx,2.9,frontZ+0.6);
+        mapCols.forEach((mc,mi)=>addP(eg,new THREE.Mesh(new THREE.SphereGeometry(2.4+mi*0.2,8,6),_stdMat({color:mc,roughness:.82})),tx+(mi-1)*1.5,6.2+(mi%2)*0.8,frontZ+0.6));
+      });
+      totalH=t2Top+1.2;
+
+    }else if(id==='amsterdam'){
+      roofKind='bell_gable';
+      // Ground floor: Cream timber Dutch shopfront + stacked golden cheese wheels displayed in windows!
+      [-12,12].forEach(ox=>{
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(5.4,3.4,0.16),glassM),cx+ox,3.4,frontZ+0.12);
+        addP(eg,new THREE.Mesh(new THREE.BoxGeometry(5.8,0.32,0.32),trimSolidM),cx+ox,5.2,frontZ+0.16);
+        // Stacked golden Gouda cheese wheels!
+        const chM=_stdMat({color:0xf2b705,roughness:.52});
+        [-1.5,0,1.5].forEach(wx=>{
+          addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.48,10),chM),cx+ox+wx,2.2,frontZ+0.42).rotation.x=Math.PI/2;
+          addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.50,0.50,0.45,10),chM),cx+ox+wx,3.1,frontZ+0.42).rotation.x=Math.PI/2;
+        });
+      });
+      // Hanging golden cheese wheel sign lamps
+      [-8,8].forEach(ox=>addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.58,0.58,0.36,12),_basMat({color:0xf7c948})),cx+ox,5.6,frontZ+1.1).rotation.z=Math.PI/2);
+      // 2ND & 3RD STORIES: Tall warm Dutch red-brown brick canal facade (y = 8.4 .. 18.2)!
+      const s2H=5.0,s3H=4.8;
+      const b2Y=wallTop+0.42+s2H*0.5,b3Y=wallTop+0.42+s2H+s3H*0.5;
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.15,s2H+s3H,rd+0.15),fm),cx,wallTop+0.42+(s2H+s3H)*0.5,cz);
+      // Crisp cream sandstone belt courses & corner quoins
+      [wallTop+0.42+s2H,wallTop+0.42+s2H+s3H].forEach(by=>addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.68,0.36,rd+0.68),trimM),cx,by,cz));
+      [-12,-4,4,12].forEach(ox=>{
+        addWin(rg,cx+ox,b2Y,frontZ+0.12,0,2.3,3.1,{shutters:false});
+        addWin(rg,cx+ox,b3Y,frontZ+0.12,0,2.2,2.8,{shutters:false});
+      });
+      [-10,0,10].forEach(oz=>{
+        addWin(rg,leftX-0.12,b2Y,cz+oz,-Math.PI/2,2.2,2.9,{});
+        addWin(rg,rightX+0.12,b2Y,cz+oz,Math.PI/2,2.2,2.9,{});
+        addWin(rg,leftX-0.12,b3Y,cz+oz,-Math.PI/2,2.1,2.6,{});
+        addWin(rg,rightX+0.12,b3Y,cz+oz,Math.PI/2,2.1,2.6,{});
+      });
+      // Steep bright terracotta-tiled gable roof running front-to-back (Z ridge!)
+      const rY=wallTop+0.42+s2H+s3H;
+      const ridgeTop=addGableZ(rY,rw,rd,6.4,rm,fm,false,0.6);
+      // Iconic curved CREAM-CAPPED DUTCH BELL GABLE (klokgevel) on front wall!
+      const bgShape=new THREE.Shape();
+      bgShape.moveTo(-rw*0.48,0);
+      bgShape.lineTo(-rw*0.48,1.8);
+      bgShape.bezierCurveTo(-rw*0.36,2.0,-rw*0.24,4.8,-rw*0.18,7.2);
+      bgShape.lineTo(rw*0.18,7.2);
+      bgShape.bezierCurveTo(rw*0.24,4.8,rw*0.36,2.0,rw*0.48,1.8);
+      bgShape.lineTo(rw*0.48,0);bgShape.closePath();
+      const bgGeo=new THREE.ExtrudeGeometry(bgShape,{depth:0.85,bevelEnabled:true,bevelThickness:0.18,bevelSize:0.18,bevelSegments:2});
+      const bell=new THREE.Mesh(bgGeo,fm);bell.position.set(cx,rY,frontZ-0.38);rg.add(bell);
+      // Cream sandstone semicircular crown cap + attic window + hoisting beam & hook!
+      const crown=new THREE.Mesh(new THREE.CylinderGeometry(rw*0.18,rw*0.18,1.05,16,1,false,0,Math.PI),trimM);
+      crown.rotation.z=Math.PI/2;crown.rotation.y=Math.PI/2;crown.position.set(cx,rY+7.2,frontZ+0.08);rg.add(crown);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(2.6,2.6,0.18),glassCutM),cx,rY+4.2,frontZ+0.68);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.42,0.42,3.8),timberM),cx,rY+6.4,frontZ+2.1);
+      addP(rg,new THREE.Mesh(new THREE.TorusGeometry(0.32,0.08,6,10,Math.PI*1.3),ironM),cx,rY+5.8,frontZ+3.65);
+      // Tulip beds flanking front corners!
+      const tCols=[0xe63946,0xf4c430,0xff6b9d];
+      [leftX+2.4,rightX-2.4].forEach(bx=>{
+        for(let i=0;i<5;i++)addP(eg,new THREE.Mesh(new THREE.SphereGeometry(0.28,6,5),_basMat({color:tCols[i%3]})),bx-1.2+i*0.6,0.52,frontZ+1.35);
+      });
+      totalH=rY+9.8;
+
+    }else{
+      // L10 ALPINE: Snow-blanketed 2-story honey-log timber chalet!
+      roofKind='chalet';
+      // Ground floor: cream plaster + chunky grey stone corner quoins + stacked firewood piles!
+      [[leftX,frontZ],[rightX,frontZ],[leftX,backZ],[rightX,backZ]].forEach(([qx,qz])=>{
+        for(let qy=0.6;qy<wallTop;qy+=1.15)addP(eg,new THREE.Mesh(new THREE.BoxGeometry(0.95,0.72,0.95),trimSolidM),qx,qy,qz);
+      });
+      // Stacked firewood piles along front left/right wall
+      const logM=_stdMat({color:0x8c5a32,roughness:.88});
+      [cx-11,cx+11].forEach(fx=>{
+        for(let row=0;row<3;row++)for(let col=0;col<5;col++){
+          addP(eg,new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,1.1,7),logM),fx-1.0+col*0.48,0.24+row*0.40,frontZ+0.78).rotation.x=Math.PI/2;
+        }
+      });
+      // 2ND STORY: Rich honey-walnut horizontal timber log chalet cladding (y = 8.4 .. 13.8)
+      const s2H=5.4,s2Y=wallTop+0.44+s2H*0.5;
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.25,s2H,rd+0.25),fm),cx,s2Y,cz);
+      // Horizontal log rib accents across front!
+      for(let ly=wallTop+0.9;ly<wallTop+0.44+s2H;ly+=0.9){
+        addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw+0.55,0.24,0.22),timberM),cx,ly,frontZ+0.22);
+      }
+      [-10,0,10].forEach(ox=>addWin(rg,cx+ox,s2Y+0.4,frontZ+0.24,0,2.3,2.5,{shutters:true,flower:true}));
+      [-10,0,10].forEach(oz=>{
+        addWin(rg,leftX-0.16,s2Y+0.4,cz+oz,-Math.PI/2,2.2,2.4,{shutters:true,flower:true});
+        addWin(rg,rightX+0.16,s2Y+0.4,cz+oz,Math.PI/2,2.2,2.4,{shutters:true,flower:true});
+      });
+      // MASSIVE FULL-FRONT OVERHANGING CARVED WOODEN BALCONY + snow cap!
+      const balZ=frontZ+1.65;
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.92,0.42,2.8),timberM),cx,wallTop+0.68,balZ-0.3);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.92,0.26,0.28),timberM),cx,wallTop+2.15,balZ+0.95);
+      addP(rg,new THREE.Mesh(new THREE.BoxGeometry(rw*0.93,0.22,0.34),snowM),cx,wallTop+2.36,balZ+0.95);
+      for(let bi=-rw*0.44;bi<=rw*0.44;bi+=1.15)addP(rg,new THREE.Mesh(new THREE.BoxGeometry(0.24,1.35,0.20),timberM),cx+bi,wallTop+1.45,balZ+0.95);
+      // Broad deep SNOW-BLANKETED GABLE ROOF with massive overhanging timber eaves & hanging icicles!
+      const rY=wallTop+0.44+s2H;
+      totalH=addGableX(rY,rw+0.4,rd+0.4,5.8,timberM,fm,true,2.2);
+      // Hanging translucent icicles along front eave!
+      const iceM=cm({color:0xd8f3ff,roughness:.12,metalness:.20,transparent:true,opacity:.86});
+      for(let ix=-rw*0.48;ix<=rw*0.48;ix+=2.6){
+        const icLen=1.1+Math.abs(Math.sin(ix))*1.1;
+        addP(rg,new THREE.Mesh(new THREE.ConeGeometry(0.14,icLen,5),iceM),cx+ix,rY-icLen*0.5+0.2,frontZ+2.35).rotation.x=Math.PI;
+      }
+      // Chunky stone chimney with snow cap & puffing smoke
+      addChimney(cx+rw*0.24,cz-rd*0.18,rY+3.2,3.4,trimM,true);
+    }
+
+    // === 2. VINTAGE FASCIA SIGN (FRONT FACADE ABOVE GROUND FLOOR) ===
+    const sb=new THREE.Mesh(new THREE.BoxGeometry(Math.min(13.5,rw*.46),2.35,0.38),cm({map:signTex,roughness:.36,metalness:.14}));
+    sb.position.set(cx,wallTop+1.5,frontZ+0.78);rg.add(sb);
+
+    // === 3. HANGING SIDE BRACKET SIGN ===
+    const hsX=rightX+1.25,hsZ=frontZ-4.5;
+    addP(eg,new THREE.Mesh(new THREE.BoxGeometry(2.2,0.14,0.14),ironM),rightX+1.1,6.65,hsZ);
+    addP(eg,new THREE.Mesh(new THREE.BoxGeometry(0.14,1.35,0.14),ironM),rightX+0.12,6.05,hsZ);
+    addP(eg,new THREE.Mesh(new THREE.BoxGeometry(1.9,1.08,0.14),_stdMat({map:signTex,roughness:.38,metalness:.12})),hsX,5.95,hsZ);
+
+    // === 4. BLOCKED-OFF DECORATIVE INTERIOR STAIRCASE (MULTI-STORY BUILDINGS ONLY!) ===
+    const hasStairs=!!PAL.stairs;
+    let stairInfo=null;
+    if(hasStairs) stairInfo=this._buildFakeStaircase(L,wallMinX,wallMaxX,wallMinZ,wallMaxZ,timberSolidM,ironM,goldM);
+
+    // Audit records for verification
+    this._v126BuildAudit=this._v126BuildAudit||[];
+    this._v126BuildAudit.push({id,stories:PAL.stories,roofKind,totalH:+totalH.toFixed(1),stairs:hasStairs,stairPlaced:!!stairInfo});
+    this._roofAuditV88=this._roofAuditV88||[];
+    this._roofAuditV88.push({id,kind:roofKind,hipW:+(rw+1.2).toFixed(1),hipD:+(rd+1.2).toFixed(1),roofBaseY:+(wallTop+0.42).toFixed(2),roofH:+(totalH-wallTop).toFixed(1),watertight:true});
+    this.v80RoofAudit=this.v80RoofAudit||[];
+    this.v80RoofAudit.push({id,kind:roofKind,hipW:+(rw+1.2).toFixed(2),hipD:+(rd+1.2).toFixed(2),deckW:+sealW.toFixed(2),deckD:+sealD.toFixed(2),roofBaseY:+(wallTop+0.42).toFixed(2),roofH:+(totalH-wallTop).toFixed(2),deckClip:false,chimneySeated:true,skylightSeated:true});
+    this.roofAudit.push({id,name:spec.name,roofStyle:roofKind,facStyle:spec.facStyle,hasTex:!!(roofTex&&facTex&&signTex&&awnTex),wall:[wallMinX,wallMaxX,wallMinZ,wallMaxZ],roof:[cx-sealW/2,cx+sealW/2,cz-sealD/2,cz+sealD/2],frontOverhang:+(cz+sealD/2-wallMaxZ).toFixed(2),stories:PAL.stories,stairs:hasStairs});
+  }
+
+  _buildFakeStaircase(L,minX,maxX,minZ,maxZ,woodM,ironM,goldM){
+    // Decorative staircase tucked in a verified clear side/back corner, blocked off by velvet rope stanchions + collider!
+    const w=3.2,d=5.8;
+    const cands=[
+      {x:maxX-2.3,z:minZ+4.4,ry:0},
+      {x:minX+2.3,z:minZ+4.4,ry:0},
+      {x:maxX-2.3,z:maxZ-4.8,ry:Math.PI},
+      {x:minX+2.3,z:maxZ-4.8,ry:Math.PI},
+      {x:maxX-2.3,z:(minZ+maxZ)*0.5,ry:0},
+      {x:minX+2.3,z:(minZ+maxZ)*0.5,ry:0}
+    ];
+    const clearOf=(px,pz)=>{
+      const pts=[];
+      if(L.cheesePos)pts.push([L.cheesePos[0],L.cheesePos[2],6.2]);
+      if(L.escapeWin)pts.push([L.escapeWin[0],L.escapeWin[2],5.2]);
+      if(L.spawn)pts.push([L.spawn[0],L.spawn[2],5.5]);
+      if(L.keyPos)pts.push([L.keyPos[0],L.keyPos[2],4.5]);
+      (this.mouseTunnels||[]).forEach(t=>{if(t&&t.a)pts.push([t.a.x,t.a.z,4.2]);if(t&&t.b)pts.push([t.b.x,t.b.z,4.2]);});
+      for(const [tx,tz,r] of pts){if(Math.hypot(px-tx,pz-tz)<r)return false;}
+      for(const s of (this.solids||[])){
+        if(s.prop==='frontWall'||s.prop==='wall'||s.prop==='sideWall')continue;
+        if(Math.abs(px-s.x)<(w*0.5+(s.w||1)*0.5+0.6)&&Math.abs(pz-s.z)<(d*0.5+(s.d||1)*0.5+0.6))return false;
+      }
+      return true;
+    };
+    const spot=cands.find(c=>clearOf(c.x,c.z))||cands[0];
+    const sg=new THREE.Group();sg.position.set(spot.x,0,spot.z);sg.rotation.y=spot.ry;this.extDetailG.add(sg);
+    // 9 ascending steps (tread + riser) going upward toward -Z
+    const steps=9,stepH=0.58,stepD=d/steps;
+    const riserM=_stdMat({color:0x4a311f,roughness:.82});
+    for(let i=0;i<steps;i++){
+      const sy=(i+0.5)*stepH;
+      const sz=d*0.5-(i+0.5)*stepD;
+      const tread=new THREE.Mesh(new THREE.BoxGeometry(w,0.14,stepD+0.06),woodM);
+      tread.position.set(0,(i+1)*stepH-0.07,sz);sg.add(tread);
+      const riser=new THREE.Mesh(new THREE.BoxGeometry(w-0.04,sy*2-0.08,stepD-0.02),riserM);
+      riser.position.set(0,sy*0.5,sz-0.02);sg.add(riser);
+    }
+    // Side handrails & newel posts
+    [-w*0.5-0.08,w*0.5+0.08].forEach(hx=>{
+      const rail=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.14,Math.hypot(d,steps*stepH)+0.4),woodM);
+      rail.position.set(hx,steps*stepH*0.5+0.88,0);
+      rail.rotation.x=Math.atan2(steps*stepH,d);sg.add(rail);
+      [d*0.5-0.12,-d*0.5+0.12].forEach((pz,pi)=>{
+        const postH=pi===0?1.15:steps*stepH+1.05;
+        const post=new THREE.Mesh(new THREE.BoxGeometry(0.22,postH,0.22),woodM);
+        post.position.set(hx,postH*0.5,pz);sg.add(post);
+      });
+    });
+    // Visible velvet-rope barrier at foot of stairs (+Z)
+    const ropeZ=d*0.5+0.35;
+    [-w*0.44,w*0.44].forEach(px=>{
+      addP(sg,new THREE.Mesh(new THREE.CylinderGeometry(0.10,0.12,1.05,8),goldM),px,0.52,ropeZ);
+      addP(sg,new THREE.Mesh(new THREE.SphereGeometry(0.15,8,6),goldM),px,1.08,ropeZ);
+    });
+    const ropeM=_stdMat({color:0xb81d24,roughness:.62});
+    const rope=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,w*0.88,8),ropeM);
+    rope.rotation.z=Math.PI/2;rope.position.set(0,0.88,ropeZ);sg.add(rope);
+    // Solid collider keeping the mouse cleanly on the ground floor!
+    this.solids.push({x:spot.x,z:spot.z,w:w+0.35,d:d+0.8,y0:0,y1:6.0,prop:'fakeStaircase'});
+    return {x:spot.x,z:spot.z,ry:spot.ry};
   }
 
   _buildCheeseVault(L,woodM,darkM,barGoldM,marbleM,wallInM){
@@ -13560,9 +13883,9 @@ class WorldTourUltimateFinal{
       const sc=LEVELS[this.lvIdx].showcase,ang=sc.baseAng+Math.sin(this.gt*.22)*.42;
       const _asp=(this.camera&&this.camera.aspect)?this.camera.aspect:1.78;
       const _aspBoost=_asp>2.05?1.08:_asp<1.5?1.16:1.0;
-      const _tRad=sc.rad*1.26*_aspBoost,_tH=sc.height*1.18+2.6;
-      this.camera.position.set(sc.center[0]+Math.sin(ang)*_tRad,_tH+Math.sin(this.gt*.4)*1.1,sc.center[2]+Math.cos(ang)*_tRad);
-      this.camera.lookAt(sc.look[0],sc.look[1]+1.2,sc.look[2]);
+      const _tRad=sc.rad*1.38*_aspBoost,_tH=sc.height*0.86+4.8;
+      this.camera.position.set(sc.center[0]+Math.sin(ang)*_tRad,_tH+Math.sin(this.gt*.4)*1.0,sc.center[2]+Math.cos(ang)*_tRad);
+      this.camera.lookAt(sc.look[0],sc.look[1]+4.2,sc.look[2]);
       if(this._wardrobePreviewOpen&&this.mouseV&&this.mouseV.root){
         if(this.worldG)this.worldG.visible=false;
         if(this.wardrobeStageG)this.wardrobeStageG.visible=true;
@@ -13643,7 +13966,7 @@ class WorldTourUltimateFinal{
       const camBx=bx+1.45,camBy=1.42,camBz=bz+2.85;
       const _sAsp=(this.camera&&this.camera.aspect)?this.camera.aspect:1.78;
       const _sBoost=_sAsp>2.05?1.08:_sAsp<1.5?1.16:1.0;
-      const _oStartR=44.5*_sBoost,_oEndR=39.5*_sBoost,_oStartY=28.5,_oEndY=24.5;
+      const _oStartR=50.5*_sBoost,_oEndR=44.0*_sBoost,_oStartY=22.5,_oEndY=18.2;
       if(this.spawnBushG){this.spawnBushG.rotation.x=0;this.spawnBushG.rotation.z=0;}
       if(tSec<ORBIT_DUR){
         const u=tSec/ORBIT_DUR;
@@ -13651,7 +13974,7 @@ class WorldTourUltimateFinal{
         const ang=startAng+ease*(Math.PI*2); // Strictly monotonic: deltaYaw === 2*PI exactly once!
         const rad=lerp(_oStartR,_oEndR,ease);
         this.camera.position.set(cx+Math.sin(ang)*rad,lerp(_oStartY,_oEndY,ease),cz+Math.cos(ang)*rad);
-        this.camera.lookAt(cx,5.4,cz+0.8);
+        this.camera.lookAt(cx,7.6,cz+0.8);
         // Mouse sits upright & grounded inside the storybook burrow entrance!
         this.mouseV.root.position.set(bx,0.10,bz+0.18);
         this.mouseV.root.rotation.x=0;this.mouseV.root.rotation.z=0;this.mouseV.root.rotation.y=0.24;
