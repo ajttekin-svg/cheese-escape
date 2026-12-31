@@ -3693,7 +3693,7 @@
     <h2>Rotate to Landscape</h2>
     <p>Turn your phone sideways to play <b>Cheese Escape: World Tour</b> comfortably!</p>
   </div>
-  <div id="version-badge" aria-label="Game version">v.1.40</div>
+  <div id="version-badge" aria-label="Game version">v.1.42</div>
   <div id="tiny-err"></div>
 
 </div>
@@ -3703,7 +3703,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.40';
+const GAME_VERSION = 'v.1.42';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -10391,9 +10391,31 @@ class WorldTourUltimateFinal{
     this._lastDisposedCount=total;
     return total;
   }
+  _clearAllHideAndPipeState(){
+    this.hiddenUnder=false;this.hiddenAtPipe=false;this._activeHideSpot=null;
+    this._exitHideLockT=0;this._hideGraceT=0;this._pipeCut=null;this._tunnelCrawl=null;
+    this._camPopBlendT=0;this._secretCd=0;this._secretPipeUsed=false;
+    this.inSecretRoom=false;this._wardrobePreviewOpen=false;
+    if(this.wardrobeStageG)this.wardrobeStageG.visible=false;
+    if(this._secretGroup)this._secretGroup.visible=false;
+    if(this.worldG)this.worldG.visible=true;
+    if(this.audio&&this.audio.clearMuffle)this.audio.clearMuffle();
+    if(this.player){this.player.hidden=false;}
+    if(this.tMove){this.tMove.x=0;this.tMove.z=0;}
+    if(this.mouseV&&this._resetPlayerVisibility)this._resetPlayerVisibility();
+    if(this._syncHideControlLock)this._syncHideControlLock();
+    const _clr=(id,cls)=>{const el=document.getElementById(id);if(el)cls.forEach(c=>el.classList.remove(c));return el;};
+    const hp=_clr('hide-prompt',['show','cool','is-exit']);
+    if(hp){hp.textContent='HIDE';hp.setAttribute('aria-label','Hide');}
+    _clr('pipe-prompt',['show']);
+    _clr('pipe-fade',['show']);
+    _clr('secret-badge',['show','water-active']);
+    _clr('water-alert',['show']);
+    document.body.classList.remove('in-secret','in-wardrobe','in-cinematic');
+  }
   loadLevel(idx){
     this.lvIdx=idx;const L=LEVELS[idx];this.audio.country=L.music;this._syncMinimapSize();
-    this.inSecretRoom=false;this._wardrobePreviewOpen=false;if(this.wardrobeStageG)this.wardrobeStageG.visible=false;if(this.worldG)this.worldG.visible=true;document.body.classList.remove('in-secret','in-wardrobe');
+    this._clearAllHideAndPipeState();
     this._disposeGroup(this.worldG);this._playerShadow=null;this._chefShadow=null;this.rugPatternId=null;
     this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
     this.zones=[];this.activeZoneIdx=0;this.hideSpots=[];this.shiftColls=[];this.diners=[];this.waiters=[];this.lineCooks=[];this.frontMats=[];this.midMats=[];this.cellarCutMats=[];this.hangingLights=[];this.candles=[];this.logs=[];this.waterZones=[];this.winMats=[];this.beamMats=[];this.frogs=[];this.fish=[];this.wildlife=[];this.ambientPts=[];this.swingers=[];
@@ -12159,7 +12181,7 @@ class WorldTourUltimateFinal{
     if(ov)ov.setAttribute('data-screen',scr==='levels'?'levels':'logo');
     const _cb=document.getElementById('cinematic-badge');if(_cb)_cb.classList.remove('show');
   }
-  showTitle(screen='logo'){this._syncStorySeenUI();this.state='title';this._awaitingFirstMove=false;this.audio.mode='menu';if(this.audio.clearMuffle)this.audio.clearMuffle();this._restoreGroupSolid(this.roofG,this.roofMats);if(this.extDetailG)this.extDetailG.visible=true;this._hideAll();this._setTitleScreen(screen);document.body.classList.add('in-menu');document.body.classList.remove('in-cinematic');const _cb0=document.getElementById('cinematic-badge');if(_cb0)_cb0.classList.remove('show');this._refreshBadges();document.getElementById('title-overlay').classList.remove('hidden');document.getElementById('hud').classList.add('hidden');}
+  showTitle(screen='logo'){this._clearAllHideAndPipeState();this._syncStorySeenUI();this.state='title';this._awaitingFirstMove=false;this.audio.mode='menu';if(this.audio.clearMuffle)this.audio.clearMuffle();this._restoreGroupSolid(this.roofG,this.roofMats);if(this.extDetailG)this.extDetailG.visible=true;this._hideAll();this._setTitleScreen(screen);document.body.classList.add('in-menu');document.body.classList.remove('in-cinematic');const _cb0=document.getElementById('cinematic-badge');if(_cb0)_cb0.classList.remove('show');this._refreshBadges();document.getElementById('title-overlay').classList.remove('hidden');document.getElementById('hud').classList.add('hidden');}
   _leapOutOfBush(){
     if(this.state!=='bushWait')return;
     this.state='bushLeap';this.bushLeapT=0;if(this.audio.bushRustle)this.audio.bushRustle();if(this.audio.jump)this.audio.jump();
@@ -12230,7 +12252,7 @@ class WorldTourUltimateFinal{
     if(grp){grp.visible=true;grp.traverse(o=>{if(o.isMesh){o.visible=true;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m){m.opacity=1;m.depthWrite=true;m.transparent=false;m.needsUpdate=false;}});}});}
     if(mats)mats.forEach(m=>{if(m){m.opacity=1;m.depthWrite=true;m.transparent=false;}});
   }
-  startWithSwoop(){this._hideAll();this.inSecretRoom=false;this._wardrobePreviewOpen=false;if(this.wardrobeStageG)this.wardrobeStageG.visible=false;if(this.worldG)this.worldG.visible=true;document.body.classList.remove('in-menu','in-secret','in-wardrobe');this.resetRun();this.state='swoop';this.swoopT=0;this._awaitingFirstMove=true;this.audio.mode='loading';document.getElementById('hud').classList.remove('hidden');const L=LEVELS[this.lvIdx],sp=ROOF_EXTERIOR_SPECS[L.id]||ROOF_EXTERIOR_SPECS.paris;const cb=document.getElementById('cinematic-badge'),ct=document.getElementById('cin-text');if(ct)ct.textContent=`${L.flag} ${(L.cityCountry||L.country).toUpperCase()} · ${sp.name}`;if(cb)cb.classList.add('show');document.body.classList.add('in-cinematic');this._setExteriorVisible(false);this._restoreGroupSolid(this.roofG,this.roofMats);this._restoreGroupSolid(this.frontWallG,this.frontMats);this._restoreGroupSolid(this.midWallG,this.midMats);try{this.audio.key();}catch(e){}}
+  startWithSwoop(){this._hideAll();this._clearAllHideAndPipeState();document.body.classList.remove('in-menu');this.resetRun();this.state='swoop';this.swoopT=0;this._awaitingFirstMove=true;this.audio.mode='loading';document.getElementById('hud').classList.remove('hidden');const L=LEVELS[this.lvIdx],sp=ROOF_EXTERIOR_SPECS[L.id]||ROOF_EXTERIOR_SPECS.paris;const cb=document.getElementById('cinematic-badge'),ct=document.getElementById('cin-text');if(ct)ct.textContent=`${L.flag} ${(L.cityCountry||L.country).toUpperCase()} · ${sp.name}`;if(cb)cb.classList.add('show');document.body.classList.add('in-cinematic');this._setExteriorVisible(false);this._restoreGroupSolid(this.roofG,this.roofMats);this._restoreGroupSolid(this.frontWallG,this.frontMats);this._restoreGroupSolid(this.midWallG,this.midMats);try{this.audio.key();}catch(e){}}
 
   _buildZones(L){
     const defs=ZONE_DEFS[L.id]||ZONE_DEFS.paris;
@@ -12301,7 +12323,7 @@ class WorldTourUltimateFinal{
   resetRun(){
     if(this.audio&&this.audio.clearMuffle)this.audio.clearMuffle();
     const L=LEVELS[this.lvIdx];
-    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.hasKey1=false;this.hasKey2=false;this.keysGot=0;this.keysTotal=(LEVELS[this.lvIdx]&&LEVELS[this.lvIdx].keyPos2)?2:1;if(this.keyM2)this.keyM2.visible=true;if(this.keyBeacon2)this.keyBeacon2.visible=true;if(this._resetCrumblePlats)this._resetCrumblePlats();this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this.inShadow=false;this.deepHidden=false;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._lastObjTxt='';this._lastObjLv=-1;this._objFadeAt=0;if(this._objFadeTimer){clearTimeout(this._objFadeTimer);this._objFadeTimer=null;}this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;if(this.inSecretRoom)this._restoreMainStage();this._pipeCut=null;this._secretCd=0;this._secretPipeUsed=false;const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb){_sb.classList.remove('show');_sb.classList.remove('water-active');}const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
+    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.hasKey1=false;this.hasKey2=false;this.keysGot=0;this.keysTotal=(LEVELS[this.lvIdx]&&LEVELS[this.lvIdx].keyPos2)?2:1;if(this.keyM2)this.keyM2.visible=true;if(this.keyBeacon2)this.keyBeacon2.visible=true;if(this._resetCrumblePlats)this._resetCrumblePlats();this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this.inShadow=false;this.deepHidden=false;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._lastObjTxt='';this._lastObjLv=-1;this._objFadeAt=0;if(this._objFadeTimer){clearTimeout(this._objFadeTimer);this._objFadeTimer=null;}this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;if(this.inSecretRoom)this._restoreMainStage();this._clearAllHideAndPipeState();const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb){_sb.classList.remove('show');_sb.classList.remove('water-active');}const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
     this.player.pos.set(...L.spawn);this.player.vel.set(0,0,0);this.player.yaw=Math.PI;this.player.grounded=true;this.player.hits=3;this.player.inv=0;this.player.invulnT=0;this.player._lastWaterHitAt=-9;this.player.dashCd=0;this.player.dashT=0;this.player.sq=1;
     this.mouseV.root.position.copy(this.player.pos);this.mouseV.carryCheese.visible=false;this._resetPlayerVisibility();
     this.chef.pos.set(L.layout==='piazza'?4:5.5,0,L.layout==='piazza'?-14:-15.5);this.chef.hitCd=0;this.chef.avoidT=0;this.chef.atkPhase='idle';this.chef.atkT=0;this.chef.outdoorChase=false;if(this.chefV?.headG?.userData?.setMood)this.chefV.headG.userData.setMood('calm');
@@ -12398,8 +12420,21 @@ class WorldTourUltimateFinal{
       const hx=s.w/2+rad+_wPad,hz=s.d/2+rad+_wPad,dx=pos.x-s.x,dz=pos.z-s.z;
       if(Math.abs(dx)<hx&&Math.abs(dz)<hz){
         if(s.isTableTop){
-          // Dual-purpose: sneak UNDERNEATH when low, AND stand/jump ON TOP when high!
-          if(pos.y>=s.y1-.55){if(s.y1>floorY)floorY=s.y1;}
+          // V142: Solid undersides (head-bonk) on L3-L10 bonus basement platforms! L1-L2 stay forgiving.
+          if(isPlayer&&this.inSecretRoom&&this.lvIdx>=2&&s.prop==='secretPlat'){
+            const _headH=0.82;
+            const _fromAbove=(vel.y<=0&&_prevY>=s.y1-0.28)||(pos.y>=s.y1-0.22);
+            if(_fromAbove){
+              if(s.y1>floorY)floorY=s.y1;
+            }else if(vel.y>0&&(pos.y+_headH)>s.y0&&_prevY+_headH<=s.y0+0.35){
+              pos.y=Math.min(pos.y,s.y0-_headH-0.01);
+              vel.y=-1.6;
+              if(this.audio&&this.audio.step)try{this.audio.step();}catch(e){}
+            }
+          }else{
+            // Dual-purpose: sneak UNDERNEATH when low, AND stand/jump ON TOP when high!
+            if(pos.y>=s.y1-.55){if(s.y1>floorY)floorY=s.y1;}
+          }
         }else{
           // V93: Full-height walls (front/mid/back/side/door/arch) are 100% SOLID — never step over or tunnel behind!
           const isFullWall=s.y1>=4.5||s.prop==='frontWall'||s.prop==='midWall'||s.prop==='door'||s.prop==='v34arch'||s.prop==='wall';
@@ -13435,6 +13470,19 @@ class WorldTourUltimateFinal{
           pl.mesh.position.y-=pl.dropVy*dt;
           pl.mesh.rotation.x=Math.min(0.65,(pl.mesh.rotation.x||0)+dt*1.8);
           if(pl.mesh.position.y<-2.2)pl.mesh.visible=false;
+          pl.respawnT=(pl.respawnT||0)+dt;
+          if(pl.respawnT>=2.4){
+            pl.dropping=false;pl.crumbleT=0;pl.dropVy=0;pl.respawnT=0;pl.popInT=0.28;
+            pl.mesh.visible=true;pl.mesh.position.set(pl.baseX,pl.baseY-0.17,pl.baseZ);pl.mesh.rotation.set(0,0,0);
+            pl.mesh.scale.set(0.25,0.25,0.25);
+            s.disabled=false;s.y1=pl.baseY;s.y0=pl.baseY-0.34;
+          }
+        }else if(pl.popInT&&pl.popInT>0){
+          pl.popInT=Math.max(0,pl.popInT-dt);
+          const _pk=1.0-(pl.popInT/0.28);
+          const _sc=0.25+0.75*(1-Math.pow(1-_pk,3));
+          pl.mesh.scale.set(_sc,_sc,_sc);
+          if(pl.popInT===0)pl.mesh.scale.set(1,1,1);
         }else if(standing){
           pl.crumbleT=(pl.crumbleT||0)+dt;
           const _prog=Math.min(1,pl.crumbleT/(pl.crumbleHold||1.1));
@@ -13476,8 +13524,8 @@ class WorldTourUltimateFinal{
     if(!this.secretPlatforms)return;
     for(let i=0;i<this.secretPlatforms.length;i++){
       const pl=this.secretPlatforms[i],s=pl.solid;
-      pl.crumbleT=0;pl.dropping=false;pl.dropVy=0;pl.tilt=0;pl.wobT=0;
-      if(pl.mesh){pl.mesh.visible=true;pl.mesh.position.set(pl.baseX,pl.baseY-0.17,pl.baseZ);pl.mesh.rotation.set(0,0,0);}
+      pl.crumbleT=0;pl.dropping=false;pl.dropVy=0;pl.respawnT=0;pl.popInT=0;pl.tilt=0;pl.wobT=0;
+      if(pl.mesh){pl.mesh.visible=true;pl.mesh.position.set(pl.baseX,pl.baseY-0.17,pl.baseZ);pl.mesh.rotation.set(0,0,0);pl.mesh.scale.set(1,1,1);}
       if(s){s.disabled=false;s.x=160+pl.baseX;s.y1=pl.baseY;s.y0=pl.baseY-0.34;}
     }
   }
@@ -14422,7 +14470,7 @@ class WorldTourUltimateFinal{
       p.pos.set(ex,fy+0.02,ez);p.yaw=yaw;p.vel.set(0,0,0);
       if(this.mouseV&&this.mouseV.root){this.mouseV.root.position.set(ex,p.pos.y,ez);this.mouseV.root.rotation.y=yaw;}
     }
-    this.hiddenUnder=false;this.hiddenAtPipe=false;this._activeHideSpot=null;this._exitHideLockT=1.1;this._hideGraceT=1.8;this.tMove.x=0;this.tMove.z=0;this.keys['Space']=false;this.keys['ShiftLeft']=false;this._syncHideControlLock();
+    this.hiddenUnder=false;this.hiddenAtPipe=false;this._activeHideSpot=null;this._exitHideLockT=1.1;this._hideGraceT=1.8;if(_wasAtPipe)this._secretCd=1.8;this.tMove.x=0;this.tMove.z=0;this.keys['Space']=false;this.keys['ShiftLeft']=false;this._syncHideControlLock();
     this._resetPlayerVisibility();
     if(this.audio&&this.audio.bushRustle)try{this.audio.bushRustle();}catch(e){}
     else if(this.audio&&this.audio.uiClick)try{this.audio.uiClick();}catch(e){}
@@ -14521,7 +14569,7 @@ class WorldTourUltimateFinal{
             this._swapToSecretStage();
           }else{
             this._restoreMainStage();
-            this._secretPipeUsed=true;
+            this._secretPipeUsed=false;
             const safe=this.secretExitSafe||this.secretEntrance||{x:0,z:12};
             this._enforceSecretExitKeepOut(safe,3.6);
             // V109: Wait calmly inside the return pipe with EXIT HIDING SPOT shown — NO auto-jump & NO auto-re-enter!
@@ -14530,11 +14578,39 @@ class WorldTourUltimateFinal{
             this.player.vel.set(0,0,0);
             this.player.grounded=true;
             this.player.inv=Math.max(this.player.inv||0,2.5);this.player.invulnT=Math.max(this.player.invulnT||0,2.5);
-            this.hiddenUnder=true;this.hiddenAtPipe=true;this._camPopBlendT=0.90;
-            if(this.camera){this.camera.position.set(safe.x+Math.sin(this.camYaw||0)*9.5,fy+6.4,safe.z+Math.cos(this.camYaw||0)*9.5);this.camera.lookAt(safe.x,fy+0.8,safe.z);}
+            this.hiddenUnder=true;this.hiddenAtPipe=true;this._camPopBlendT=0;
+            if(this.camera){
+              // V142: Snap return camera strictly INSIDE walls using safe segment pullback (zero grey frontWall clipping!)
+              const _cy=fy+1.90*0.82;
+              const _sx=Math.sin(this.camYaw||0),_cz=Math.cos(this.camYaw||0);
+              const _b=LEVELS[this.lvIdx]&&LEVELS[this.lvIdx].bounds;
+              let _bestX=safe.x,_bestZ=safe.z,_bestD=0;
+              // Try camera yaw first, then inward room directions if frontWall blocks behind the pipe!
+              const _dirs=[[_sx,_cz],[0,-1],[1,0],[-1,0],[0,1]];
+              for(let _di=0;_di<_dirs.length;_di++){
+                const [dx,dz]=_dirs[_di];
+                let okD=0;
+                for(let _st=1;_st<=12;_st++){
+                  const d=0.6+_st*0.28;
+                  const cx=safe.x+dx*d,czp=safe.z+dz*d;
+                  if(_b&&(cx<_b.minX+0.45||cx>_b.maxX-0.45||czp<_b.minZ+0.45||czp>_b.maxZ-0.45))break;
+                  let blocked=false;
+                  if(this.solids)for(let _j=0;_j<this.solids.length;_j++){
+                    const o=this.solids[_j];
+                    if(o.disabled||o.isTableTop||o.prop==='spawnBush')continue;
+                    if(_cy>=(o.y0??0)-0.2&&_cy<=(o.y1??4)+0.25&&Math.abs(cx-o.x)<o.w*0.5+0.45&&Math.abs(czp-o.z)<o.d*0.5+0.45){blocked=true;break;}
+                  }
+                  if(blocked)break;
+                  okD=d;
+                }
+                if(okD>_bestD){_bestD=okD;_bestX=safe.x+dx*okD;_bestZ=safe.z+dz*okD;if(_di===0&&okD>=1.8)break;}
+              }
+              this.camera.position.set(_bestX,_cy,_bestZ);
+              this.camera.lookAt(safe.x,fy+0.6,safe.z);
+            }
             const _ppEx=document.getElementById('pipe-prompt');if(_ppEx)_ppEx.classList.remove('show');
             const _hpEx=document.getElementById('hide-prompt');if(_hpEx){_hpEx.classList.add('show','is-exit');_hpEx.classList.remove('cool');_hpEx.textContent='↩ EXIT HIDING SPOT';_hpEx.setAttribute('aria-label','Exit Hiding Spot');}
-            if(this.secretEntrance&&this.secretEntrance.glint)this.secretEntrance.glint.visible=false;
+            if(this.secretEntrance&&this.secretEntrance.glint)this.secretEntrance.glint.visible=true;
           }
         }
         if(pc.t>=pc.dur){
@@ -14696,7 +14772,7 @@ class WorldTourUltimateFinal{
       if(!this._secretPipeUsed){this.secretEntrance.glint.rotation.y+=dt*3.2;this.secretEntrance.glint.material.opacity=0.4+0.38*Math.sin(this.gt*4.5);}
     }
     const _pp=this._el('pipe-prompt');
-    if(!this.inSecretRoom&&!this._secretPipeUsed&&this.secretEntrance&&this._secretCd<=0&&this.player&&this.state==='playing'){
+    if(!this.inSecretRoom&&!this._secretPipeUsed&&!this.hiddenAtPipe&&!this.hiddenUnder&&this.secretEntrance&&this._secretCd<=0&&this.player&&this.state==='playing'){
       const se=this.secretEntrance,sd=Math.hypot(this.player.pos.x-se.x,this.player.pos.z-se.z);
       if(_pp)_pp.classList.toggle('show',sd<2.6&&Math.abs(this.player.pos.y-se.y)<1.8);
       if(sd<se.r&&Math.abs(this.player.pos.y-se.y)<1.8){this._enterSecretRoom();}
@@ -16603,23 +16679,34 @@ class WorldTourUltimateFinal{
     const sx=Math.sin(this.camYaw),cz=Math.cos(this.camYaw);
     // V84: Strict ALL-wall segment pullback (checks bounds incl. minZ + ALL solid walls/dividers/counters!)
     let safeDist=maxDist;
-    const steps=16,minDist=0.95;
-    for(let i=1;i<=steps;i++){
+    const steps=18,minDist=0.65;
+    for(let i=0;i<=steps;i++){
       const d=minDist+(maxDist-minDist)*(i/steps);
       const cx=p.pos.x+sx*d,czp=p.pos.z+cz*d,cy=p.pos.y+ht*0.72;
       let hit=false;
-      if(b&&this.state==='playing'&&(cx<b.minX+0.35||cx>b.maxX-0.35||czp<b.minZ+0.35||czp>b.maxZ-0.35))hit=true;
+      if(b&&this.state==='playing'&&(cx<b.minX+0.42||cx>b.maxX-0.42||czp<b.minZ+0.42||czp>b.maxZ-0.42))hit=true;
       if(!hit&&this.solids){
         for(let j=0;j<this.solids.length;j++){
           const o=this.solids[j];
           if(o.disabled||o.prop==='spawnBush')continue;
           if((o.w||0)<0.35&&(o.d||0)<0.35)continue;
-          if(cy>=(o.y0??0)-0.2&&cy<=(o.y1??4)+0.25&&Math.abs(cx-o.x)<o.w*0.5+0.36&&Math.abs(czp-o.z)<o.d*0.5+0.36){hit=true;break;}
+          if(cy>=(o.y0??0)-0.2&&cy<=(o.y1??4)+0.25&&Math.abs(cx-o.x)<o.w*0.5+0.42&&Math.abs(czp-o.z)<o.d*0.5+0.42){hit=true;break;}
         }
       }
-      if(hit){safeDist=Math.max(minDist,minDist+(maxDist-minDist)*((i-1)/steps));break;}
+      if(hit){safeDist=i===0?0.45:minDist+(maxDist-minDist)*((i-1)/steps);break;}
     }
     let tx=p.pos.x+sx*safeDist,tz=p.pos.z+cz*safeDist;
+    // V142: If still sitting inside a solid wall at pipe return (e.g. L3/L7-L10 frontWall), swing inward into open room!
+    if(this.hiddenAtPipe&&this.solids){
+      const _cyW=p.pos.y+ht*0.72;
+      const _inWall=(cx,cz)=>this.solids.some(o=>!o.disabled&&!o.isTableTop&&o.prop!=='spawnBush'&&_cyW>=(o.y0??0)-0.2&&_cyW<=(o.y1??4)+0.25&&Math.abs(cx-o.x)<o.w*0.5+0.42&&Math.abs(cz-o.z)<o.d*0.5+0.42);
+      if(_inWall(tx,tz)){
+        for(const [dx,dz] of [[0,-1],[1,0],[-1,0],[0,1]]){
+          const ax=p.pos.x+dx*2.2,az=p.pos.z+dz*2.2;
+          if((!b||(ax>b.minX+0.45&&ax<b.maxX-0.45&&az>b.minZ+0.45&&az<b.maxZ-0.45))&&!_inWall(ax,az)){tx=ax;tz=az;break;}
+        }
+      }
+    }
     if(b&&this.state==='playing'){tx=clamp(tx,b.minX+0.38,b.maxX-0.38);tz=clamp(tz,b.minZ+0.38,b.maxZ-0.38);}
     const ty=p.pos.y+ht*(0.72+0.28*(safeDist/maxDist));
     const sh=this.shake>0?(Math.random()-.5)*this.shake*.55:0;
