@@ -3360,6 +3360,20 @@
     transform:translateY(6px)!important;
     pointer-events:none!important;
   }
+
+#version-badge{
+  position:fixed;
+  right:max(6px,env(safe-area-inset-right,0px));
+  bottom:max(2px,env(safe-area-inset-bottom,0px));
+  z-index:90;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  font:700 9.5px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:rgba(255,255,255,0.62);
+  text-shadow:0 1px 2px rgba(0,0,0,0.82);
+  letter-spacing:0.4px;
+}
 </style>
 </head>
 <body class="in-menu">
@@ -3661,6 +3675,7 @@
     <h2>Rotate to Landscape</h2>
     <p>Turn your phone sideways to play <b>Cheese Escape: World Tour</b> comfortably!</p>
   </div>
+  <div id="version-badge" aria-label="Game version">v.1.30</div>
   <div id="tiny-err"></div>
 
 </div>
@@ -3669,6 +3684,9 @@
 <script>
 (function(){
 'use strict';
+
+const GAME_VERSION = 'v.1.30';
+try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -5543,6 +5561,10 @@ function buildHeroMouse(cheeseTex){
   mouthC.scale.set(1.26,.80,.4);mouthC.position.set(0,-.16,.40);headG.add(mouthC);
   const tongue=new THREE.Mesh(new THREE.SphereGeometry(.064,10,8),tongueM);
   tongue.scale.set(1.1,.52,.35);tongue.position.set(0,-.19,.425);headG.add(tongue);
+  // Tiny cute white buck teeth (animated nibble in Wardrobe!)
+  const teethG=new THREE.Group();teethG.position.set(0,-.125,.422);headG.add(teethG);
+  const _toothGeo=new THREE.BoxGeometry(.032,.042,.018);
+  [-.019,.019].forEach(tx=>{const th=new THREE.Mesh(_toothGeo,eyeWhiteM);th.position.set(tx,-.018,0);teethG.add(th);});
 
   // Glossy PINK button nose pivot (for sniff-twitch!)
   const noseG=new THREE.Group();noseG.position.set(0,-.01,.445);headG.add(noseG);
@@ -5651,7 +5673,7 @@ function buildHeroMouse(cheeseTex){
   addP(carryCheese,new THREE.Mesh(new THREE.ConeGeometry(.075,.11,3),buckleM),0.20,0.06,-0.17);
   [-.17,.17].forEach(sx=>{const st=new THREE.Mesh(new THREE.BoxGeometry(.07,.54,.36),strapM);st.position.set(sx,.12,.14);carryCheese.add(st);});
   const packCheese=buildCheeseWedge(.42,cheeseTex);packCheese.position.set(0,.44,.01);packCheese.rotation.set(-.18,.4,0);carryCheese.add(packCheese);
-  return{root,torsoG,belly,headG,noseG,ears,eyeGroups,whiskerGroups,brows,armPivs,legPivs,paws,tailSegs,tail:tailSegs[0],carryCheese,peekEyes,furMat:greyM,bellyMat:tanBellyM,earMat:earCoralM,bodyMesh:body,headMesh:head};
+  return{root,torsoG,belly,headG,noseG,teethG,ears,eyeGroups,whiskerGroups,brows,armPivs,legPivs,paws,tailSegs,tail:tailSegs[0],carryCheese,peekEyes,furMat:greyM,bellyMat:tanBellyM,earMat:earCoralM,bodyMesh:body,headMesh:head};
 }
 
 // === COHESIVE, CHARMING, NORMAL HUMANOID NPC BUILDER (ZERO FLOATING BLOCKY SPHERES!) ===
@@ -6374,14 +6396,16 @@ class WorldTourUltimateFinal{
     this.keys={};this.tMove={x:0,z:0};
 
     this.HERO_SC=0.60;this.mouseV=buildHeroMouse(this.tex.cheeseParis);this.mouseV.root.scale.setScalar(this.HERO_SC);this.scene.add(this.mouseV.root);
-    // V110: Default fresh start — ALL costumes unlocked, Levels 2-10 locked (only Paris L1 unlocked unless beaten or code-unlocked 5432/4321)!
+    // V130: Default fresh start — only Level 1 (Paris) & starter Classic Mouse unlocked; Levels 2-10 & all other costumes locked until earned or PIN-unlocked (5432/4321)!
     try{
-      if(stGet('wt110DefaultsMigrated')!=='1'){
+      if(stGet('wt130DefaultsMigrated')!=='1'){
         stSet('wt4UnlockAll','0');
         stSet('wt4Unlocked','1');
-        stSet('wt4Wardrobe',JSON.stringify(WARDROBE_ITEMS.map(w=>w.id)));
-        stSet('wt4ScavengerWardrobe',JSON.stringify(SCAVENGER_WARDROBE_ITEMS.map(w=>w.id)));
-        stSet('wt110DefaultsMigrated','1');
+        stSet('wt4Wardrobe','[]');
+        stSet('wt4ScavengerWardrobe','[]');
+        stSet('wt4EquippedSlots',JSON.stringify({hat:null,clothes:null,backpack:null,mouse:null}));
+        stSet('wt4EquippedOutfit','');
+        stSet('wt130DefaultsMigrated','1');
       }
     }catch(e){}
     this._domCache=Object.create(null);this._txtCache=Object.create(null);this._fadeSeen=new Set();this._uiBound=false;this._uiAbort=null;this._bindUI();this._syncMinimapSize();this._syncStorySeenUI();this._setTitleScreen('logo');this.loadLevel(0);this.resize();this._syncMinimapSize();
@@ -12561,6 +12585,13 @@ class WorldTourUltimateFinal{
       if(typeof this._wmPrevMouseRotY==='number')this.mouseV.root.rotation.y=this._wmPrevMouseRotY;
       if(this._wmPrevMouseScale)this.mouseV.root.scale.copy(this._wmPrevMouseScale);
       if(typeof this._wmPrevMouseVis==='boolean')this.mouseV.root.visible=this._wmPrevMouseVis;
+      const _cmv=this.mouseV;
+      if(_cmv.torsoG){_cmv.torsoG.position.y=0.44;_cmv.torsoG.scale.set(1,1,1);_cmv.torsoG.rotation.set(0,0,0);}
+      if(_cmv.noseG){_cmv.noseG.position.y=-0.01;_cmv.noseG.scale.set(1,1,1);}
+      if(_cmv.teethG){_cmv.teethG.position.y=-0.125;_cmv.teethG.scale.set(1,1,1);}
+      if(_cmv.whiskerGroups)_cmv.whiskerGroups.forEach(wg=>wg.rotation.z=0);
+      if(_cmv.ears){if(_cmv.ears[0])_cmv.ears[0].rotation.set(-0.12,-0.16,0.24);if(_cmv.ears[1])_cmv.ears[1].rotation.set(-0.12,0.16,-0.24);}
+      if(_cmv.tailSegs)_cmv.tailSegs.forEach(sg=>sg.rotation.set(0,0,0));
       if(this._wmPrevCamPos)this.camera.position.copy(this._wmPrevCamPos);
       if(this._wmPrevCamQuat)this.camera.quaternion.copy(this._wmPrevCamQuat);
       this._wmPreviewSlots={hat:null,clothes:null,backpack:null,mouse:null};
@@ -14216,16 +14247,52 @@ class WorldTourUltimateFinal{
         mv.position.set(_px,_py,_pz);
         mv.scale.set(0.84,0.84,0.84);
         if(!this._wmDragging){
-          this._wmVel=(this._wmVel||0)*0.90;
-          if(this._wmUserSpun){
+          this._wmVel=(this._wmVel||0)*0.92;
+          if(this._wmUserSpun&&Math.abs(this._wmVel)>0.002){
             this._wmYaw=(this._wmYaw||0)+this._wmVel;
           }else{
-            // Gentle welcoming front-3/4 breathing sway (never spins butt-first!)
-            this._wmYaw=-0.30+Math.sin(this.gt*1.15)*0.16;
+            this._wmUserSpun=false;
+            // V130: Smooth slow continuous 360-degree showcase spin
+            this._wmYaw=((this._wmYaw||0)+dt*0.65)%(Math.PI*2);
           }
         }
         mv.rotation.y=this._wmYaw||0;
         if(this._wmPedestalG)this._wmPedestalG.rotation.y=mv.rotation.y;
+        // V130: Lively idle animation (tail wag, nose/whisker twitch, teeth nibble, breathing, ear flicks)
+        const _wt=this.gt,_wmv=this.mouseV;
+        if(_wmv.torsoG){
+          const _br=Math.sin(_wt*2.6);
+          _wmv.torsoG.position.y=0.44+_br*0.022;
+          _wmv.torsoG.scale.set(1-_br*0.012,1+_br*0.020,1-_br*0.012);
+          _wmv.torsoG.rotation.z=Math.sin(_wt*1.35)*0.025;
+        }
+        if(_wmv.noseG){
+          const _snf=Math.sin(_wt*12.5)>0.35?Math.sin(_wt*28)*0.022:0;
+          _wmv.noseG.position.y=-0.01+_snf;
+          const _ns=1+(Math.sin(_wt*12.5)>0.35?Math.abs(Math.sin(_wt*28))*0.06:0);
+          _wmv.noseG.scale.set(_ns,_ns,_ns);
+        }
+        if(_wmv.teethG){
+          const _nib=Math.sin(_wt*5.2)>0.55?Math.abs(Math.sin(_wt*22)):0;
+          _wmv.teethG.position.y=-0.125-_nib*0.016;
+          _wmv.teethG.scale.set(1,1+_nib*0.18,1);
+        }
+        if(_wmv.whiskerGroups&&_wmv.whiskerGroups.length>=2){
+          const _wf=Math.sin(_wt*10.5)*0.085+Math.sin(_wt*17.3)*0.03;
+          _wmv.whiskerGroups[0].rotation.z=-_wf;
+          _wmv.whiskerGroups[1].rotation.z=_wf;
+        }
+        if(_wmv.ears&&_wmv.ears.length>=2){
+          const _eaL=Math.sin(_wt*3.1)>0.88?Math.sin(_wt*24)*0.16:0;
+          const _eaR=Math.sin(_wt*2.7+1.4)>0.88?Math.sin(_wt*22)*0.16:0;
+          _wmv.ears[0].rotation.set(-0.12+_eaL,-0.16,0.24+_eaL*0.5);
+          _wmv.ears[1].rotation.set(-0.12+_eaR,0.16,-0.24-_eaR*0.5);
+        }
+        if(_wmv.tailSegs){
+          for(let i=0;i<_wmv.tailSegs.length;i++){
+            _wmv.tailSegs[i].rotation.set(0.18+Math.sin(_wt*3.2-i*0.6)*0.08,Math.sin(_wt*4.4-i*0.72)*0.30,0);
+          }
+        }
         // Exact frustum math: frame full mouse + tallest hat + pedestal cleanly inside open left ~42% stage!
         const _wAsp=(this.camera&&this.camera.aspect)?this.camera.aspect:1.78;
         const _wFovRad=((this.camera&&this.camera.fov)||52)*Math.PI/180;
