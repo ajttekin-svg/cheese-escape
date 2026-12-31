@@ -3135,6 +3135,61 @@
       padding:4px 12px!important;
     }
   }
+
+  /* === V123: DESKTOP DASH + LURE PILL ROW & GUARANTEED 5s HINT AUTO-FADE === */
+  #ability-legend{
+    display:inline-flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    gap:8px!important;
+    background:transparent!important;
+    border:none!important;
+    box-shadow:none!important;
+    padding:0!important;
+    pointer-events:none!important;
+  }
+  #ability-legend .ab-pill{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:4px 11px!important;
+    border-radius:999px!important;
+    background:rgba(16,18,28,0.72)!important;
+    color:rgba(255,248,230,0.92)!important;
+    border:2px solid rgba(255,212,72,0.52)!important;
+    font:900 10px/1.25 var(--ui-font,sans-serif)!important;
+    letter-spacing:0.25px!important;
+    white-space:nowrap!important;
+    box-shadow:var(--ui-shadow-sm,0 2px 6px rgba(0,0,0,0.35))!important;
+    text-shadow:0 1px 0 rgba(0,0,0,0.45)!important;
+    pointer-events:auto!important;
+    cursor:pointer!important;
+    transition:opacity .15s ease,transform .12s ease,border-color .15s ease!important;
+  }
+  #ability-legend .ab-pill:hover{
+    border-color:rgba(255,224,102,0.9)!important;
+    transform:translateY(-1px)!important;
+  }
+  #ability-legend .ab-pill:active{
+    transform:scale(0.96)!important;
+  }
+  #ability-legend .ab-pill.cooling{
+    opacity:0.48!important;
+    border-color:rgba(255,212,72,0.22)!important;
+  }
+  @media(hover:none),(pointer:coarse),(max-height:500px){
+    #ability-legend{display:none!important;}
+  }
+  /* Guarantee #hud-obj fades cleanly to hidden after 5s and stays hidden until a new distinct message */
+  #hud-obj{
+    transition:opacity .45s ease,transform .35s ease,visibility .45s ease!important;
+  }
+  #hud-obj.auto-faded{
+    opacity:0!important;
+    visibility:hidden!important;
+    transform:translateY(6px)!important;
+    pointer-events:none!important;
+  }
 </style>
 </head>
 <body class="in-menu">
@@ -3151,7 +3206,7 @@
     <span class="cb-mult" id="combo-bar-mult">×2</span>
   </div>
 <div id="ability-toast" aria-live="polite"></div>
-<div id="ability-legend">LURE: Distract (F)</div>
+<div id="ability-legend" role="group" aria-label="Desktop Ability Shortcuts"><button type="button" class="ab-pill" id="ab-dash" title="Dash (Shift)">DASH (Shift)</button><button type="button" class="ab-pill" id="ab-lure" title="Throw Lure to distract chefs (F)">LURE: Distract (F)</button></div>
 <div id="pipe-fade" aria-hidden="true"><div id="pipe-fade-title">SECRET BASEMENT</div></div>
 <div id="pipe-prompt" aria-live="polite">↓ PIPE</div>
 <button type="button" id="hide-prompt" aria-live="polite">HIDE</button>
@@ -7268,7 +7323,6 @@ class WorldTourUltimateFinal{
           if(this.audio&&this.audio.potClatter)this.audio.potClatter();
           if(this.pt)this.pt.spawn(this._v3b.set(ps.x,ps.y+0.6,ps.z),0xffd43b,10,{sp:3.0,up:2.6,life:0.5});
           if(this.runStats)this.runStats.potClatters++;
-          this._showAbilityToast('🍳 *CLANG!* Chefs distracted!',true);
           // Turn nearby patrolling NPCs briefly curious without clobbering active player LURE
           if(!this.lureT||this.lureT<=0){
             if(this.lineCooks)this.lineCooks.forEach(lc=>{if(lc.mode==='cook'&&Math.hypot(lc.x-ps.x,lc.z-ps.z)<12){lc.mode='suspicious';lc.alertT=0.2;if(lc.v&&lc.v.quest)lc.v.quest.visible=true;}});
@@ -10665,6 +10719,9 @@ class WorldTourUltimateFinal{
         if(!_seen)setTimeout(()=>{if(this.state==='title')_openPcCtrl();},350);
       }
     }
+    const _abDashBtn=document.getElementById('ab-dash'),_abLureBtn=document.getElementById('ab-lure');
+    if(_abDashBtn&&!_abDashBtn.dataset.bound){_abDashBtn.dataset.bound='1';_abDashBtn.addEventListener('click',e=>{e.stopPropagation();if(this.state!=='playing')return;this.audio.init();this.keys['ShiftLeft']=true;clearTimeout(this._abDashT);this._abDashT=setTimeout(()=>{this.keys['ShiftLeft']=false;},140);});}
+    if(_abLureBtn&&!_abLureBtn.dataset.bound){_abLureBtn.dataset.bound='1';_abLureBtn.addEventListener('click',e=>{e.stopPropagation();if(this.state!=='playing')return;this.audio.init();this._throwLure();});}
     const hpBtn=document.getElementById('hide-prompt');
     if(hpBtn&&!hpBtn.dataset.bound){hpBtn.dataset.bound='1';hpBtn.addEventListener('click',e=>{e.stopPropagation();if(this.hiddenUnder){this.audio.init();this._exitHide();}});}
     if(!this._hideKeyBound){this._hideKeyBound=true; /* V118: handled in unified keydown listener below so E/Space never double-fire */}
@@ -10997,7 +11054,7 @@ class WorldTourUltimateFinal{
   resetRun(){
     if(this.audio&&this.audio.clearMuffle)this.audio.clearMuffle();
     const L=LEVELS[this.lvIdx];
-    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this.inShadow=false;this.deepHidden=false;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this._comboCnt=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._masterDone=false;if(this.inSecretRoom)this._restoreMainStage();this._pipeCut=null;this._secretCd=0;this._secretPipeUsed=false;const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb)_sb.classList.remove('show');const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
+    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this.inShadow=false;this.deepHidden=false;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this._comboCnt=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._lastObjTxt='';this._lastObjLv=-1;this._objFadeAt=0;if(this._objFadeTimer){clearTimeout(this._objFadeTimer);this._objFadeTimer=null;}this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._masterDone=false;if(this.inSecretRoom)this._restoreMainStage();this._pipeCut=null;this._secretCd=0;this._secretPipeUsed=false;const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb)_sb.classList.remove('show');const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
     this.player.pos.set(...L.spawn);this.player.vel.set(0,0,0);this.player.yaw=Math.PI;this.player.grounded=true;this.player.hits=3;this.player.inv=0;this.player.invulnT=0;this.player.dashCd=0;this.player.dashT=0;this.player.sq=1;
     this.mouseV.root.position.copy(this.player.pos);this.mouseV.carryCheese.visible=false;this._resetPlayerVisibility();
     this.chef.pos.set(L.layout==='piazza'?4:5.5,0,L.layout==='piazza'?-14:-15.5);this.chef.hitCd=0;this.chef.avoidT=0;this.chef.atkPhase='idle';this.chef.atkT=0;this.chef.outdoorChase=false;if(this.chefV?.headG?.userData?.setMood)this.chefV.headG.userData.setMood('calm');
@@ -12742,16 +12799,39 @@ class WorldTourUltimateFinal{
     if(this.hasCheese){_nextObjTxt='CHEESE ACQUIRED — RUN! Out the back window!';_nextObjChase=true;}
     else if(this.vaultUnlocked){_nextObjTxt=LEVELS[this.lvIdx].vaultType==='cellar'?'VAULT CRACKED — Down the cellar for the Brie!':'VAULT CRACKED — Grab the prize cheese!';}
     else if(this.hasKey){_nextObjTxt='KEY SWIPED — Unlock the Cheese Vault!';}
-    else if(showKf){_nextObjTxt='Follow the golden arrow to the Key!';}
+    else if((this._stageElapsed||0)>=10&&!!_tgtPos){_nextObjTxt='Follow the golden arrow to the Key!';}
+    const _objNow=Date.now();
     if(this._lastObjTxt!==_nextObjTxt||this._lastObjLv!==this.lvIdx){
       this._lastObjTxt=_nextObjTxt;
       this._lastObjLv=this.lvIdx;
-      obj.textContent=_nextObjTxt;
-      obj.classList.toggle('chase',_nextObjChase);
-      obj.classList.remove('auto-faded');
+      this._objFadeAt=_objNow+5000;
+      if(obj){
+        obj.textContent=_nextObjTxt;
+        obj.classList.toggle('chase',_nextObjChase);
+        obj.classList.remove('auto-faded');
+        obj.style.opacity='';
+        obj.style.visibility='';
+        obj.style.pointerEvents='';
+      }
       if(this._objFadeTimer){clearTimeout(this._objFadeTimer);this._objFadeTimer=null;}
-      this._objFadeTimer=setTimeout(()=>{if(obj)obj.classList.add('auto-faded');},4000);
+      this._objFadeTimer=setTimeout(()=>{
+        this._objFadeTimer=null;
+        if(obj){
+          obj.classList.add('auto-faded');
+          obj.style.opacity='0';
+          obj.style.visibility='hidden';
+          obj.style.pointerEvents='none';
+        }
+      },5000);
+    }else if(this._objFadeAt&&_objNow>=this._objFadeAt&&obj&&!obj.classList.contains('auto-faded')){
+      obj.classList.add('auto-faded');
+      obj.style.opacity='0';
+      obj.style.visibility='hidden';
+      obj.style.pointerEvents='none';
     }
+    const _abDash=this._el('ab-dash'),_abLure=this._el('ab-lure');
+    if(_abDash){_abDash.classList.toggle('cooling',Boolean(this.player&&this.player.dashCd>0));}
+    if(_abLure){_abLure.classList.toggle('cooling',Boolean((this._lureCd||0)>0));}
     // V109: Always show EXIT HIDING SPOT when hidden (ANY hiding spot OR bonus return pipe!)
     const hpEl=this._el('hide-prompt');
     if(hpEl&&this.state==='playing'&&!this.inSecretRoom&&this.player){
