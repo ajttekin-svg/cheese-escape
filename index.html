@@ -713,12 +713,12 @@
   }
   #game-toast.show{opacity:1;transform:translate(-50%,0) scale(1);}
   #hud-obj{transition:opacity .15s ease;}
-  body.toast-active #hud-obj,body.toast-active #key-finder,body.toast-active #ability-toast,body.toast-active #combo-pop{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+  body.toast-active #hud-obj,body.toast-active #key-finder,body.toast-active #ability-toast,body.toast-active #combo-pop,body.toast-active #secret-badge{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
   #game-toast.toast-pizza{border-color:#ff8787;box-shadow:0 6px 20px rgba(0,0,0,0.5),0 0 14px rgba(255,107,107,0.45);}
   #game-toast.toast-complete{border-color:#ffe066;background:linear-gradient(135deg,#33240a,#1c1626);color:#ffe885;box-shadow:0 6px 24px rgba(0,0,0,0.55),0 0 22px rgba(255,212,59,0.65);}
   #game-toast.toast-cat{border-color:#74c0fc;box-shadow:0 6px 18px rgba(0,0,0,0.48),0 0 12px rgba(116,192,252,0.4);}
   @media (max-height:430px){
-    #game-toast{top:46px;font-size:11px;padding:4px 11px;border-width:1.5px;max-width:68vw;}
+    #game-toast{top:52px;font-size:11px;padding:4px 11px;border-width:1.5px;max-width:68vw;z-index:40;}
   }
 
   /* === V43: COMPACT WARDROBE MODAL (NO-SCROLL ON 800x360 & 915x412) === */
@@ -762,7 +762,7 @@
     background:rgba(255,255,255,.09);color:#fff;font-size:10px;font-weight:800;cursor:pointer;
   }
   #secret-badge{
-    position:fixed;top:calc(max(14px,env(safe-area-inset-top,0px)) + 48px);left:50%;transform:translateX(-50%);
+    position:fixed;top:calc(max(14px,env(safe-area-inset-top,0px)) + 56px);left:50%;transform:translateX(-50%);
     z-index:27;pointer-events:none;display:none;align-items:center;gap:6px;
     background:rgba(32,16,52,0.92);border:1.5px solid rgba(255,212,59,0.85);border-radius:999px;
     padding:4px 12px;font-size:11px;font-weight:900;color:#ffe066;
@@ -3703,7 +3703,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.43';
+const GAME_VERSION = 'v.1.44';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -3765,16 +3765,16 @@ const FACADE_PALETTES={
   alpine:   {wainscot:0x6b4326,trim:0xeef5fc,plinth:0x47382b,stripe:0xb82929,flowers:[0xe63946,0xffffff,0xffd43b]}
 };
 const SECRET_CONFIGS={
-  paris:    {plats:6,  waterSpd:0.36, valves:0, bounce:false, stepDy:1.08, platW:2.75,platCol:0xb8844c, wallCol:0x382d28, theme:'bistro',  mechs:{2:'slide'}},
-  italy:    {plats:7,  waterSpd:0.40, valves:0, bounce:false, stepDy:1.11, platW:2.65,platCol:0x8c5532, wallCol:0x3d2a24, theme:'barrel',  mechs:{2:'slide',3:'bounce'}},
-  japan:    {plats:7,  waterSpd:0.44, valves:1, bounce:false, stepDy:1.14, platW:2.55,platCol:0xa8925d, wallCol:0x2a2433, theme:'bamboo',  mechs:{1:'crumble',3:'slide',4:'bounce'}},
-  australia:{plats:8,  waterSpd:0.47, valves:1, bounce:false, stepDy:1.16, platW:2.48,platCol:0xb87344, wallCol:0x21323b, theme:'pipe',    mechs:{1:'crumble',3:'slide',4:'bounce',5:'slide'}},
-  russia:   {plats:8,  waterSpd:0.50, valves:1, bounce:false, stepDy:1.19, platW:2.40,platCol:0x8ba3b8, wallCol:0x242c3d, theme:'frost',   mechs:{1:'crumble',2:'slide',4:'crumble',5:'bounce'}},
-  germany:  {plats:8,  waterSpd:0.53, valves:0, bounce:false, stepDy:1.21, platW:2.34,platCol:0x7d5a3b, wallCol:0x302925, theme:'barrel',  mechs:{1:'crumble',2:'slide',3:'bounce',4:'slide',5:'crumble'}},
-  venice:   {plats:9,  waterSpd:0.56, valves:1, bounce:false, stepDy:1.23, platW:2.26,platCol:0x6b8c8e, wallCol:0x1f3033, theme:'cistern', mechs:{1:'crumble',2:'slide',4:'bounce',5:'crumble',6:'slide'}},
-  kyoto:    {plats:9,  waterSpd:0.60, valves:0, bounce:false, stepDy:1.25, platW:2.18,platCol:0x9eb35b, wallCol:0x282d24, theme:'bamboo',  mechs:{1:'crumble',2:'bounce',3:'slide',4:'bounce',5:'slide',6:'crumble'}},
-  amsterdam:{plats:10, waterSpd:0.64, valves:2, bounce:false, stepDy:1.27, platW:2.12,platCol:0x8c6244, wallCol:0x222938, theme:'pump',    mechs:{1:'crumble',2:'slide',3:'bounce',4:'crumble',6:'slide',7:'crumble'}},
-  alpine:   {plats:12, waterSpd:0.68, valves:0, bounce:false, stepDy:1.32, platW:2.00,platCol:0xd9cbb8, wallCol:0x293242, theme:'cistern', mechs:{1:'crumble',2:'slide',3:'bounce',4:'tilt',5:'crumble',6:'slide',7:'bounce',8:'slide',9:'crumble'}}
+  paris:    {plats:6,  waterSpd:0.50, valves:0, bounce:false, stepDy:1.08, platW:2.65,platCol:0xb8844c, wallCol:0x382d28, theme:'bistro',  mechs:{2:'slide'}},
+  italy:    {plats:7,  waterSpd:0.55, valves:0, bounce:false, stepDy:1.12, platW:2.52,platCol:0x8c5532, wallCol:0x3d2a24, theme:'barrel',  mechs:{2:'slide',3:'bounce'}},
+  japan:    {plats:7,  waterSpd:0.60, valves:1, bounce:false, stepDy:1.15, platW:2.38,platCol:0xa8925d, wallCol:0x2a2433, theme:'bamboo',  mechs:{1:'crumble',2:'tilt',3:'slide',4:'bounce'}},
+  australia:{plats:8,  waterSpd:0.63, valves:1, bounce:false, stepDy:1.18, platW:2.28,platCol:0xb87344, wallCol:0x21323b, theme:'pipe',    mechs:{1:'crumble',2:'slide',3:'tilt',4:'bounce',5:'slide'}},
+  russia:   {plats:8,  waterSpd:0.67, valves:1, bounce:false, stepDy:1.20, platW:2.18,platCol:0x8ba3b8, wallCol:0x242c3d, theme:'frost',   mechs:{1:'crumble',2:'slide',3:'bounce',4:'crumble',5:'tilt',6:'slide'}},
+  germany:  {plats:8,  waterSpd:0.70, valves:0, bounce:false, stepDy:1.22, platW:2.10,platCol:0x7d5a3b, wallCol:0x302925, theme:'barrel',  mechs:{1:'crumble',2:'slide',3:'bounce',4:'tilt',5:'crumble',6:'slide'}},
+  venice:   {plats:9,  waterSpd:0.73, valves:1, bounce:false, stepDy:1.24, platW:2.02,platCol:0x6b8c8e, wallCol:0x1f3033, theme:'cistern', mechs:{1:'crumble',2:'slide',3:'tilt',4:'bounce',5:'crumble',6:'slide',7:'tilt'}},
+  kyoto:    {plats:9,  waterSpd:0.76, valves:0, bounce:false, stepDy:1.26, platW:1.94,platCol:0x9eb35b, wallCol:0x282d24, theme:'bamboo',  mechs:{1:'crumble',2:'bounce',3:'slide',4:'tilt',5:'bounce',6:'slide',7:'crumble'}},
+  amsterdam:{plats:10, waterSpd:0.80, valves:2, bounce:false, stepDy:1.28, platW:1.88,platCol:0x8c6244, wallCol:0x222938, theme:'pump',    mechs:{1:'crumble',2:'slide',3:'bounce',4:'crumble',5:'tilt',6:'slide',7:'crumble',8:'tilt'}},
+  alpine:   {plats:12, waterSpd:0.84, valves:0, bounce:false, stepDy:1.32, platW:1.80,platCol:0xd9cbb8, wallCol:0x293242, theme:'cistern', mechs:{1:'crumble',2:'slide',3:'bounce',4:'tilt',5:'crumble',6:'slide',7:'bounce',8:'tilt',9:'slide',10:'crumble'}}
 };
 const WARDROBE_SLOTS=['hat','clothes','backpack','mouse'];
 const WARDROBE_ITEMS=[
@@ -10734,9 +10734,10 @@ class WorldTourUltimateFinal{
           frame.rotation.y=Math.PI/2;frame.position.x=sd*0.12;hg.add(frame);
         });
       });
-      this._addMovingLog(0,15.6,3.2,.65,'x',6.2,0.92,0.0);
-      this._addMovingLog(0,13.5,3.2,.65,'x',6.4,1.02,2.1);
-      this._addMovingLog(0,11.3,3.2,.65,'x',6.0,0.88,4.2);
+      // V144: Clamped travel range keeps log ends (len=3.2, half=1.6) strictly inside open canal archway (±7.64) clear of pier jambs!
+      this._addMovingLog(0,15.6,3.2,.65,'x',5.4,0.92,0.0);
+      this._addMovingLog(0,13.5,3.2,.65,'x',5.6,1.02,2.1);
+      this._addMovingLog(0,11.3,3.2,.65,'x',5.2,0.88,4.2);
       // Living canal wildlife: Interactive leaping frogs on lily pads, swimming koi/fish & paddling ducks!
       this._addFrogOnPad(-9.2,13.5);this._addFrogOnPad(9.6,12.2);
       this._addSwimmingFish(-6.0,13.2,2.6,0xff6b35,0);
@@ -11756,12 +11757,8 @@ class WorldTourUltimateFinal{
         beam.position.set(rx,ry,rz);this.worldG.add(beam);
       });
     }else if(L.id==='venice'){
-      // Split Canal Islands: terracotta island curbs & twin arched footbridge side railings
+      // V144: Keep open canal water lane (x: -7.6..7.6, z: 9.6..17.4) 100% clear of divider rails so logs never clip walls!
       [[-12.8,13.5],[12.8,13.5]].forEach(([ix,iz])=>_addArchWall(ix,iz,0.5,6.8,1.15,0xc93b3b,0,false));
-      [-3.4,3.4].forEach(bx=>{
-        const rail=new THREE.Mesh(new THREE.BoxGeometry(0.32,1.15,7.2),new THREE.MeshStandardMaterial({color:0xebe0d2,roughness:.6}));
-        rail.position.set(bx,0.85,13.5);this.worldG.add(rail);
-      });
     }else if(L.id==='kyoto'){
       // Stepped Courtyard & Pagoda Garden: offset shoji privacy screens + tiered timber pagoda eaves
       _addArchWall(-7.2,-6.5,5.2,0.48,3.6,0xd8c2a6);
@@ -13269,7 +13266,7 @@ class WorldTourUltimateFinal{
     wMesh.position.set(0,-0.85,0);rg.add(wMesh);
     const foamMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false});
     const foam=new THREE.Mesh(new THREE.PlaneGeometry(17.0,14.0),foamMat);foam.rotation.x=-Math.PI/2;foam.position.set(0,0.52,0);wMesh.add(foam);
-    this.secretWater={mesh:wMesh,tex:_secTex.water,y:-0.35,active:false,spd:cfg.waterSpd,maxY:cfg.plats*cfg.stepDy+2.5};
+    this.secretWater={mesh:wMesh,tex:_secTex.water,y:-0.35,active:false,spd:cfg.waterSpd,chaseSpd:cfg.waterSpd,surgeSpd:cfg.waterSpd*0.52,mode:'off',maxY:cfg.plats*cfg.stepDy+2.5};
     // V139: Bold, unobstructed foreground Brass Pressure Valves (zero platform overlap on ALL 10 levels!)
     this.secretValves=[];
     const _vPostM=new THREE.MeshStandardMaterial({color:0x343a40,metalness:.78,roughness:.36});
@@ -13307,7 +13304,7 @@ class WorldTourUltimateFinal{
       this._hideBonusBeams(true);
     }
     // Stepped vertical climbing shaft with interactive slide / tilt / wobble platforms!
-    this.secretPlatforms=[];this.secretBounces=[];
+    this.secretPlatforms=[];this.secretBounces=[];this.secretPlate=null;
     const mechs=cfg.mechs||{};
     const isAlpSec=(L.id==='alpine');
     // V143: Open-sky arc-length elliptical spiral — ZERO reachable overhead overlaps, ZERO bounce-bonk traps on ALL 10 levels (L1-L10)!
@@ -13356,16 +13353,16 @@ class WorldTourUltimateFinal{
         const _rlM=new THREE.MeshStandardMaterial({color:0xe7f5ff,metalness:.75,roughness:.28});
         [-1,1].forEach(sd=>{const _bar=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.08,pd*0.72),_rlM);_bar.position.set(sd*(pw*0.44),0.18,0);pm.add(_bar);});
       }
-      const _sAmpPre=pType==='slide'?(0.26+_lvT*0.18):0;
+      const _sAmpPre=pType==='slide'?(0.32+_lvT*0.24):0;
       px=Math.max(-7.95+pw/2+_sAmpPre,Math.min(7.95-pw/2-_sAmpPre,px));
       pz=Math.max(-6.55+pd/2,Math.min(6.45-pd/2,pz));
       pm.position.set(px,curY-0.17,pz);
       const solid={x:rx+px,z:rz+pz,w:pw,d:pd,y0:curY-0.34,y1:curY,isTableTop:true,prop:'secretPlat',disabled:false};
       this._secretSolids.push(solid);
       // V143: Calibrated slide amplitude keeps worst-case swing gap safely reachable (42%-56% Rmax) & zero overhead overlap!
-      const _slideAmp=pType==='slide'?(0.26+_lvT*0.18):0;
-      const _slideSpd=pType==='slide'?(0.92+_lvT*0.45):0;
-      const _crumbleHold=1.25-_lvT*0.30; // 1.25s on L1 -> 0.95s on L10
+      const _slideAmp=pType==='slide'?(0.32+_lvT*0.24):0;
+      const _slideSpd=pType==='slide'?(1.00+_lvT*0.55):0;
+      const _crumbleHold=1.15-_lvT*0.35; // 1.15s on L1 -> 0.80s on L10 (2.4s auto-respawn preserved)
       this.secretPlatforms.push({
         x:rx+px,z:rz+pz,baseX:px,baseY:curY,baseZ:pz,w:pw,d:pd,y:curY,isTop,
         type:pType,mesh:pm,solid,
@@ -13373,6 +13370,23 @@ class WorldTourUltimateFinal{
         prevX:rx+px,tilt:0,wobT:0,
         crumbleT:0,crumbleHold:_crumbleHold,dropping:false,dropVy:0
       });
+      // V144: Obvious colorblind-friendly Pressure Plate on Platform 0 (triggers full chase water rise!)
+      if(i===0){
+        const _plG=new THREE.Group();_plG.position.set(px,curY+0.04,pz);rg.add(_plG);
+        const _plBaseM=new THREE.MeshStandardMaterial({color:0x212529,metalness:.75,roughness:.38});
+        const _plTopM=new THREE.MeshStandardMaterial({color:0xffd43b,emissive:0xf59f00,emissiveIntensity:0.65,metalness:.45,roughness:.28});
+        const _plRingM=new THREE.MeshBasicMaterial({color:0xfff3bf,transparent:true,opacity:0.90});
+        addP(_plG,new THREE.Mesh(new THREE.CylinderGeometry(0.76,0.84,0.10,8),_plBaseM),0,0.02,0);
+        const _plPad=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.68,0.12,8),_plTopM);
+        _plPad.position.set(0,0.10,0);_plG.add(_plPad);
+        const _plBar=new THREE.Mesh(new THREE.BoxGeometry(0.70,0.05,0.16),_plBaseM);
+        _plBar.position.set(0,0.17,0);_plG.add(_plBar);
+        const _plBar2=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.05,0.70),_plBaseM);
+        _plBar2.position.set(0,0.17,0);_plG.add(_plBar2);
+        const _plRing=new THREE.Mesh(new THREE.TorusGeometry(0.92,0.06,8,20),_plRingM);
+        _plRing.rotation.x=Math.PI/2;_plRing.position.set(0,0.08,0);_plG.add(_plRing);
+        this.secretPlate={x:rx+px,y:curY,z:rz+pz,r:Math.max(0.95,Math.min(pw,pd)*0.55),pressed:false,pad:_plPad,mat:_plTopM,ring:_plRing,bar:_plBar,bar2:_plBar2};
+      }
       if(pType==='bounce'||(cfg.bounce&&i===_bounceIdx)){
         const _spM=new THREE.MeshStandardMaterial({color:0xffd43b,emissive:0xf59f00,emissiveIntensity:.45,metalness:.55,roughness:.28});
         const _coilM=new THREE.MeshStandardMaterial({color:0x343a40,metalness:.82,roughness:.30});
@@ -13521,6 +13535,15 @@ class WorldTourUltimateFinal{
     }
   }
   _resetSecretPlatforms(){
+    if(this.secretPlate){
+      const sp0=this.secretPlate;sp0.pressed=false;
+      if(sp0.pad)sp0.pad.position.y=0.10;
+      if(sp0.bar)sp0.bar.position.y=0.17;
+      if(sp0.bar2)sp0.bar2.position.y=0.17;
+      if(sp0.mat){sp0.mat.color.setHex(0xffd43b);sp0.mat.emissive.setHex(0xf59f00);sp0.mat.emissiveIntensity=0.65;}
+      if(sp0.ring){sp0.ring.visible=true;sp0.ring.scale.set(1,1,1);}
+    }
+    if(this.secretWater){this.secretWater.mode='off';this.secretWater.spd=this.secretWater.chaseSpd||this.secretWater.spd;}
     if(!this.secretPlatforms)return;
     for(let i=0;i<this.secretPlatforms.length;i++){
       const pl=this.secretPlatforms[i],s=pl.solid;
@@ -13608,7 +13631,7 @@ class WorldTourUltimateFinal{
     const pp=document.getElementById('pipe-prompt');if(pp)pp.classList.remove('show');
     const sb=document.getElementById('secret-badge');if(sb)sb.classList.add('show');
     const bt=document.getElementById('secret-badge-txt');
-    if(bt)bt.textContent=(this.secretCfg&&this.secretCfg.valves>0)?`💎 BASEMENT — Hit ${this.secretCfg.valves} Valve(s) & Grab the Diamond!`:'💎 BASEMENT — Grab the Diamond!';
+    if(bt)bt.textContent=(this.secretCfg&&this.secretCfg.valves>0)?`💎 BASEMENT — Hit ${this.secretCfg.valves} Valve(s), Grab Diamond & Climb!`:'💎 BASEMENT — Grab Diamond & Step on Plate!';
   }
   _hideBonusBeams(dispose=false){
     const _kill=(o)=>{
@@ -14793,11 +14816,18 @@ class WorldTourUltimateFinal{
             else if(v.wheel&&v.wheel.material)v.wheel.material.color.setHex(0x20c997);
             if(v.beacon)v.beacon.visible=false;
             if(this.audio&&this.audio.key)this.audio.key();
-            if(this._showToast)this._showToast('Valve cranked! Grab the Diamond!');
+            // V144: Turning the FIRST valve immediately bursts a warning leak — real risk/reward!
+            if(this.secretWater&&!this.secretWater.active){
+              this.secretWater.active=true;this.secretWater.mode='surge';this.secretWater.y=-0.25;
+              this.secretWater.spd=this.secretWater.surgeSpd||(this.secretWater.chaseSpd*0.52);
+              const _sbw=this._el('secret-badge');if(_sbw)_sbw.classList.add('water-active');
+              const _bt=this._el('secret-badge-txt');if(_bt)_bt.textContent='⚠️ Pipe burst! Grab Diamond & step on Plate!';
+              if(this._showToast)this._showToast('⚠️ Valve burst — water rising! Grab the Diamond!');
+            }else if(this._showToast){this._showToast('Valve cranked! Grab the Diamond!');}
           }
         }
       });
-      // Bottom Cosmetic Relic Pedestal -> unlocks outfit + BURSTS BASEMENT MAIN (Rising Water!)
+      // Bottom Cosmetic Relic Pedestal -> unlocks outfit (water stays calm until Valve or Platform 0 Pressure Plate!)
       if(this.secretPedestal&&!this.secretPedestal.got){
         const sp=this.secretPedestal;
         if(sp.gem){sp.gem.rotation.y+=dt*3.0;sp.gem.position.y=1.02+Math.sin(this.gt*3.8)*0.12;}
@@ -14808,10 +14838,35 @@ class WorldTourUltimateFinal{
           this._addScore(1000);
           if(this.audio&&this.audio.star)this.audio.star();
           if(this.pt)this.pt.spawn(this._v3b.set(sp.x,sp.y+0.7,sp.z),0xffd43b,26,{sp:6.8,up:6.0,life:0.9});
-          if(this.secretWater){this.secretWater.active=true;this.secretWater.y=-0.25;}
-          const bt=this._el('secret-badge-txt');if(bt)bt.textContent='💧 Water rising! Climb to the green exit pipe';
-          const sbw=this._el('secret-badge');if(sbw)sbw.classList.add('water-active');
-          if(this._showToast)this._showToast(`RELIC NABBED! +1,000 · ${res.item.name}! CLIMB!`);
+          const bt=this._el('secret-badge-txt');
+          if(bt)bt.textContent=(this.secretWater&&this.secretWater.active)?'💧 Water rising! Hit Platform 0 Plate & climb!':'💎 Relic nabbed! Step on Plate to start climb!';
+          if(this._showToast)this._showToast(`RELIC NABBED! +1,000 · ${res.item.name}!`);
+        }
+      }
+      // V144: Obvious Pressure Plate on Platform 0 triggers fast chase water rise!
+      if(this.secretPlate){
+        const pl0=this.secretPlate;
+        if(!pl0.pressed){
+          if(pl0.ring){const _ps=0.96+Math.sin(this.gt*6.0)*0.10;pl0.ring.scale.set(_ps,_ps,1);}
+          if(Math.hypot(this.player.pos.x-pl0.x,this.player.pos.z-pl0.z)<pl0.r&&Math.abs(this.player.pos.y-pl0.y)<0.85){
+            pl0.pressed=true;
+            if(pl0.pad)pl0.pad.position.y=0.04;
+            if(pl0.bar)pl0.bar.position.y=0.11;
+            if(pl0.bar2)pl0.bar2.position.y=0.11;
+            if(pl0.mat){pl0.mat.color.setHex(0x20c997);pl0.mat.emissive.setHex(0x0ca678);pl0.mat.emissiveIntensity=0.45;}
+            if(pl0.ring)pl0.ring.visible=false;
+            if(this.secretWater){
+              this.secretWater.active=true;this.secretWater.mode='chase';
+              if(this.secretWater.y<-0.25)this.secretWater.y=-0.25;
+              this.secretWater.spd=this.secretWater.chaseSpd||this.secretWater.spd;
+            }
+            if(this.audio&&this.audio.bounce)this.audio.bounce();
+            if(this.audio&&this.audio.splash)this.audio.splash();
+            if(this.pt)this.pt.spawn(this._v3b.set(pl0.x,pl0.y+0.25,pl0.z),0x74c0fc,16,{sp:5.2,up:4.8,life:0.65});
+            const _sbw=this._el('secret-badge');if(_sbw)_sbw.classList.add('water-active');
+            const _bt=this._el('secret-badge-txt');if(_bt)_bt.textContent='💧 Water rising! Climb to the green exit pipe';
+            if(this._showToast)this._showToast('PRESSURE PLATE! Water rising fast — CLIMB!');
+          }
         }
       }
       // V140: Calibrated spring platforms inside vertical shaft
@@ -14826,7 +14881,7 @@ class WorldTourUltimateFinal{
         this.secretWater.y=Math.min(this.secretWater.maxY,this.secretWater.y+this.secretWater.spd*dt);
         this.secretWater.mesh.position.y=this.secretWater.y-0.5+Math.sin(this.gt*4.0)*0.04;
         if(_wa)_wa.classList.remove('show');
-        {const _sbw=this._el('secret-badge');if(_sbw)_sbw.classList.add('water-active');const _bt=this._el('secret-badge-txt');if(_bt&&_bt.textContent!=='💧 Water rising! Climb to the green exit pipe')_bt.textContent='💧 Water rising! Climb to the green exit pipe';}
+        {const _sbw=this._el('secret-badge');if(_sbw)_sbw.classList.add('water-active');const _bt=this._el('secret-badge-txt');const _wMsg=this.secretWater.mode==='surge'?'⚠️ Pipe burst! Grab Diamond & step on Plate!':'💧 Water rising! Climb to the green exit pipe';if(_bt&&_bt.textContent!==_wMsg)_bt.textContent=_wMsg;}
         if(this.secretWater.y>this.player.pos.y+0.55){
           this.secretWater.y=-0.35;this.secretWater.mesh.position.y=-0.85;if(this._resetSecretPlatforms)this._resetSecretPlatforms();
           this.player.pos.set(160,0.35,4.5);this.player.vel.set(0,0,0);
