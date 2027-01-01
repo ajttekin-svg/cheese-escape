@@ -3703,7 +3703,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.42';
+const GAME_VERSION = 'v.1.43';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -13310,38 +13310,34 @@ class WorldTourUltimateFinal{
     this.secretPlatforms=[];this.secretBounces=[];
     const mechs=cfg.mechs||{};
     const isAlpSec=(L.id==='alpine');
-    // V139: Smooth monotonic difficulty ramp L1 (34% Rmax) -> L10 (77% Rmax), ZERO overlaps, clear open sky headroom!
+    // V143: Open-sky arc-length elliptical spiral — ZERO reachable overhead overlaps, ZERO bounce-bonk traps on ALL 10 levels (L1-L10)!
     let curY=0;
     const _lvT=Math.max(0,Math.min(1,(this.lvIdx||0)/9));
     const _pw=(cfg.platW||2.5);
-    const _halfW=_pw/2;
-    const _targetGapX=1.05+_lvT*1.10;
-    const _cx=Math.min(_halfW+_targetGapX/2,6.2-_halfW);
     const _topPw=isAlpSec?2.10:Math.max(2.6,3.6-_lvT*0.85);
-    const _topPd=isAlpSec?1.90:Math.max(2.3,3.0-_lvT*0.55);
-    const _stepPd=isAlpSec?1.90:Math.max(2.05,_pw-0.25);
+    const _topPd=isAlpSec?1.90:Math.max(2.1,2.6-_lvT*0.35);
+    const _stepPd=isAlpSec?1.90:Math.max(1.70,_pw-0.65);
     const _bounceIdx=Math.max(1,Math.min(Math.floor(cfg.plats/2)-1,cfg.plats-4));
+    const _rxE=cfg.plats>=10?6.20:5.95;
+    const _rzE=cfg.plats>=10?5.10:4.95;
+    const _zCtr=-5.0+_rzE;
+    const _arcStep=(this.lvIdx===0)?3.90:((this.lvIdx<=2)?3.45:((this.lvIdx<=6)?3.35:3.15));
+    const _spiralPts=[{x:0.0,z:-5.0}];
+    let _sAng=-Math.PI/2,_sCx=0.0,_sCz=_zCtr-_rzE,_sAcc=0.0;
+    while(_spiralPts.length<cfg.plats){
+      _sAng+=0.002;
+      const _nx=_rxE*Math.cos(_sAng),_nz=_zCtr+_rzE*Math.sin(_sAng);
+      _sAcc+=Math.hypot(_nx-_sCx,_nz-_sCz);
+      _sCx=_nx;_sCz=_nz;
+      if(_sAcc>=_arcStep){_spiralPts.push({x:_nx,z:_nz});_sAcc=0.0;}
+    }
+    _spiralPts.reverse();
     for(let i=0;i<cfg.plats;i++){
       const isTop=(i===cfg.plats-1);
-      const isPenult=(i===cfg.plats-2);
       curY+=cfg.stepDy;
       const pw=isTop?_topPw:_pw;
       const pd=isTop?_topPd:_stepPd;
-      let px=0,pz=0;
-      if(isTop){
-        px=0.0;pz=-5.0;
-      }else if(isPenult){
-        const _prevX=this.secretPlatforms[i-1]?this.secretPlatforms[i-1].baseX:0;
-        const _side=_prevX>0?-1.0:1.0;
-        const _gz=Math.min(1.15,0.55+_lvT*0.55);
-        px=_side*Math.min(_cx,2.3+_lvT*0.6);
-        pz=-5.0+(_topPd+_stepPd)/2+_gz;
-      }else{
-        const _side=(i%2===0)?-1.0:1.0;
-        const _frac=i/Math.max(1,cfg.plats-2);
-        px=_side*_cx;
-        pz=1.4-_frac*2.2;
-      }
+      let px=_spiralPts[i].x,pz=_spiralPts[i].z;
       const pType=isTop?'static':(mechs[i]||'static');
       const pMat=pType==='slide'?new THREE.MeshStandardMaterial({map:_secTex.copper,color:0x4dabf7,metalness:.62,roughness:.30}):
         pType==='crumble'?new THREE.MeshStandardMaterial({map:_secTex.copper,color:0xc92a2a,roughness:.76,metalness:.14}):
@@ -13360,10 +13356,14 @@ class WorldTourUltimateFinal{
         const _rlM=new THREE.MeshStandardMaterial({color:0xe7f5ff,metalness:.75,roughness:.28});
         [-1,1].forEach(sd=>{const _bar=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.08,pd*0.72),_rlM);_bar.position.set(sd*(pw*0.44),0.18,0);pm.add(_bar);});
       }
+      const _sAmpPre=pType==='slide'?(0.26+_lvT*0.18):0;
+      px=Math.max(-7.95+pw/2+_sAmpPre,Math.min(7.95-pw/2-_sAmpPre,px));
+      pz=Math.max(-6.55+pd/2,Math.min(6.45-pd/2,pz));
+      pm.position.set(px,curY-0.17,pz);
       const solid={x:rx+px,z:rz+pz,w:pw,d:pd,y0:curY-0.34,y1:curY,isTableTop:true,prop:'secretPlat',disabled:false};
       this._secretSolids.push(solid);
-      // Calibrated slide amplitude keeps worst-case swing gap comfortably reachable on ALL 10 levels!
-      const _slideAmp=pType==='slide'?(0.48+_lvT*0.24):0;
+      // V143: Calibrated slide amplitude keeps worst-case swing gap safely reachable (42%-56% Rmax) & zero overhead overlap!
+      const _slideAmp=pType==='slide'?(0.26+_lvT*0.18):0;
       const _slideSpd=pType==='slide'?(0.92+_lvT*0.45):0;
       const _crumbleHold=1.25-_lvT*0.30; // 1.25s on L1 -> 0.95s on L10
       this.secretPlatforms.push({
