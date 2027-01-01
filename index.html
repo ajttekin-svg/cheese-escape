@@ -12,11 +12,11 @@
   .hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));z-index:10}
   .hud.hidden{display:none!important}
   .hud-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
-  .pill{background:rgba(20,18,28,.76);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.22);border-radius:16px;padding:7px 13px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.32);font-weight:800;font-size:13px;letter-spacing:.2px}
-  .hearts{display:inline-flex;gap:3px;font-size:16px;line-height:1}
-  .stat{display:inline-flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap}
+  .pill{background:rgba(20,18,28,.76);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.22);border-radius:16px;padding:7px 13px;display:inline-flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;max-width:100%;box-shadow:0 6px 18px rgba(0,0,0,.32);font-weight:800;font-size:13px;letter-spacing:.2px}
+  .hearts{display:inline-flex;align-items:center;gap:3px;font-size:16px;line-height:1;white-space:nowrap;flex-shrink:0}
+  .stat{display:inline-flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;flex-shrink:0}
   .stat .num{color:#ffd84d;font-variant-numeric:tabular-nums}
-  .stealth-dot{width:10px;height:10px;border-radius:50%;background:#38d9a9;box-shadow:0 0 10px #38d9a9;transition:background .2s,box-shadow .2s}
+  .stealth-dot{width:10px;height:10px;border-radius:50%;background:#38d9a9;box-shadow:0 0 10px #38d9a9;transition:background .2s,box-shadow .2s;flex-shrink:0}
   .stealth-dot.off{background:#868e96;box-shadow:none}
   .btn-icon{pointer-events:auto;cursor:pointer;width:36px;height:36px;border-radius:12px;border:2px solid rgba(255,255,255,.28);background:rgba(20,18,28,.76);color:#fff;font-size:16px;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s,background .15s}
   .btn-icon:hover{background:rgba(255,212,59,.25);transform:translateY(-1px)}
@@ -33,7 +33,8 @@
   .title-bot{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:740px;pointer-events:auto}
   .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;width:100%;max-width:960px}
   @media(max-width:860px){.cards{grid-template-columns:repeat(2,1fr)}}
-  .shift-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(255,203,60,.18);border:1.5px solid rgba(255,203,60,.55);font-size:11px;font-weight:900;color:#fff6d6;letter-spacing:.2px}
+  .shift-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(255,203,60,.18);border:1.5px solid rgba(255,203,60,.55);font-size:11px;font-weight:900;color:#fff6d6;letter-spacing:.2px;white-space:nowrap;flex-shrink:0}
+  #hud-zone{display:inline-block;flex:0 1 auto;min-width:0;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   @media(max-width:720px){
     .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
     .lv-card{padding:8px 7px;border-radius:13px;border-width:2.5px;box-shadow:0 4px 0 rgba(20,16,18,.36)}
@@ -3093,21 +3094,29 @@
       padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))!important;
     }
     .hud-row:first-child{
-      padding-right:138px!important;
+      padding-right:132px!important;
+      flex-wrap:nowrap!important;
     }
     .hud-row:first-child .pill{
-      padding:4px 10px!important;
-      gap:7px!important;
-      font-size:11.5px!important;
+      flex-wrap:nowrap!important;
+      white-space:nowrap!important;
+      padding:4px 9px!important;
+      gap:5.5px!important;
+      font-size:11px!important;
       border-radius:14px!important;
+      max-width:100%!important;
+      overflow:hidden!important;
     }
-    .hud-row:first-child .pill .stat{font-size:11px!important;gap:3px!important;}
-    .hud-row:first-child .pill .hearts{font-size:13.5px!important;gap:1px!important;}
-    .hud-row:first-child .pill .shift-pill{padding:2px 7px!important;font-size:10px!important;}
+    .hud-row:first-child .pill .stat{font-size:10.5px!important;gap:2.5px!important;white-space:nowrap!important;flex-shrink:0!important;}
+    .hud-row:first-child .pill .hearts{font-size:12.5px!important;gap:1px!important;white-space:nowrap!important;flex-shrink:0!important;display:inline-flex!important;}
+    .hud-row:first-child .pill .shift-pill{padding:2px 6.5px!important;font-size:9.5px!important;white-space:nowrap!important;flex-shrink:0!important;}
+    .hud-row:first-child .pill #hud-zone{display:inline-block!important;flex:0 1 auto!important;min-width:0!important;max-width:168px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;}
     #hud-top-actions{
       top:max(8px,env(safe-area-inset-top,0px))!important;
       right:max(12px,env(safe-area-inset-right,0px))!important;
       gap:5px!important;
+      flex-wrap:nowrap!important;
+      white-space:nowrap!important;
     }
     #hud-top-actions .btn-icon{
       min-width:38px!important;min-height:38px!important;
@@ -3703,7 +3712,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.45';
+const GAME_VERSION = 'v.1.46';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -6282,13 +6291,13 @@ const ZONE_DEFS = {
   paris: [
     {name:'Terrace', zMin:17.0, zMax:28.0, kind:'terrace'},
     {name:'Dining Room', zMin:-4.0, zMax:17.0, kind:'dining'},
-    {name:'Kitchen & Cellar', zMin:-30.0, zMax:-4.0, kind:'kitchen'}
+    {name:'Cellar Kitchen', zMin:-30.0, zMax:-4.0, kind:'kitchen'}
   ],
   italy: [
-    {name:'Sunlit Piazza', zMin:17.0, zMax:28.0, kind:'piazza'},
-    {name:'Herb Garden & Loft', zMin:4.0, zMax:17.0, kind:'dining'},
+    {name:'Piazza', zMin:17.0, zMax:28.0, kind:'piazza'},
+    {name:'Herb Loft', zMin:4.0, zMax:17.0, kind:'dining'},
     {name:'Trattoria Hall', zMin:-8.0, zMax:4.0, kind:'dining'},
-    {name:'Oven Kitchen & Pantry', zMin:-30.0, zMax:-8.0, kind:'kitchen'}
+    {name:'Oven Pantry', zMin:-30.0, zMax:-8.0, kind:'kitchen'}
   ],
   japan: [
     {name:'Lantern Street', zMin:20.0, zMax:28.0, kind:'street'},
@@ -6298,34 +6307,34 @@ const ZONE_DEFS = {
     {name:'Shoji Loft', zMin:-30.0, zMax:-11.0, kind:'loft'}
   ],
   australia: [
-    {name:'Pool Deck & Boardwalk', zMin:17.0, zMax:28.0, kind:'pool'},
-    {name:'Alfresco Bar & Rack', zMin:4.0, zMax:17.0, kind:'reception'},
+    {name:'Pool Deck', zMin:17.0, zMax:28.0, kind:'pool'},
+    {name:'Alfresco Bar', zMin:4.0, zMax:17.0, kind:'reception'},
     {name:'Grill Pavilion', zMin:-9.0, zMax:4.0, kind:'dining'},
-    {name:'Cold-Room Corridor', zMin:-30.0, zMax:-9.0, kind:'kitchen'}
+    {name:'Cold Room', zMin:-30.0, zMax:-9.0, kind:'kitchen'}
   ],
   russia: [
     {name:'Snowy Street', zMin:20.0, zMax:28.0, kind:'street'},
-    {name:'Entry Reception', zMin:11.0, zMax:20.0, kind:'reception'},
+    {name:'Reception', zMin:11.0, zMax:20.0, kind:'reception'},
     {name:'Timber Tavern', zMin:1.0, zMax:11.0, kind:'dining'},
-    {name:'Mezzanine & Samovar', zMin:-10.0, zMax:1.0, kind:'kitchen'},
+    {name:'Mezzanine', zMin:-10.0, zMax:1.0, kind:'kitchen'},
     {name:'Ice Vault', zMin:-30.0, zMax:-10.0, kind:'exit'}
   ],
   germany: [
     {name:'Village Square', zMin:20.0, zMax:28.0, kind:'street'},
-    {name:'Reception Hall', zMin:11.0, zMax:20.0, kind:'reception'},
-    {name:'Long Beer Hall', zMin:1.0, zMax:11.0, kind:'dining'},
+    {name:'Reception', zMin:11.0, zMax:20.0, kind:'reception'},
+    {name:'Beer Hall', zMin:1.0, zMax:11.0, kind:'dining'},
     {name:'Bakery Kitchen', zMin:-10.0, zMax:1.0, kind:'kitchen'},
-    {name:'Brewery Loft & Vault', zMin:-30.0, zMax:-10.0, kind:'exit'}
+    {name:'Brewery Vault', zMin:-30.0, zMax:-10.0, kind:'exit'}
   ],
   venice: [
-    {name:'Canal Logs & Island', zMin:11.0, zMax:28.0, kind:'canal'},
+    {name:'Canal Logs', zMin:11.0, zMax:28.0, kind:'canal'},
     {name:'Canal Terrace', zMin:2.0, zMax:11.0, kind:'terrace'},
     {name:'Fresco Dining', zMin:-9.0, zMax:2.0, kind:'dining'},
-    {name:'Kitchen & Boat', zMin:-30.0, zMax:-9.0, kind:'kitchen'}
+    {name:'Boat Kitchen', zMin:-30.0, zMax:-9.0, kind:'kitchen'}
   ],
   kyoto: [
     {name:'Lantern Path', zMin:18.0, zMax:28.0, kind:'street'},
-    {name:'Koi Pond & Logs', zMin:8.0, zMax:18.0, kind:'canal'},
+    {name:'Koi Pond', zMin:8.0, zMax:18.0, kind:'canal'},
     {name:'Tea Pavilion', zMin:-4.0, zMax:8.0, kind:'pavilion'},
     {name:'Bamboo Kitchen', zMin:-14.0, zMax:-4.0, kind:'kitchen'},
     {name:'Lantern Alley', zMin:-30.0, zMax:-14.0, kind:'exit'}
@@ -6333,7 +6342,7 @@ const ZONE_DEFS = {
   amsterdam: [
     {name:'Canal Rafts', zMin:13.0, zMax:28.0, kind:'canal'},
     {name:'Bakery Front', zMin:2.0, zMax:13.0, kind:'dining'},
-    {name:'Oven Kitchen & Loft', zMin:-14.0, zMax:2.0, kind:'kitchen'},
+    {name:'Oven Loft', zMin:-14.0, zMax:2.0, kind:'kitchen'},
     {name:'Cobble Alley', zMin:-30.0, zMax:-14.0, kind:'exit'}
   ],
   alpine: [
@@ -6342,7 +6351,7 @@ const ZONE_DEFS = {
     {name:'Chalet Entry', zMin:0.0, zMax:10.0, kind:'reception'},
     {name:'Hearth Lounge', zMin:-10.0, zMax:0.0, kind:'dining'},
     {name:'Fondue Kitchen', zMin:-18.0, zMax:-10.0, kind:'kitchen'},
-    {name:'Timber Loft & Sled', zMin:-30.0, zMax:-18.0, kind:'loft'}
+    {name:'Timber Loft', zMin:-30.0, zMax:-18.0, kind:'loft'}
   ]
 };
 
