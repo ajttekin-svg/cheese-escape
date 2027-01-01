@@ -3703,7 +3703,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.44';
+const GAME_VERSION = 'v.1.45';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -3767,13 +3767,13 @@ const FACADE_PALETTES={
 const SECRET_CONFIGS={
   paris:    {plats:6,  waterSpd:0.50, valves:0, bounce:false, stepDy:1.08, platW:2.65,platCol:0xb8844c, wallCol:0x382d28, theme:'bistro',  mechs:{2:'slide'}},
   italy:    {plats:7,  waterSpd:0.55, valves:0, bounce:false, stepDy:1.12, platW:2.52,platCol:0x8c5532, wallCol:0x3d2a24, theme:'barrel',  mechs:{2:'slide',3:'bounce'}},
-  japan:    {plats:7,  waterSpd:0.60, valves:1, bounce:false, stepDy:1.15, platW:2.38,platCol:0xa8925d, wallCol:0x2a2433, theme:'bamboo',  mechs:{1:'crumble',2:'tilt',3:'slide',4:'bounce'}},
-  australia:{plats:8,  waterSpd:0.63, valves:1, bounce:false, stepDy:1.18, platW:2.28,platCol:0xb87344, wallCol:0x21323b, theme:'pipe',    mechs:{1:'crumble',2:'slide',3:'tilt',4:'bounce',5:'slide'}},
-  russia:   {plats:8,  waterSpd:0.67, valves:1, bounce:false, stepDy:1.20, platW:2.18,platCol:0x8ba3b8, wallCol:0x242c3d, theme:'frost',   mechs:{1:'crumble',2:'slide',3:'bounce',4:'crumble',5:'tilt',6:'slide'}},
+  japan:    {plats:7,  waterSpd:0.60, valves:0, bounce:false, stepDy:1.15, platW:2.38,platCol:0xa8925d, wallCol:0x2a2433, theme:'bamboo',  mechs:{1:'crumble',2:'tilt',3:'slide',4:'bounce'}},
+  australia:{plats:8,  waterSpd:0.63, valves:0, bounce:false, stepDy:1.18, platW:2.28,platCol:0xb87344, wallCol:0x21323b, theme:'pipe',    mechs:{1:'crumble',2:'slide',3:'tilt',4:'bounce',5:'slide'}},
+  russia:   {plats:8,  waterSpd:0.67, valves:0, bounce:false, stepDy:1.20, platW:2.18,platCol:0x8ba3b8, wallCol:0x242c3d, theme:'frost',   mechs:{1:'crumble',2:'slide',3:'bounce',4:'crumble',5:'tilt',6:'slide'}},
   germany:  {plats:8,  waterSpd:0.70, valves:0, bounce:false, stepDy:1.22, platW:2.10,platCol:0x7d5a3b, wallCol:0x302925, theme:'barrel',  mechs:{1:'crumble',2:'slide',3:'bounce',4:'tilt',5:'crumble',6:'slide'}},
-  venice:   {plats:9,  waterSpd:0.73, valves:1, bounce:false, stepDy:1.24, platW:2.02,platCol:0x6b8c8e, wallCol:0x1f3033, theme:'cistern', mechs:{1:'crumble',2:'slide',3:'tilt',4:'bounce',5:'crumble',6:'slide',7:'tilt'}},
+  venice:   {plats:9,  waterSpd:0.73, valves:0, bounce:false, stepDy:1.24, platW:2.02,platCol:0x6b8c8e, wallCol:0x1f3033, theme:'cistern', mechs:{1:'crumble',2:'slide',3:'tilt',4:'bounce',5:'crumble',6:'slide',7:'tilt'}},
   kyoto:    {plats:9,  waterSpd:0.76, valves:0, bounce:false, stepDy:1.26, platW:1.94,platCol:0x9eb35b, wallCol:0x282d24, theme:'bamboo',  mechs:{1:'crumble',2:'bounce',3:'slide',4:'tilt',5:'bounce',6:'slide',7:'crumble'}},
-  amsterdam:{plats:10, waterSpd:0.80, valves:2, bounce:false, stepDy:1.28, platW:1.88,platCol:0x8c6244, wallCol:0x222938, theme:'pump',    mechs:{1:'crumble',2:'slide',3:'bounce',4:'crumble',5:'tilt',6:'slide',7:'crumble',8:'tilt'}},
+  amsterdam:{plats:10, waterSpd:0.80, valves:0, bounce:false, stepDy:1.28, platW:1.88,platCol:0x8c6244, wallCol:0x222938, theme:'pump',    mechs:{1:'crumble',2:'slide',3:'bounce',4:'crumble',5:'tilt',6:'slide',7:'crumble',8:'tilt'}},
   alpine:   {plats:12, waterSpd:0.84, valves:0, bounce:false, stepDy:1.32, platW:1.80,platCol:0xd9cbb8, wallCol:0x293242, theme:'cistern', mechs:{1:'crumble',2:'slide',3:'bounce',4:'tilt',5:'crumble',6:'slide',7:'bounce',8:'tilt',9:'slide',10:'crumble'}}
 };
 const WARDROBE_SLOTS=['hat','clothes','backpack','mouse'];
@@ -10395,6 +10395,10 @@ class WorldTourUltimateFinal{
     this.hiddenUnder=false;this.hiddenAtPipe=false;this._activeHideSpot=null;
     this._exitHideLockT=0;this._hideGraceT=0;this._pipeCut=null;this._tunnelCrawl=null;
     this._camPopBlendT=0;this._secretCd=0;this._secretPipeUsed=false;
+    // V145: ALWAYS restore main level solids/bg/fog before clearing inSecretRoom so Home/Restart from basement never leaves secretSolids active!
+    if(this._savedMainSolids){this.solids=this._savedMainSolids;this._savedMainSolids=null;}
+    if(this._savedMainBg!==undefined){if(this.scene)this.scene.background=this._savedMainBg;this._savedMainBg=undefined;}
+    if(this._savedMainFog!==undefined){if(this.scene)this.scene.fog=this._savedMainFog;this._savedMainFog=undefined;}
     this.inSecretRoom=false;this._wardrobePreviewOpen=false;
     if(this.wardrobeStageG)this.wardrobeStageG.visible=false;
     if(this._secretGroup)this._secretGroup.visible=false;
@@ -10417,7 +10421,7 @@ class WorldTourUltimateFinal{
     this.lvIdx=idx;const L=LEVELS[idx];this.audio.country=L.music;this._syncMinimapSize();
     this._clearAllHideAndPipeState();
     this._disposeGroup(this.worldG);this._playerShadow=null;this._chefShadow=null;this.rugPatternId=null;
-    this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
+    this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;this._savedMainSolids=null;this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
     this.zones=[];this.activeZoneIdx=0;this.hideSpots=[];this.shiftColls=[];this.diners=[];this.waiters=[];this.lineCooks=[];this.frontMats=[];this.midMats=[];this.cellarCutMats=[];this.hangingLights=[];this.candles=[];this.logs=[];this.waterZones=[];this.winMats=[];this.beamMats=[];this.frogs=[];this.fish=[];this.wildlife=[];this.ambientPts=[];this.swingers=[];
 
     // Painted gradient sky dome + matching distance fog
@@ -12320,7 +12324,7 @@ class WorldTourUltimateFinal{
   resetRun(){
     if(this.audio&&this.audio.clearMuffle)this.audio.clearMuffle();
     const L=LEVELS[this.lvIdx];
-    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.hasKey1=false;this.hasKey2=false;this.keysGot=0;this.keysTotal=(LEVELS[this.lvIdx]&&LEVELS[this.lvIdx].keyPos2)?2:1;if(this.keyM2)this.keyM2.visible=true;if(this.keyBeacon2)this.keyBeacon2.visible=true;if(this._resetCrumblePlats)this._resetCrumblePlats();this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this.inShadow=false;this.deepHidden=false;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._lastObjTxt='';this._lastObjLv=-1;this._objFadeAt=0;if(this._objFadeTimer){clearTimeout(this._objFadeTimer);this._objFadeTimer=null;}this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;if(this.inSecretRoom)this._restoreMainStage();this._clearAllHideAndPipeState();const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb){_sb.classList.remove('show');_sb.classList.remove('water-active');}const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
+    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.hasKey1=false;this.hasKey2=false;this.keysGot=0;this.keysTotal=(LEVELS[this.lvIdx]&&LEVELS[this.lvIdx].keyPos2)?2:1;if(this.keyM2)this.keyM2.visible=true;if(this.keyBeacon2)this.keyBeacon2.visible=true;if(this._resetCrumblePlats)this._resetCrumblePlats();this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this.inShadow=false;this.deepHidden=false;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._lastObjTxt='';this._lastObjLv=-1;this._objFadeAt=0;if(this._objFadeTimer){clearTimeout(this._objFadeTimer);this._objFadeTimer=null;}this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;if(this.inSecretRoom||this._savedMainSolids)this._restoreMainStage();this._clearAllHideAndPipeState();const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb){_sb.classList.remove('show');_sb.classList.remove('water-active');}const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
     this.player.pos.set(...L.spawn);this.player.vel.set(0,0,0);this.player.yaw=Math.PI;this.player.grounded=true;this.player.hits=3;this.player.inv=0;this.player.invulnT=0;this.player._lastWaterHitAt=-9;this.player.dashCd=0;this.player.dashT=0;this.player.sq=1;
     this.mouseV.root.position.copy(this.player.pos);this.mouseV.carryCheese.visible=false;this._resetPlayerVisibility();
     this.chef.pos.set(L.layout==='piazza'?4:5.5,0,L.layout==='piazza'?-14:-15.5);this.chef.hitCd=0;this.chef.avoidT=0;this.chef.atkPhase='idle';this.chef.atkT=0;this.chef.outdoorChase=false;if(this.chefV?.headG?.userData?.setMood)this.chefV.headG.userData.setMood('calm');
@@ -13267,26 +13271,8 @@ class WorldTourUltimateFinal{
     const foamMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false});
     const foam=new THREE.Mesh(new THREE.PlaneGeometry(17.0,14.0),foamMat);foam.rotation.x=-Math.PI/2;foam.position.set(0,0.52,0);wMesh.add(foam);
     this.secretWater={mesh:wMesh,tex:_secTex.water,y:-0.35,active:false,spd:cfg.waterSpd,chaseSpd:cfg.waterSpd,surgeSpd:cfg.waterSpd*0.52,mode:'off',maxY:cfg.plats*cfg.stepDy+2.5};
-    // V139: Bold, unobstructed foreground Brass Pressure Valves (zero platform overlap on ALL 10 levels!)
+    // V145: Valves removed on ALL 10 levels — Diamond is grab-able immediately; Platform 0 Pressure Plate is the sole rising-water trigger!
     this.secretValves=[];
-    const _vPostM=new THREE.MeshStandardMaterial({color:0x343a40,metalness:.78,roughness:.36});
-    for(let vi=0;vi<cfg.valves;vi++){
-      const vx=vi===0?-6.1:6.1,vz=4.5;
-      const vg=new THREE.Group();vg.position.set(vx,0.0,vz);rg.add(vg);
-      // Sturdy iron floor flange + vertical mounting stand so silhouette reads unmistakably
-      addP(vg,new THREE.Mesh(new THREE.CylinderGeometry(0.54,0.62,0.14,14),_vPostM),0,0.07,0);
-      addP(vg,new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.18,1.02,10),_vPostM),0,0.56,0);
-      const wMat=new THREE.MeshStandardMaterial({color:0xffd43b,emissive:0xf59f00,emissiveIntensity:0.55,metalness:.82,roughness:.22});
-      const wheelG=new THREE.Group();wheelG.position.set(0,1.05,0);vg.add(wheelG);
-      const rim=new THREE.Mesh(new THREE.TorusGeometry(0.52,0.10,10,16),wMat);wheelG.add(rim);
-      addP(wheelG,new THREE.Mesh(new THREE.BoxGeometry(1.00,0.10,0.09),wMat),0,0,0);
-      addP(wheelG,new THREE.Mesh(new THREE.BoxGeometry(0.10,1.00,0.09),wMat),0,0,0);
-      addP(wheelG,new THREE.Mesh(new THREE.SphereGeometry(0.14,10,8),_vPostM),0,0,0);
-      // Pulsing high-contrast floor ring beacon (colorblind-friendly motion + shape cue!)
-      const bRing=new THREE.Mesh(new THREE.TorusGeometry(0.86,0.07,8,20),new THREE.MeshBasicMaterial({color:0xffd43b,transparent:true,opacity:0.85}));
-      bRing.rotation.x=Math.PI/2;bRing.position.set(0,0.06,0);vg.add(bRing);
-      this.secretValves.push({x:rx+vx,y:0.75,z:rz+vz,r:1.55,done:false,wheel:wheelG,mat:wMat,beacon:bRing});
-    }
     // Bottom Cosmetic Relic Pedestal (at far side of basement floor -> triggers RISING WATER!)
     this.secretPedestal={x:rx,y:0,z:rz-4.0,got:false};
     const pedG=new THREE.Group();pedG.position.set(0,0,-4.0);rg.add(pedG);
@@ -13631,7 +13617,7 @@ class WorldTourUltimateFinal{
     const pp=document.getElementById('pipe-prompt');if(pp)pp.classList.remove('show');
     const sb=document.getElementById('secret-badge');if(sb)sb.classList.add('show');
     const bt=document.getElementById('secret-badge-txt');
-    if(bt)bt.textContent=(this.secretCfg&&this.secretCfg.valves>0)?`💎 BASEMENT — Hit ${this.secretCfg.valves} Valve(s), Grab Diamond & Climb!`:'💎 BASEMENT — Grab Diamond & Step on Plate!';
+    if(bt)bt.textContent='💎 BASEMENT — Grab the Diamond!';
   }
   _hideBonusBeams(dispose=false){
     const _kill=(o)=>{
@@ -14803,35 +14789,11 @@ class WorldTourUltimateFinal{
     const _wa=this._el('water-alert');
     if(this.inSecretRoom&&this.player){
       this._updSecretPlatforms(dt);
-      // Brass pressure valves mini-puzzle
-      let valvesLeft=0;
-      if(this.secretValves)this.secretValves.forEach(v=>{
-        if(!v.done){
-          valvesLeft++;
-          if(v.wheel)v.wheel.rotation.z+=dt*2.4;
-          if(v.beacon){const _bs=1.0+Math.sin(this.gt*5.2)*0.12;v.beacon.scale.set(_bs,_bs,1);}
-          if(Math.hypot(this.player.pos.x-v.x,this.player.pos.z-v.z)<v.r&&Math.abs(this.player.pos.y-v.y)<1.8){
-            v.done=true;
-            if(v.mat){v.mat.color.setHex(0x20c997);v.mat.emissive.setHex(0x0ca678);v.mat.emissiveIntensity=0.45;}
-            else if(v.wheel&&v.wheel.material)v.wheel.material.color.setHex(0x20c997);
-            if(v.beacon)v.beacon.visible=false;
-            if(this.audio&&this.audio.key)this.audio.key();
-            // V144: Turning the FIRST valve immediately bursts a warning leak — real risk/reward!
-            if(this.secretWater&&!this.secretWater.active){
-              this.secretWater.active=true;this.secretWater.mode='surge';this.secretWater.y=-0.25;
-              this.secretWater.spd=this.secretWater.surgeSpd||(this.secretWater.chaseSpd*0.52);
-              const _sbw=this._el('secret-badge');if(_sbw)_sbw.classList.add('water-active');
-              const _bt=this._el('secret-badge-txt');if(_bt)_bt.textContent='⚠️ Pipe burst! Grab Diamond & step on Plate!';
-              if(this._showToast)this._showToast('⚠️ Valve burst — water rising! Grab the Diamond!');
-            }else if(this._showToast){this._showToast('Valve cranked! Grab the Diamond!');}
-          }
-        }
-      });
-      // Bottom Cosmetic Relic Pedestal -> unlocks outfit (water stays calm until Valve or Platform 0 Pressure Plate!)
+      // V145: Diamond is grab-able immediately on the calm dry floor (water starts ONLY on Platform 0 Pressure Plate!)
       if(this.secretPedestal&&!this.secretPedestal.got){
         const sp=this.secretPedestal;
         if(sp.gem){sp.gem.rotation.y+=dt*3.0;sp.gem.position.y=1.02+Math.sin(this.gt*3.8)*0.12;}
-        if(valvesLeft===0&&Math.hypot(this.player.pos.x-sp.x,this.player.pos.z-sp.z)<1.25&&Math.abs(this.player.pos.y-sp.y)<1.6){
+        if(Math.hypot(this.player.pos.x-sp.x,this.player.pos.z-sp.z)<1.25&&Math.abs(this.player.pos.y-sp.y)<1.6){
           sp.got=true;if(sp.gem)sp.gem.visible=false;this._hideBonusBeams(true);
           const res=this._unlockWardrobeItem(LEVELS[this.lvIdx].id);
           if(res.isNew)this._justBonusPipeNew=true;
@@ -14881,9 +14843,9 @@ class WorldTourUltimateFinal{
         this.secretWater.y=Math.min(this.secretWater.maxY,this.secretWater.y+this.secretWater.spd*dt);
         this.secretWater.mesh.position.y=this.secretWater.y-0.5+Math.sin(this.gt*4.0)*0.04;
         if(_wa)_wa.classList.remove('show');
-        {const _sbw=this._el('secret-badge');if(_sbw)_sbw.classList.add('water-active');const _bt=this._el('secret-badge-txt');const _wMsg=this.secretWater.mode==='surge'?'⚠️ Pipe burst! Grab Diamond & step on Plate!':'💧 Water rising! Climb to the green exit pipe';if(_bt&&_bt.textContent!==_wMsg)_bt.textContent=_wMsg;}
+        {const _sbw=this._el('secret-badge');if(_sbw)_sbw.classList.add('water-active');const _bt=this._el('secret-badge-txt');const _wMsg='💧 Water rising! Climb to the green exit pipe';if(_bt&&_bt.textContent!==_wMsg)_bt.textContent=_wMsg;}
         if(this.secretWater.y>this.player.pos.y+0.55){
-          this.secretWater.y=-0.35;this.secretWater.mesh.position.y=-0.85;if(this._resetSecretPlatforms)this._resetSecretPlatforms();
+          this.secretWater.active=false;this.secretWater.mode='off';this.secretWater.y=-0.35;this.secretWater.mesh.position.y=-0.85;if(this._resetSecretPlatforms)this._resetSecretPlatforms();
           this.player.pos.set(160,0.35,4.5);this.player.vel.set(0,0,0);
           if(this.audio&&this.audio.bounce)this.audio.bounce();
           if(this._showToast)this._showToast('SPLASH! Too slow — drain & retry the climb!');
