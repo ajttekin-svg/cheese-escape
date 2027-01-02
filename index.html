@@ -3385,6 +3385,7 @@
   }
 
 #version-badge{
+  display:none;
   position:fixed;
   right:calc(14px + env(safe-area-inset-right,0px));
   bottom:calc(10px + env(safe-area-inset-bottom,0px));
@@ -3398,6 +3399,77 @@
   text-shadow:0 1px 2px rgba(0,0,0,0.82);
   letter-spacing:0.4px;
 }
+body.in-menu:not(.in-secret):not(.in-cinematic):not(.in-win):not(.in-story) #version-badge{
+  display:block;
+}
+
+
+  /* === V154: WIN CARD TIERED MEDALS, SINGLE CHALLENGE ROW & RULES DRAWER === */
+  #win-medal-tier{
+    font:800 11.5px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    letter-spacing:0.6px;
+    text-transform:uppercase;
+    color:#7a4b00;
+    background:rgba(255,212,59,0.22);
+    border:1px solid rgba(217,138,0,0.42);
+    border-radius:999px;
+    padding:2px 10px;
+    display:inline-block;
+    margin:2px auto 0;
+  }
+  #win-medal-tier.tier-gold{background:rgba(255,212,59,0.34);border-color:#d98a00;color:#5c3500;}
+  #win-medal-tier.tier-silver{background:rgba(206,212,218,0.42);border-color:#6c757d;color:#2b303a;}
+  #win-medal-tier.tier-bronze{background:rgba(217,145,91,0.28);border-color:#a05a2c;color:#5c2f10;}
+  #win-stars-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:5px!important;
+    margin:4px 0 2px!important;
+  }
+  #win-stars-row .star-chip{
+    font-size:11px!important;
+    padding:3px 9px!important;
+    border-radius:999px!important;
+    white-space:nowrap;
+  }
+  #win-replay-medals{display:none!important;}
+  .win-rules-drawer{
+    width:100%;
+    margin-top:4px;
+    border:1px solid rgba(80,55,20,0.22);
+    border-radius:10px;
+    background:rgba(255,248,230,0.85);
+    font:500 11px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:#3a2810;
+    text-align:left;
+  }
+  .win-rules-drawer summary{
+    cursor:pointer;
+    padding:5px 10px;
+    font-weight:700;
+    font-size:11px;
+    color:#5c3d00;
+    list-style-position:inside;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .win-rules-scroll{
+    max-height:92px;
+    overflow-y:auto;
+    padding:2px 10px 8px;
+    display:grid;
+    gap:3px;
+  }
+  .win-rules-scroll .wr-item{
+    display:flex;
+    gap:6px;
+    align-items:baseline;
+    font-size:10.5px;
+    line-height:1.3;
+  }
+  .win-rules-scroll .wr-item b{color:#3a2200;white-space:nowrap;}
+  #win-screen .modal-card{overflow-y:auto!important;max-height:94dvh!important;}
 
   /* === V147: EDGE-TO-EDGE FULL-BLEED 5-PANEL CARTOON STORYBOARD === */
   #story-overlay{
@@ -4097,6 +4169,7 @@
   <div id="win-screen" class="modal hidden">
     <div class="modal-card">
       <div style="font-size:48px;line-height:1" id="win-medal">🥇</div>
+      <div id="win-medal-tier" class="tier-bronze">Bronze Medal</div>
       <h2 id="win-title">ESCAPED!</h2>
       <p id="win-sub" style="display:none"></p>
       <div class="win-unlock-badge" id="win-unlock-badge">🔓 Next Stop Unlocked!</div>
@@ -4109,7 +4182,7 @@
           <p class="wtc-lead">You outsmarted every chef across all 10 stops! Ready for more? Here's what's next:</p>
           <ul>
             <li><span>🎩</span><span><b>Unlock Every Costume:</b> Visit the Wardrobe to mix hats, outfits, backpacks &amp; mouse skins.</span></li>
-            <li><span>🥐</span><span><b>100% Collectibles:</b> Grab every croissant, pizza &amp; star for fanfares and extra-life buffs.</span></li>
+            <li><span>🥐</span><span><b>100% Collectibles:</b> Grab every croissant, pizza &amp; truffle for fanfares and extra-life buffs.</span></li>
             <li><span>👻</span><span><b>Master Every Medal:</b> Chase <b>Ghost Stealth</b>, <b>No Hits</b>, and <b>Gold Time</b> on all 10 stops.</span></li>
             <li><span>💧</span><span><b>Conquer Bonus Basements:</b> Find every secret pipe and outrun the rising water climb.</span></li>
             <li><span>🌅</span><span><b>Beat Your Best Shift:</b> Replay any stop across shifts to climb your personal high score!</span></li>
@@ -4128,6 +4201,10 @@
         <button class="btn-sec" id="btn-win-retry">REPLAY</button>
         <button class="btn-pri" id="btn-win-next">NEXT LEVEL</button>
       </div>
+      <details class="win-rules-drawer" id="win-rules-drawer">
+        <summary>Medal &amp; Award Rules</summary>
+        <div class="win-rules-scroll" id="win-rules-body"></div>
+      </details>
     </div>
   </div>
 
@@ -4174,7 +4251,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.53';
+const GAME_VERSION = 'v.1.54';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -4576,7 +4653,7 @@ const LEVELS=[
     keyPos:[14.8,4.95,-22.2],keyPos2:[-14.6,3.70,-12.0],vaultType:'stonevault',vaultPos:[-14.0,0,-17.5],cheesePos:[-14.0,0.64,-20.2],
     escapeWin:[0,3.6,-27.0],sewerPos:[0,0,-36.5],
     showcase:{center:[0,3.5,-2],rad:41,height:19,look:[0,1.8,-10],baseAng:-0.38},
-    goldT:116,silverT:180,
+    goldT:125,silverT:185,
     headChef:{skin:0xf3c39a,scarf:0xc92a2a,hair:0x5e4a3c,beard:'handlebar',glasses:true,sx:1.14,sy:1.0,trim:0xc92a2a},
     lineCooks:[
       {skin:0xf7d0ad,scarf:0x1e5c8e,hair:0x7a542e,beard:'walrus',glasses:false,x:-7.2,z:-12.8,ry:0.6,sx:.92,sy:.92,trim:0x1e5c8e},
@@ -11083,13 +11160,14 @@ class WorldTourUltimateFinal{
     _clr('pipe-fade',['show']);
     _clr('secret-badge',['show','water-active']);
     _clr('water-alert',['show']);
-    document.body.classList.remove('in-secret','in-wardrobe','in-cinematic');
+    this._secretPedestalSolid=null;
+    document.body.classList.remove('in-secret','in-wardrobe','in-cinematic','in-win','in-story');
   }
   loadLevel(idx){
     this.lvIdx=idx;const L=LEVELS[idx];this.audio.country=L.music;this._syncMinimapSize();
     this._clearAllHideAndPipeState();
     this._disposeGroup(this.worldG);this._playerShadow=null;this._chefShadow=null;this.rugPatternId=null;
-    this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;this._savedMainSolids=null;this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
+    this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;this._savedMainSolids=null;this._secretPedestalSolid=null;this._secretSolids=[];this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
     this.zones=[];this.activeZoneIdx=0;this.hideSpots=[];this.shiftColls=[];this.diners=[];this.waiters=[];this.lineCooks=[];this.frontMats=[];this.midMats=[];this.cellarCutMats=[];this.hangingLights=[];this.candles=[];this.logs=[];this.waterZones=[];this.winMats=[];this.beamMats=[];this.frogs=[];this.fish=[];this.wildlife=[];this.ambientPts=[];this.swingers=[];
 
     // Painted gradient sky dome + matching distance fog
@@ -12905,25 +12983,35 @@ class WorldTourUltimateFinal{
   }
   _finishWin(){
     if(this.state==='win')return;
-    this.state='win';document.body.classList.add('in-menu');this.audio.mode='victory';if(this.audio.clearMuffle)this.audio.clearMuffle();this.audio.win();this._vibrate([30,40,30,40,60]);
+    this.state='win';document.body.classList.add('in-menu','in-win');this.audio.mode='victory';if(this.audio.clearMuffle)this.audio.clearMuffle();this.audio.win();this._vibrate([30,40,30,40,60]);
     const cb=document.getElementById('cinematic-badge');if(cb)cb.classList.remove('show');
     this.pt.confetti(this.sewerPos.clone().add(new THREE.Vector3(0,1.2,0)),55);
-    const med=this._getMedal(this.elapsed);this._saveBest(this.elapsed,med);
     const L=LEVELS[this.lvIdx];
-    const starTime=this.elapsed<=(L.goldT||65);
+    const [_wcM0,_wcM1]=this._cnt('crumb'),[_wmM0,_wmM1]=this._cnt('mini'),[_wsM0,_wsM1]=this._cnt('star');
+    const _totColl=_wcM1+_wmM1+_wsM1,_gotColl=_wcM0+_wmM0+_wsM0;
+    const _collPct=_totColl>0?(_gotColl/_totColl):1;
+    const med=_collPct>=1?'🥇':(_collPct>=0.75?'🥈':'🥉');
+    const _medLabel=_collPct>=1?'Gold Medal · 100% Collected':(_collPct>=0.75?`Silver Medal · ${Math.round(_collPct*100)}% Collected`:`Bronze Medal · ${Math.round(_collPct*100)}% Collected`);
+    const _medCls=_collPct>=1?'tier-gold':(_collPct>=0.75?'tier-silver':'tier-bronze');
+    this._saveBest(this.elapsed,med);
+    const starTime=this.elapsed<=(L.goldT||76);
     const starNoHit=(this.hitsTaken||0)===0;
     const starGhost=!this.spottedPreCheese;
     if(starGhost)stSet('wt4Ghost_'+L.id,'1');
     const starCnt=(starTime?1:0)+(starNoHit?1:0)+(starGhost?1:0);
     stSet('wt4Stars_'+L.id,String(Math.max(starCnt,parseInt(stGet('wt4Stars_'+L.id)||'0',10))));
-    const wsr=document.getElementById('win-stars-row');
-    if(wsr)wsr.innerHTML=`<span class="star-chip ${starTime?'on':''}">⏱ Time</span><span class="star-chip ${starNoHit?'on':''}">❤️ No Hits</span><span class="star-chip ${starGhost?'on':''}">👻 Ghost Stealth</span>`;
     const _diaGot=Boolean(this._gotDiamondThisRun||stGet('wt4Diamond_'+L.id)==='1');
-    const _wrm=document.getElementById('win-replay-medals');
     const _wiWin=(typeof WARDROBE_ITEMS!=='undefined')?WARDROBE_ITEMS.find(w=>w.id===L.id):null;
     const _wiLabel=_wiWin?_wiWin.name:'Costume Unlocked';
     const _wiIco=_wiWin?(_wiWin.ico||'🎁'):'🎁';
-    if(_wrm)_wrm.innerHTML=`<span class="wm-medal-pill earned"><span class="wm-mk">🏁</span>Level Clear ✓</span><span class="wm-medal-pill ${starNoHit?'earned':''}"><span class="wm-mk">🛡️</span>Zero Hits ${starNoHit?'✓':'○'}</span><span class="wm-medal-pill ${_diaGot?'earned':''}"><span class="wm-mk">${_wiIco}</span>${_wiLabel} ${_diaGot?'✓':'○'}</span>`;
+    const _mtEl=document.getElementById('win-medal-tier');
+    if(_mtEl){_mtEl.textContent=_medLabel;_mtEl.className=_medCls;}
+    const wsr=document.getElementById('win-stars-row');
+    if(wsr)wsr.innerHTML=`<span class="star-chip ${starTime?'on':''}" title="Clear in ${L.goldT||76}s or less">⚡ Speed Run ${starTime?'✓':'≤'+(L.goldT||76)+'s'}</span><span class="star-chip ${starNoHit?'on':''}" title="Zero damage or water hits">🛡️ No Hits ${starNoHit?'✓':'○'}</span><span class="star-chip ${starGhost?'on':''}" title="Never spotted by Head Chef before cheese">👻 Ghost Stealth ${starGhost?'✓':'○'}</span><span class="star-chip ${_diaGot?'on':''}" title="Bonus basement outfit">${_wiIco} ${_wiLabel} ${_diaGot?'✓':'○'}</span>`;
+    const _wrm=document.getElementById('win-replay-medals');
+    if(_wrm)_wrm.innerHTML='';
+    const _wrb=document.getElementById('win-rules-body');
+    if(_wrb)_wrb.innerHTML=`<div class="wr-item"><span>🥉</span><span><b>Bronze:</b> Escape the level (you got ${_gotColl}/${_totColl}).</span></div><div class="wr-item"><span>🥈</span><span><b>Silver:</b> Escape with ≥75% collectibles (croissants, pizza &amp; truffles).</span></div><div class="wr-item"><span>🥇</span><span><b>Gold:</b> Escape with 100% collectibles (${_totColl}/${_totColl}).</span></div><div class="wr-item"><span>⚡</span><span><b>Speed Run:</b> Clear this stop in <b>≤ ${L.goldT||76}s</b>.</span></div><div class="wr-item"><span>🛡️</span><span><b>No Hits:</b> Finish with zero damage or rising-water hits.</span></div><div class="wr-item"><span>👻</span><span><b>Ghost Stealth:</b> Never spotted by the Head Chef before grabbing the cheese.</span></div><div class="wr-item"><span>${_wiIco}</span><span><b>${_wiLabel}:</b> Grab the outfit pedestal inside the bonus basement pipe.</span></div>`;
     const ws=document.getElementById('win-sub');if(ws){ws.textContent='';ws.style.display='none';}
     const ub=document.getElementById('win-unlock-badge');if(ub){ub.classList.toggle('show',!!this._justUnlockedNew);if(this._justUnlockedNew&&this.audio.unlockLevel)this.audio.unlockLevel();}
     const _spdBonus=Math.max(0,Math.round(((L.goldT||65)-this.elapsed)*20));
@@ -13992,8 +14080,10 @@ class WorldTourUltimateFinal{
     this.secretWater={mesh:wMesh,tex:_secTex.water,y:-0.35,active:false,spd:cfg.waterSpd,chaseSpd:cfg.waterSpd,surgeSpd:cfg.waterSpd*0.52,mode:'off',maxY:cfg.plats*cfg.stepDy+2.5};
     // V145: Valves removed on ALL 10 levels — Diamond is grab-able immediately; Platform 0 Pressure Plate is the sole rising-water trigger!
     this.secretValves=[];
-    // Bottom Costume Unlock Pedestal (at far side of basement floor; pickup floats cleanly ABOVE top y=0.58!)
+    // Bottom Costume Unlock Pedestal (SOLID box matching y=0..0.58 base so mouse cannot walk inside and can jump on top!)
     this.secretPedestal={x:rx,y:0,z:rz-4.0,got:false,topY:0.58,baseY:1.48,bobAmp:0.10};
+    this._secretPedestalSolid={x:rx,z:rz-4.0,w:1.24,d:1.24,y0:0.0,y1:0.58,isTableTop:true,prop:'secretPedestal'};
+    this._secretSolids.push(this._secretPedestalSolid);
     const pedG=new THREE.Group();pedG.position.set(0,0,-4.0);rg.add(pedG);
     addP(pedG,new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.62,0.58,14),new THREE.MeshStandardMaterial({color:0xf8f9fa,roughness:.35})),0,0.29,0);
     addP(pedG,new THREE.Mesh(new THREE.TorusGeometry(0.54,0.045,8,20),new THREE.MeshStandardMaterial({color:0xffd43b,metalness:.82,roughness:.24})),0,0.57,0).rotation.x=Math.PI/2;
@@ -15940,10 +16030,17 @@ class WorldTourUltimateFinal{
         c._scoutBaseYaw=Math.atan2(tx-c.pos.x,tz-c.pos.z);
       }
       c._scoutWait+=dt;
-      const scanYaw=(c._scoutBaseYaw||0)+Math.sin(c._scoutWait*2.2)*0.48;
-      if(root)root.rotation.y=this._dampYaw(root.rotation.y,scanYaw,3.6,dt);
+      // V154: Fair Ghost Stealth window — after 1.0s scanning objectives, Head Chef turns away to tend kitchen/stove for 1.6s!
+      let scanYaw;
+      if(c._scoutWait<1.00){
+        scanYaw=(c._scoutBaseYaw||0)+Math.sin(c._scoutWait*2.4)*0.46;
+      }else{
+        scanYaw=Math.PI+Math.sin((c._scoutWait-1.00)*1.6)*0.22;
+        if(rArm)rArm.rotation.x=-0.55+Math.sin(this.gt*7.5)*0.22;
+      }
+      if(root)root.rotation.y=this._dampYaw(root.rotation.y,scanYaw,3.8,dt);
       c.yaw=root?root.rotation.y:scanYaw;
-      if(c._scoutWait>=1.85){
+      if(c._scoutWait>=2.60){
         c._scoutWait=0;
         c.wpIdx=((c.wpIdx||0)+1)%wps.length;
       }
