@@ -3952,8 +3952,8 @@
       <div class="story-foot">
         <div class="story-dots" id="story-dots"></div>
         <div class="story-caption">
-          <div class="story-panel-title" id="story-title">1 / 5 · Busted!</div>
-          <div class="story-panel-text" id="story-text">Just one tiny nibble... okay, maybe the whole slice.</div>
+          <div class="story-panel-title" id="story-title">1 / 5 · Uh Oh!</div>
+          <div class="story-panel-text" id="story-text">Nibble, nibble... oh no, caught in the act!</div>
         </div>
         <div class="story-nav">
           <button class="story-btn sec" id="btn-story-prev">&lt; BACK</button>
@@ -4174,7 +4174,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.51';
+const GAME_VERSION = 'v.1.52';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -4792,11 +4792,11 @@ const STORY_ART_OVERRIDES = {
 
 const STORY_DECKS = {
   paris:     { badge: '🇫🇷 PARIS, FRANCE · LE PETIT BISTRO',     sky: ['#233e70','#5b93d6','#ffe3b5'], accent: '#c92a38', wall: '#f6ead5', chefCol: '#2e6f40', panels: [
-    {title:'1 / 5 · Busted!', text:'Just one tiny nibble... okay, maybe the whole slice.'},
-    {title:'2 / 5 · Full Belly, Fast Feet!', text:'Zero regrets. 100% running for my life!'},
-    {title:'3 / 5 · Secret Door!', text:'Locked out? No problem. VIP mouse entrance.'},
-    {title:'4 / 5 · Seriously, Chef?', text:'Locked the cheese under glass? Time to hunt that key!'},
-    {title:'5 / 5 · Catch Me If You Can!', text:'Got the cheese, left a crumb. Dinner is served!'}
+    {title:'1 / 5 · Uh Oh!', text:'Nibble, nibble... oh no, caught in the act!'},
+    {title:'2 / 5 · Run!', text:'Run, run, run! That cheese was way too good.'},
+    {title:'3 / 5 · Sneaky Plan', text:'Round two! Secret door, no getting caught this time.'},
+    {title:'4 / 5 · Locked Up!', text:"Oh no, they locked the cheese! Where's the key?"},
+    {title:'5 / 5 · Escape!', text:'Got it! Gotta run as fast as I can!'}
   ]},
   italy:     { badge: '🇮🇹 ROME, ITALY · NONNA\'S TRATTORIA', sky: ['#1f5ca8','#59b6ec','#ffe4ad'], accent: '#2a8f46', wall: '#f3bc88', chefCol: '#2a8f46', panels: [{},{},{},{}] },
   japan:     { badge: '🇯🇵 TOKYO, JAPAN · SAKURA IZAKAYA',     sky: ['#4c3b75','#e893b4','#ffe4d1'], accent: '#b5173d', wall: '#f7ede0', chefCol: '#b5173d', panels: [{},{},{},{}] },
