@@ -3931,6 +3931,14 @@ body.in-menu:not(.in-secret):not(.in-cinematic):not(.in-win):not(.in-story) #ver
       font-size:10px!important;
     }
   }
+
+  /* === V156 LEVEL SELECTOR HIGHEST MEDAL + SPEED RUN BADGES (COLORBLIND-SAFE) === */
+  .v81-grid-5x2 .lv-card .med{display:flex!important;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap;line-height:1!important;margin-top:2px!important;}
+  .lv-med-pill,.lv-spd-pill{display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;padding:1px 4px;border-radius:999px;border:1.5px solid #1b1512;letter-spacing:.02em;line-height:1.1;white-space:nowrap;}
+  .lv-med-pill.tier-gold{background:linear-gradient(180deg,#ffe46b,#f0a500);color:#2b1800;}
+  .lv-med-pill.tier-silver{background:linear-gradient(180deg,#f1f5f9,#aeb8c4);color:#17202b;}
+  .lv-med-pill.tier-bronze{background:linear-gradient(180deg,#f0b37e,#b86930);color:#241102;}
+  .lv-spd-pill{background:linear-gradient(180deg,#38bdf8,#0284c7);color:#ffffff;border-color:#082f49;}
 </style>
 </head>
 <body class="in-menu">
@@ -4251,7 +4259,7 @@ body.in-menu:not(.in-secret):not(.in-cinematic):not(.in-win):not(.in-story) #ver
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.55';
+const GAME_VERSION = 'v.1.56';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -4349,7 +4357,11 @@ const SCAVENGER_WARDROBE_ITEMS=[
   {id:'amsterdam_scav', baseId:'amsterdam', slot:'mouse',    lv:'L9 Amsterdam', name:'Midnight Tuxedo',      ico:'🎩', furHex:0x2c3242, bellyHex:0xf8f9fa, bodyType:'slim', source:'scavenger'},
   {id:'alpine_scav',    baseId:'alpine',    slot:'hat',      lv:'L10 Alpine',   name:'Golden Cheese Crown',  ico:'👑', furHex:0x7f868e, source:'scavenger'}
 ];
-const ALL_WARDROBE_ITEMS=[...WARDROBE_ITEMS,...SCAVENGER_WARDROBE_ITEMS];
+const SPECIAL_WARDROBE_ITEMS=[
+  {id:'speed_comet_wings',   slot:'backpack', lv:'All 10 Speed Runs',      name:'Turbo Comet Wings',         ico:'⚡', furHex:0x7f868e, source:'special_speed'},
+  {id:'celestial_starlight', slot:'mouse',    lv:'100% + All Speed Runs',  name:'Celestial Starlight Mouse', ico:'🌟', furHex:0x22264a, bellyHex:0xfbe7a1, bodyType:'slim', source:'special_master'}
+];
+const ALL_WARDROBE_ITEMS=[...WARDROBE_ITEMS,...SCAVENGER_WARDROBE_ITEMS,...SPECIAL_WARDROBE_ITEMS];
 
 // === V91: 10 CROPPED PAINTED POSTCARD RESTAURANT THUMBNAILS (BASELINE JPEG, ZERO WEBP!) ===
 const RESTAURANT_THUMBS = {
@@ -4387,7 +4399,7 @@ const LEVELS=[
     escapeWin:[0,3.6,-28.0],
     sewerPos:[0,0,-37.5],
     showcase:{center:[0,3,-4],rad:38,height:19,look:[0,1.5,-11],baseAng:-0.52},
-    goldT:76,silverT:122,
+    goldT:25,silverT:122,
     headChef:{skin:0xf3c39a,scarf:0xd92638,hair:0x2f2118,beard:'handlebar',glasses:false,sx:1.12,sy:1.0,trim:0xc92a38},
     lineCooks:[
       {skin:0xe5ad82,scarf:0x1b4f8c,hair:0x5a3a22,gender:'f',hairStyle:'bun',beard:'none',glasses:true,x:-6.5,z:-14.0,ry:0.4,sx:.94,sy:.94,trim:0x1b4f8c},
@@ -4416,7 +4428,7 @@ const LEVELS=[
     escapeWin:[10.0,3.6,-25.5],
     sewerPos:[10.0,0,-35.5],
     showcase:{center:[2,2.5,-2],rad:44,height:21,look:[2,1.6,-8],baseAng:0.42},
-    goldT:84,silverT:132,
+    goldT:25,silverT:132,
     headChef:{skin:0xebb486,scarf:0x2a8f46,hair:0x2b1e16,gender:'f',hairStyle:'bun',beard:'none',glasses:true,sx:1.10,sy:1.0,trim:0x2a8f46},
     lineCooks:[
       {skin:0xf8cfa6,scarf:0xd62828,hair:0x6b3f21,gender:'f',hairStyle:'ponytail',beard:'none',glasses:false,x:-12.2,z:-12.0,ry:0.65,sx:.92,sy:.92,trim:0xd62828},
@@ -4447,7 +4459,7 @@ const LEVELS=[
     escapeWin:[0,3.6,-29.5],
     sewerPos:[0,0,-39.0],
     showcase:{center:[0,4,-4],rad:36,height:18,look:[0,2.2,-10],baseAng:-0.35},
-    goldT:88,silverT:138,
+    goldT:25,silverT:138,
     headChef:{skin:0xf2cfb0,scarf:0xb5173d,hair:0x1b1a1e,gender:'f',hairStyle:'bob',beard:'none',glasses:false,sx:1.08,sy:0.99,trim:0xb5173d},
     lineCooks:[
       {skin:0xf6d5b8,scarf:0x1d3557,hair:0x1d1b20,gender:'f',hairStyle:'bun',beard:'none',glasses:true,x:-8.0,z:-12.8,ry:0.45,sx:.89,sy:.90,trim:0x1d3557},
@@ -4478,7 +4490,7 @@ const LEVELS=[
     escapeWin:[0,3.6,-26.5],
     sewerPos:[0,0,-36.0],
     showcase:{center:[0,3.2,-3],rad:40,height:19,look:[0,1.6,-10],baseAng:0.25},
-    goldT:92,silverT:144,
+    goldT:25,silverT:144,
     headChef:{skin:0xefb98a,scarf:0x1b6ca8,hair:0x7a542e,beard:'walrus',glasses:false,sx:1.10,sy:1.0,trim:0x1b6ca8},
     lineCooks:[
       {skin:0xf3c39a,scarf:0x2a9d8f,hair:0x8c5c32,gender:'f',hairStyle:'ponytail',beard:'none',glasses:false,x:-9.5,z:-12.5,ry:0.55,sx:.92,sy:.92,trim:0x2a9d8f},
@@ -4510,7 +4522,7 @@ const LEVELS=[
     escapeWin:[0,3.6,-27.5],
     sewerPos:[0,0,-37.0],
     showcase:{center:[0,3.5,-4],rad:39,height:19,look:[0,1.8,-11],baseAng:-0.3},
-    goldT:94,silverT:148,
+    goldT:25,silverT:148,
     headChef:{skin:0xf3c8a4,scarf:0x9e1b28,hair:0x5e3422,gender:'f',hairStyle:'bun',beard:'none',glasses:true,sx:1.12,sy:1.0,trim:0xd9a12b},
     lineCooks:[
       {skin:0xf1caa6,scarf:0x1f4e78,hair:0x3d2c22,beard:'walrus',glasses:false,x:-8.8,z:-13.0,ry:0.5,sx:.92,sy:.92,trim:0x1f4e78},
@@ -4542,7 +4554,7 @@ const LEVELS=[
     escapeWin:[0,3.6,-27.5],
     sewerPos:[0,0,-37.0],
     showcase:{center:[0,3.5,-4],rad:40,height:19,look:[0,1.8,-11],baseAng:0.45},
-    goldT:98,silverT:152,
+    goldT:25,silverT:152,
     headChef:{skin:0xf3c39a,scarf:0x1e5c8e,hair:0x6b4f32,beard:'handlebar',glasses:false,sx:1.14,sy:1.0,trim:0x1e5c8e},
     lineCooks:[
       {skin:0xf7d0ad,scarf:0x2b6e3f,hair:0x9b6b3b,beard:'walrus',glasses:false,x:-7.2,z:-12.8,ry:0.6,sx:.94,sy:.92,trim:0x2b6e3f},
@@ -4569,7 +4581,7 @@ const LEVELS=[
     keyPos:[-14.8,2.35,13.5],vaultType:'pantry',vaultPos:[-14.0,0,-17.5],cheesePos:[-14.0,0.64,-20.2],
     escapeWin:[0,3.6,-27.0],sewerPos:[0,0,-36.5],
     showcase:{center:[0,3.5,-2],rad:41,height:19,look:[0,1.5,-10],baseAng:0.35},
-    goldT:102,silverT:158,
+    goldT:25,silverT:158,
     headChef:{skin:0xebb486,scarf:0xc93b3b,hair:0x2b1e16,beard:'walrus',glasses:false,sx:1.12,sy:1.0,trim:0xc93b3b},
     lineCooks:[
       {skin:0xf6cfa6,scarf:0x1b6ca8,hair:0x6b3f21,beard:'goatee',glasses:true,x:-7.2,z:-12.8,ry:0.6,sx:.92,sy:.92,trim:0x1b6ca8},
@@ -4597,7 +4609,7 @@ const LEVELS=[
     keyPos:[13.4,3.85,-5.0],vaultType:'shoji',vaultPos:[-14.0,0,-17.5],cheesePos:[-14.0,0.64,-20.2],
     escapeWin:[0,3.6,-27.0],sewerPos:[0,0,-36.5],
     showcase:{center:[0,3.6,-2],rad:41,height:19,look:[0,1.6,-10],baseAng:-0.3},
-    goldT:106,silverT:164,
+    goldT:25,silverT:164,
     headChef:{skin:0xf2cfb0,scarf:0xb5173d,hair:0x1b1a1e,gender:'f',hairStyle:'ponytail',beard:'none',glasses:false,sx:1.10,sy:0.99,trim:0xb5173d},
     lineCooks:[
       {skin:0xf6d5b8,scarf:0x2a9d8f,hair:0x1d1b20,beard:'none',glasses:true,x:-7.2,z:-12.8,ry:0.55,sx:.9,sy:.9,trim:0x2a9d8f},
@@ -4625,7 +4637,7 @@ const LEVELS=[
     keyPos:[-14.6,4.45,-16.4],vaultType:'stonevault',vaultPos:[14.0,0,-17.5],cheesePos:[14.0,0.64,-20.2],
     escapeWin:[0,3.6,-27.0],sewerPos:[0,0,-36.5],
     showcase:{center:[0,3.5,-2],rad:41,height:19,look:[0,1.5,-10],baseAng:0.42},
-    goldT:110,silverT:170,
+    goldT:25,silverT:170,
     headChef:{skin:0xf3c39a,scarf:0xd96b27,hair:0x7a512a,gender:'f',hairStyle:'bob',beard:'none',glasses:false,sx:1.11,sy:1.0,trim:0xd96b27},
     lineCooks:[
       {skin:0xf7d0ad,scarf:0x2d4a3e,hair:0x9b6b3b,beard:'walrus',glasses:false,x:-7.2,z:-12.8,ry:0.55,sx:.92,sy:.92,trim:0x2d4a3e},
@@ -4653,7 +4665,7 @@ const LEVELS=[
     keyPos:[14.8,4.95,-22.2],keyPos2:[-14.6,3.70,-12.0],vaultType:'stonevault',vaultPos:[-14.0,0,-17.5],cheesePos:[-14.0,0.64,-20.2],
     escapeWin:[0,3.6,-27.0],sewerPos:[0,0,-36.5],
     showcase:{center:[0,3.5,-2],rad:41,height:19,look:[0,1.8,-10],baseAng:-0.38},
-    goldT:125,silverT:185,
+    goldT:30,silverT:185,
     headChef:{skin:0xf3c39a,scarf:0xc92a2a,hair:0x5e4a3c,beard:'handlebar',glasses:true,sx:1.14,sy:1.0,trim:0xc92a2a},
     lineCooks:[
       {skin:0xf7d0ad,scarf:0x1e5c8e,hair:0x7a542e,beard:'walrus',glasses:false,x:-7.2,z:-12.8,ry:0.6,sx:.92,sy:.92,trim:0x1e5c8e},
@@ -7249,7 +7261,7 @@ class WorldTourUltimateFinal{
     this.keyL.shadow.mapSize.set(_IS_MOBILE_V64?1024:2048,_IS_MOBILE_V64?1024:2048);this.keyL.shadow.camera.near=5;this.keyL.shadow.camera.far=115;
     [-34,34,34,-34].forEach((v,i)=>this.keyL.shadow.camera[['left','right','top','bottom'][i]]=v);
     this.keyL.shadow.bias=-0.0005;this.keyL.shadow.normalBias=0.04;this.scene.add(this.keyL);
-    const fillL=new THREE.DirectionalLight(0x70adff,0.34);fillL.position.set(-22,18,-20);this.scene.add(fillL);
+    const fillL=new THREE.DirectionalLight(0x70adff,0.34);fillL.position.set(-22,18,-20);this.scene.add(fillL);this.fillL=fillL;
 
     this.tex=buildTextures();window.__wt4Tex=this.tex;this.audio=new Sound();this.pt=new Particles(this.scene);
     this.worldG=new THREE.Group();this.scene.add(this.worldG);
@@ -7261,7 +7273,7 @@ class WorldTourUltimateFinal{
     this._v3a=new THREE.Vector3();this._v3b=new THREE.Vector3();this._v3cam=new THREE.Vector3();this._v3look=new THREE.Vector3();this._skipBlend=0;
     this.hasCheese=false;this.hasKey=false;this.hasKey1=false;this.hasKey2=false;this.keysGot=0;this.keysTotal=1;this.keyPos2=null;this.keyM2=null;this.keyBeacon2=null;this._crumblePlats=[];this._justBonusPipeNew=false;this.vaultUnlocked=false;this.doorLocked=false;this.hiddenUnder=false;this.hiddenAtPipe=false;this._activeHideSpot=null;
     this.frontWallZ=null;this.mouseTunnels=[];this.hingedDoors=[];this._tunnelFxCd=0;this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
-    this.tod='lunch';this.shiftSpeedMult=1;this.diff=0;this.zones=[];this.activeZoneIdx=0;this.hideSpots=[];this.hingedDoors=[];this.shiftColls=[];this.rugPatternId=null;this.diners=[];this.waiters=[];this.lineCooks=[];this.frontMats=[];this.midMats=[];this.cellarCutMats=[];this.hangingLights=[];this.candles=[];this.logs=[];this.waterZones=[];this.winMats=[];this.beamMats=[];this.frogs=[];this.fish=[];this.wildlife=[];this.ambientPts=[];this.swingers=[];this._birdFlocks=[];this._fxParticles=[];this._bobBoats=[];this._extAudit=[];
+    this.tod='lunch';this.shiftSpeedMult=1;this.diff=0;this.zones=[];this.activeZoneIdx=0;this.hideSpots=[];this.hingedDoors=[];this.shiftColls=[];this.rugPatternId=null;this.diners=[];this.waiters=[];this.lineCooks=[];this.frontMats=[];this.midMats=[];this.cellarCutMats=[];this.hangingLights=[];this.candles=[];this.logs=[];this._dinnerLogMats=[];this._dinnerFixturesG=null;this.waterZones=[];this.winMats=[];this.beamMats=[];this.frogs=[];this.fish=[];this.wildlife=[];this.ambientPts=[];this.swingers=[];this._birdFlocks=[];this._fxParticles=[];this._bobBoats=[];this._extAudit=[];
     this.player={pos:new THREE.Vector3(),vel:new THREE.Vector3(),yaw:Math.PI,prevYaw:Math.PI,turnRate:0,grounded:true,sq:1,wasGrounded:true,hits:3,inv:0,invulnT:0,dashCd:0,dashT:0,bob:0,blinkT:2.6,blinking:0,dustT:0,animMode:'idle'};
     this.chef={pos:new THREE.Vector3(),hitCd:0,avoidT:0,avoidDir:1};
     this.cleaner={pos:new THREE.Vector3(0,0,10.5),yaw:0,t:0,mode:'patrol',alertT:0,searchT:0,hitCd:0,shrugT:0,hideIgnoreT:0,retreatWp:null,avoidX:null,avoidZ:null,retreatStkT:0,retreatStkX:0,retreatStkZ:0,chasing:false,angry:false,target:null};this._hideGraceT=0;
@@ -7680,18 +7692,57 @@ class WorldTourUltimateFinal{
     this.flareJets.push(f);
   }
 
+  _syncDinnerFixtures(on){
+    if(!this.worldG)return;
+    if(!this._dinnerFixturesG){
+      const g=new THREE.Group();this._dinnerFixturesG=g;this.worldG.add(g);
+      const L=LEVELS[this.lvIdx]||LEVELS[0];
+      const b=L.bounds||{minX:-18,maxX:18,minZ:-22,maxZ:18};
+      const brassM=new THREE.MeshStandardMaterial({color:0xd8a84e,metalness:.82,roughness:.26,emissive:0x52340b,emissiveIntensity:.35});
+      const bulbM=new THREE.MeshBasicMaterial({color:0xffe49e});
+      const haloM=new THREE.MeshBasicMaterial({color:0xffbe55,transparent:true,opacity:0.20,depthWrite:false});
+      const midZ=(b.minZ+b.maxZ)*0.5;
+      // Overhead emissive brass chandeliers (zero extra WebGL PointLights!)
+      const chPts=[[0,8.2,midZ-7.5],[0,8.2,midZ+6.5]];
+      chPts.forEach(([cx,cy,cz])=>{
+        const cg=new THREE.Group();cg.position.set(cx,cy,cz);g.add(cg);
+        const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,2.8,8),brassM);rod.position.y=1.4;cg.add(rod);
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(1.45,0.08,8,20),brassM);ring.rotation.x=Math.PI/2;cg.add(ring);
+        for(let i=0;i<6;i++){
+          const a=(i/6)*Math.PI*2;
+          const bx=Math.cos(a)*1.45,bz=Math.sin(a)*1.45;
+          const bMesh=new THREE.Mesh(new THREE.SphereGeometry(0.20,8,6),bulbM);bMesh.position.set(bx,0.22,bz);cg.add(bMesh);
+          const hMesh=new THREE.Mesh(new THREE.SphereGeometry(0.42,8,6),haloM);hMesh.position.set(bx,0.22,bz);cg.add(hMesh);
+        }
+      });
+      // Perimeter warm glowing wall lanterns (4 corners, emissive + soft halo)
+      const lx=Math.max(4,b.maxX-1.3),lx2=Math.min(-4,b.minX+1.3);
+      const lPts=[[lx2,3.8,midZ-8.5],[lx,3.8,midZ-8.5],[lx2,3.8,midZ+5.5],[lx,3.8,midZ+5.5]];
+      lPts.forEach(([wx,wy,wz])=>{
+        const lg=new THREE.Group();lg.position.set(wx,wy,wz);g.add(lg);
+        const cap=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.28,6),brassM);cap.position.y=0.42;lg.add(cap);
+        const core=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.18,0.52,8),bulbM);lg.add(core);
+        const base=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.20,0.10,8),brassM);base.position.y=-0.30;lg.add(base);
+        const halo=new THREE.Mesh(new THREE.SphereGeometry(0.68,8,6),haloM);lg.add(halo);
+      });
+    }
+    this._dinnerFixturesG.visible=!!on;
+  }
   applyTimeOfDay(tod){
     this.tod=tod||'lunch';
     const L=LEVELS[this.lvIdx]||LEVELS[0];
     const presets={
-      breakfast:{sky:[ '#c46c7c','#e39b78','#f2cf9e' ],fog:0xdcbca8,sunCol:0xffbc7e,sunInt:.92,sunPos:[36,24,18],hemiSky:0xf0b892,hemiGnd:0x3d3b4f,hemiInt:.42,exp:.78,candleOn:false,winGlow:.42},
-      lunch:    {sky:[ L.skyTop, L.skyMid, L.skyBot ],fog:L.fog,sunCol:0xffe2b0,sunInt:1.02,sunPos:[24,42,26],hemiSky:0xf2d2a0,hemiGnd:0x2d3548,hemiInt:.40,exp:.74,candleOn:false,winGlow:.26},
-      dinner:   {sky:[ '#0d1024','#221a3d','#8c482c' ],fog:0x171429,sunCol:0x6d7bb8,sunInt:.34,sunPos:[-26,20,-18],hemiSky:0x444c7a,hemiGnd:0x1b1422,hemiInt:.26,exp:.66,candleOn:true,winGlow:1.25}
+      breakfast:{sky:[ '#c46c7c','#e39b78','#f2cf9e' ],fog:0xdcbca8,sunCol:0xffbc7e,sunInt:.92,sunPos:[36,24,18],hemiSky:0xf0b892,hemiGnd:0x4d433d,hemiInt:.48,fillCol:0xffe0b8,fillInt:.36,exp:.80,candleOn:false,winGlow:.42},
+      lunch:    {sky:[ L.skyTop, L.skyMid, L.skyBot ],fog:L.fog,sunCol:0xffe2b0,sunInt:1.02,sunPos:[24,42,26],hemiSky:0xf2d2a0,hemiGnd:0x3e3b3a,hemiInt:.46,fillCol:0x70adff,fillInt:.34,exp:.76,candleOn:false,winGlow:.26},
+      dinner:   {sky:[ '#161c38','#2f2957','#a85f3c' ],fog:0x26203d,sunCol:0x9cb4e8,sunInt:.72,sunPos:[-26,26,-16],hemiSky:0x7d8ec4,hemiGnd:0x6b4c35,hemiInt:.78,fillCol:0xffc682,fillInt:.62,exp:.90,candleOn:true,winGlow:1.45}
     };
     const pr=presets[this.tod]||presets.lunch;
     if(this.keyL){this.keyL.color.setHex(pr.sunCol);this.keyL.intensity=pr.sunInt;this.keyL.position.set(...pr.sunPos);}
     if(this.hemi){this.hemi.color.setHex(pr.hemiSky);this.hemi.groundColor.setHex(pr.hemiGnd);this.hemi.intensity=pr.hemiInt;}
+    if(this.fillL){this.fillL.color.setHex(pr.fillCol||0x70adff);this.fillL.intensity=pr.fillInt||0.34;}
     if(this.renderer)this.renderer.toneMappingExposure=pr.exp;
+    if(this._dinnerLogMats){const _lem=this.tod==='dinner'?0.38:this.tod==='breakfast'?0.10:0.06;this._dinnerLogMats.forEach(m=>{if(m)m.emissiveIntensity=_lem;});}
+    if(this._syncDinnerFixtures)this._syncDinnerFixtures(this.tod==='dinner');
     const _fc=COUNTRY_EXTERIOR_CFG[L.id]||COUNTRY_EXTERIOR_CFG.paris;
     this.scene.fog=new THREE.Fog(pr.fog,_fc.fogNear,_fc.fogFar);
     if(this.skyMesh&&this.skyMesh.material){this.skyMesh.material.map=buildSkyTex(...pr.sky);this.skyMesh.material.needsUpdate=true;}
@@ -7979,7 +8030,7 @@ class WorldTourUltimateFinal{
   }
 
   _addMovingLog(x,z,len=3.4,rad=0.65,axis='x',amp=2.8,sp=1.1,ph=0){
-    const m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,12),new THREE.MeshStandardMaterial({map:this.tex.woodDark,color:0x7c502c,roughness:.78}));
+    const _logMat=new THREE.MeshStandardMaterial({map:this.tex.woodDark,color:0xd0a272,roughness:.72,emissive:0x3b2310,emissiveIntensity:this.tod==='dinner'?0.38:0.10});if(this._dinnerLogMats)this._dinnerLogMats.push(_logMat);const m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,12),_logMat);
     m.rotation.z=Math.PI/2;m.position.set(x,.18,z);m.castShadow=true;m.receiveShadow=true;this.worldG.add(m);
     this.logs.push({m,baseX:x,baseZ:z,x,z,prevX:x,prevZ:z,w:len,d:rad*2.2,y1:.65,axis,amp,sp,ph});
   }
@@ -11168,7 +11219,7 @@ class WorldTourUltimateFinal{
     this._clearAllHideAndPipeState();
     this._disposeGroup(this.worldG);this._playerShadow=null;this._chefShadow=null;this.rugPatternId=null;
     this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;this._savedMainSolids=null;this._secretPedestalSolid=null;this._pendingCostumeUnlock=null;this._secretSolids=[];this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
-    this.zones=[];this.activeZoneIdx=0;this.hideSpots=[];this.shiftColls=[];this.diners=[];this.waiters=[];this.lineCooks=[];this.frontMats=[];this.midMats=[];this.cellarCutMats=[];this.hangingLights=[];this.candles=[];this.logs=[];this.waterZones=[];this.winMats=[];this.beamMats=[];this.frogs=[];this.fish=[];this.wildlife=[];this.ambientPts=[];this.swingers=[];
+    this.zones=[];this.activeZoneIdx=0;this.hideSpots=[];this.shiftColls=[];this.diners=[];this.waiters=[];this.lineCooks=[];this.frontMats=[];this.midMats=[];this.cellarCutMats=[];this.hangingLights=[];this.candles=[];this.logs=[];this._dinnerLogMats=[];this._dinnerFixturesG=null;this.waterZones=[];this.winMats=[];this.beamMats=[];this.frogs=[];this.fish=[];this.wildlife=[];this.ambientPts=[];this.swingers=[];
 
     // Painted gradient sky dome + matching distance fog
     if(this.skyMesh){this._disposeObject(this.skyMesh);this.scene.remove(this.skyMesh);this.skyMesh=null;}
@@ -12636,7 +12687,7 @@ class WorldTourUltimateFinal{
     if(ch)ch.textContent=`🧀 ${L.cheese||'Signature Cheese'}`;
     const bs=parseInt(stGet('wt4BestScore_'+L.id)||'0',10);
     if(be)be.textContent=m?`${m} ${parseFloat(b).toFixed(1)}s${bs>0?' · 🏆 '+bs.toLocaleString():''}`:(bs>0?`🏆 Best ${bs.toLocaleString()}`:'');
-    const hs=document.getElementById('hero-stars');if(hs){const sc=parseInt(stGet('wt4Stars_'+L.id)||'0',10),gh=stGet('wt4Ghost_'+L.id)==='1';hs.textContent=sc>0?`${'⭐'.repeat(sc)}${gh?' 👻':''}`:'';}
+    const hs=document.getElementById('hero-stars');if(hs){const sc=parseInt(stGet('wt4Stars_'+L.id)||'0',10),gh=stGet('wt4Ghost_'+L.id)==='1',_sp=stGet('wt4Speed_'+L.id)==='1';hs.textContent=(sc>0?`${'⭐'.repeat(sc)}`:'')+(_sp?' ⚡Speed':'')+(gh?' 👻':'');}
     if(tg)tg.textContent=L.tagline;
   }
   _refreshBadges(){
@@ -12645,7 +12696,8 @@ class WorldTourUltimateFinal{
       const m=stGet('wt4Med_'+L.id),b=stGet('wt4Best_'+L.id);
       if(m){escaped++;medals++;}
       const el=document.getElementById('med-'+i);
-      if(el)el.textContent=m?`${m} ${parseFloat(b).toFixed(0)}s`:'';
+      const _spdOk=stGet('wt4Speed_'+L.id)==='1';
+      if(el){const _mCls=m==='🥇'?'tier-gold':m==='🥈'?'tier-silver':'tier-bronze';const _mTxt=m==='🥇'?'G':m==='🥈'?'S':'B';el.innerHTML=(m?`<span class="lv-med-pill ${_mCls}" title="Highest Medal: ${m==='🥇'?'Gold':m==='🥈'?'Silver':'Bronze'}">${m} ${_mTxt}</span>`:'')+(_spdOk?'<span class="lv-spd-pill" title="Speed Run Earned">⚡</span>':'');}
       const th=document.getElementById('lv-thumb-'+L.id);if(th&&!th.dataset.ready&&RESTAURANT_THUMBS[L.id]){th.innerHTML=`<img class="lv-thumb-img" src="${RESTAURANT_THUMBS[L.id]}" alt="${L.country}"/>`;th.dataset.ready='1';}
       const card=document.querySelector(`.lv-card[data-lv="${i}"]`);
       if(card)card.classList.toggle('locked',!this._isLevelUnlocked(i));
@@ -12657,7 +12709,10 @@ class WorldTourUltimateFinal{
   }
   _saveBest(sec,med){
     const L=LEVELS[this.lvIdx],old=parseFloat(stGet('wt4Best_'+L.id)||'9999');
-    if(sec<old){stSet('wt4Best_'+L.id,String(sec));stSet('wt4Med_'+L.id,med);}
+    if(sec<old)stSet('wt4Best_'+L.id,String(sec));
+    const _mRank={'🥇':3,'🥈':2,'🥉':1};
+    const _prevM=stGet('wt4Med_'+L.id)||'';
+    if((_mRank[med]||0)>=(_mRank[_prevM]||0))stSet('wt4Med_'+L.id,med);
     const prevUnl=this._unlockedCount();
     const nextNeed=Math.min(LEVELS.length,this.lvIdx+2);
     this._justUnlockedNew=(nextNeed>prevUnl);
@@ -12994,9 +13049,11 @@ class WorldTourUltimateFinal{
     const _medLabel=_collPct>=1?'Gold Medal · 100% Collected':(_collPct>=0.75?`Silver Medal · ${Math.round(_collPct*100)}% Collected`:`Bronze Medal · ${Math.round(_collPct*100)}% Collected`);
     const _medCls=_collPct>=1?'tier-gold':(_collPct>=0.75?'tier-silver':'tier-bronze');
     this._saveBest(this.elapsed,med);
-    const starTime=this.elapsed<=(L.goldT||76);
+    const _parT=L.goldT||(L.keyPos2?30:25);
+    const starTime=this.elapsed<=_parT;
     const starNoHit=(this.hitsTaken||0)===0;
     const starGhost=!this.spottedPreCheese;
+    if(starTime)stSet('wt4Speed_'+L.id,'1');
     if(starGhost)stSet('wt4Ghost_'+L.id,'1');
     const starCnt=(starTime?1:0)+(starNoHit?1:0)+(starGhost?1:0);
     stSet('wt4Stars_'+L.id,String(Math.max(starCnt,parseInt(stGet('wt4Stars_'+L.id)||'0',10))));
@@ -13007,11 +13064,11 @@ class WorldTourUltimateFinal{
     const _mtEl=document.getElementById('win-medal-tier');
     if(_mtEl){_mtEl.textContent=_medLabel;_mtEl.className=_medCls;}
     const wsr=document.getElementById('win-stars-row');
-    if(wsr)wsr.innerHTML=`<span class="star-chip ${starTime?'on':''}" title="Clear in ${L.goldT||76}s or less">⚡ Speed Run ${starTime?'✓':'≤'+(L.goldT||76)+'s'}</span><span class="star-chip ${starNoHit?'on':''}" title="Zero damage or water hits">🛡️ No Hits ${starNoHit?'✓':'○'}</span><span class="star-chip ${starGhost?'on':''}" title="Never spotted by Head Chef before cheese">👻 Ghost Stealth ${starGhost?'✓':'○'}</span><span class="star-chip ${_diaGot?'on':''}" title="Bonus basement outfit">${_wiIco} ${_wiLabel} ${_diaGot?'✓':'○'}</span>`;
+    if(wsr)wsr.innerHTML=`<span class="star-chip ${starTime?'on':''}" title="Clear in ${_parT}s or less">⚡ Speed Run ${starTime?'✓':'≤'+_parT+'s'}</span><span class="star-chip ${starNoHit?'on':''}" title="Zero damage or water hits">🛡️ No Hits ${starNoHit?'✓':'○'}</span><span class="star-chip ${starGhost?'on':''}" title="Never spotted by Head Chef before cheese">👻 Ghost Stealth ${starGhost?'✓':'○'}</span><span class="star-chip ${_diaGot?'on':''}" title="Bonus basement outfit">${_wiIco} ${_wiLabel} ${_diaGot?'✓':'○'}</span>`;
     const _wrm=document.getElementById('win-replay-medals');
     if(_wrm)_wrm.innerHTML='';
     const _wrb=document.getElementById('win-rules-body');
-    if(_wrb)_wrb.innerHTML=`<div class="wr-item"><span>🥉</span><span><b>Bronze:</b> Escape the level (you got ${_gotColl}/${_totColl}).</span></div><div class="wr-item"><span>🥈</span><span><b>Silver:</b> Escape with ≥75% collectibles (croissants, pizza &amp; truffles).</span></div><div class="wr-item"><span>🥇</span><span><b>Gold:</b> Escape with 100% collectibles (${_totColl}/${_totColl}).</span></div><div class="wr-item"><span>⚡</span><span><b>Speed Run:</b> Clear this stop in <b>≤ ${L.goldT||76}s</b>.</span></div><div class="wr-item"><span>🛡️</span><span><b>No Hits:</b> Finish with zero damage or rising-water hits.</span></div><div class="wr-item"><span>👻</span><span><b>Ghost Stealth:</b> Never spotted by the Head Chef before grabbing the cheese.</span></div><div class="wr-item"><span>${_wiIco}</span><span><b>${_wiLabel}:</b> Grab the outfit pedestal inside the bonus basement pipe.</span></div>`;
+    if(_wrb)_wrb.innerHTML=`<div class="wr-item"><span>🥉</span><span><b>Bronze:</b> Escape the level (you got ${_gotColl}/${_totColl}).</span></div><div class="wr-item"><span>🥈</span><span><b>Silver:</b> Escape with ≥75% collectibles (croissants, pizza &amp; truffles).</span></div><div class="wr-item"><span>🥇</span><span><b>Gold:</b> Escape with 100% collectibles (${_totColl}/${_totColl}).</span></div><div class="wr-item"><span>⚡</span><span><b>Speed Run:</b> Clear this stop in <b>≤ ${_parT}s</b>${L.keyPos2?' (2-key level)':''}.</span></div><div class="wr-item"><span>🛡️</span><span><b>No Hits:</b> Finish with zero damage or rising-water hits.</span></div><div class="wr-item"><span>👻</span><span><b>Ghost Stealth:</b> Never spotted by the Head Chef before grabbing the cheese.</span></div><div class="wr-item"><span>${_wiIco}</span><span><b>${_wiLabel}:</b> Grab the outfit pedestal inside the bonus basement pipe.</span></div>`;
     const ws=document.getElementById('win-sub');if(ws){ws.textContent='';ws.style.display='none';}
     const ub=document.getElementById('win-unlock-badge');if(ub){ub.classList.toggle('show',!!this._justUnlockedNew);if(this._justUnlockedNew&&this.audio.unlockLevel)this.audio.unlockLevel();}
     const _spdBonus=Math.max(0,Math.round(((L.goldT||65)-this.elapsed)*20));
@@ -13050,10 +13107,10 @@ class WorldTourUltimateFinal{
     if(_bn)_bn.textContent=_allDone?'PLAY FROM L1':'NEXT LEVEL';
     document.getElementById('win-screen').classList.remove('hidden');
   }
-  skipSwoop(){if(this.state==='escapeCutscene'){if(this.mouseV&&this.mouseV.torsoG)this.mouseV.torsoG.position.y=0.44+Math.abs(Math.sin(this.gt*12))*0.10;this._finishWin();return;}if(this.state!=='swoop'&&this.state!=='bushWait'&&this.state!=='bushLeap')return;this.swoopT=1;this._skipBlend=0.35;const L=LEVELS[this.lvIdx],p=this.player.pos;p.set(L.spawn[0],L.spawn[1],L.spawn[2]);this.mouseV.root.position.set(p.x,p.y,p.z);this._resetPlayerVisibility();this._setExteriorVisible(true);this.state='playing';if(this._setIntroMarkersVisible)this._setIntroMarkersVisible(true);this.camYaw=0;const b=document.getElementById('cinematic-badge');if(b)b.classList.remove('show');document.body.classList.remove('in-cinematic');if(this.roofG){this.roofG.visible=false;this.roofMats.forEach(m=>{m.opacity=0;m.depthWrite=false;});}}
+  skipSwoop(){if(this.state==='escapeCutscene'){if(this.mouseV&&this.mouseV.torsoG)this.mouseV.torsoG.position.y=0.44+Math.abs(Math.sin(this.gt*12))*0.10;this._finishWin();return;}if(this.state!=='swoop'&&this.state!=='bushWait'&&this.state!=='bushLeap')return;this.swoopT=1;this._skipBlend=0.35;const L=LEVELS[this.lvIdx],p=this.player.pos;p.set(L.spawn[0],L.spawn[1],L.spawn[2]);this.mouseV.root.position.set(p.x,p.y,p.z);this._resetPlayerVisibility();this._setExteriorVisible(true);if(this.extDetailG)this.extDetailG.visible=true;this.state='playing';if(this._setIntroMarkersVisible)this._setIntroMarkersVisible(true);this.camYaw=0;const b=document.getElementById('cinematic-badge');if(b)b.classList.remove('show');document.body.classList.remove('in-cinematic');if(this.roofG){this.roofG.visible=false;this.roofMats.forEach(m=>{m.opacity=0;m.depthWrite=false;});}}
   _setExteriorVisible(vis){
-    // V76: Keep the lush 360° neighborhood, rivers, bridges & villages ALWAYS visible!
-    if(this.exteriorSceneryG)this.exteriorSceneryG.visible=true;
+    // V156: Hide close Rings 1-2 neighborhood props during intro orbit so ZERO walls/trees/signs block the camera!
+    if(this.exteriorSceneryG)this.exteriorSceneryG.visible=!!vis;
     if(this.horizonG)this.horizonG.visible=true;
   }
   _restoreGroupSolid(grp,mats){
@@ -13301,6 +13358,15 @@ class WorldTourUltimateFinal{
     if(this._isCodeUnlocked())return SCAVENGER_WARDROBE_ITEMS.map(w=>w.id);
     try{const raw=stGet('wt4ScavengerWardrobe');const a=raw?JSON.parse(raw):[];return Array.isArray(a)?a:[];}catch(e){return [];}
   }
+  _countSpeedRuns(){return LEVELS.filter(L=>stGet('wt4Speed_'+L.id)==='1').length;}
+  _countPerfectAndSpeed(){return LEVELS.filter(L=>stGet('wt4Med_'+L.id)==='🥇'&&stGet('wt4Speed_'+L.id)==='1').length;}
+  _getUnlockedSpecialOutfits(){
+    if(this._isCodeUnlocked())return SPECIAL_WARDROBE_ITEMS.map(w=>w.id);
+    const out=[];
+    if(this._countSpeedRuns()>=LEVELS.length)out.push('speed_comet_wings');
+    if(this._countPerfectAndSpeed()>=LEVELS.length)out.push('celestial_starlight');
+    return out;
+  }
   _getEquippedSlots(){
     const empty={hat:null,clothes:null,backpack:null,mouse:null};
     try{
@@ -13332,8 +13398,8 @@ class WorldTourUltimateFinal{
   }
   _isItemUnlocked(itemId){
     if(!itemId)return true;
-    const b=this._getUnlockedOutfits(),s=this._getUnlockedScavengerOutfits();
-    return b.includes(itemId)||s.includes(itemId);
+    const b=this._getUnlockedOutfits(),s=this._getUnlockedScavengerOutfits(),sp=this._getUnlockedSpecialOutfits();
+    return b.includes(itemId)||s.includes(itemId)||sp.includes(itemId);
   }
   _unlockWardrobeItem(levelId){
     const cur=this._getUnlockedOutfits();
@@ -13456,7 +13522,7 @@ class WorldTourUltimateFinal{
     const activeTab=this._wmTab||'hat';
     const bonusUn=this._getUnlockedOutfits();
     const scavUn=this._getUnlockedScavengerOutfits();
-    const unlockedSet=new Set([...bonusUn,...scavUn]);
+    const unlockedSet=new Set([...bonusUn,...scavUn,...this._getUnlockedSpecialOutfits()]);
     const equipped=this._getEquippedSlots();
     if(!this._wmPreviewSlots)this._wmPreviewSlots={hat:null,clothes:null,backpack:null,mouse:null};
     // Wire 4 slot tabs
@@ -13467,14 +13533,14 @@ class WorldTourUltimateFinal{
       tb.setAttribute('aria-selected',activeTab===s?'true':'false');
       if(!tb.dataset.bound){tb.dataset.bound='1';tb.addEventListener('click',()=>this._openWardrobe(s));}
     });
-    if(cnt)cnt.textContent=`${unlockedSet.size}/20 Unlocked · 1 item per slot (auto-save)`;
+    if(cnt)cnt.textContent=`${unlockedSet.size}/${ALL_WARDROBE_ITEMS.length} Unlocked · 1 item per slot (auto-save)`;
     const list=ALL_WARDROBE_ITEMS.filter(w=>w.slot===activeTab);
     g.innerHTML='';
     list.forEach(item=>{
       const ok=unlockedSet.has(item.id);
       const isEq=equipped[activeTab]===item.id;
       const isPv=!isEq&&this._wmPreviewSlots[activeTab]===item.id;
-      const hint=item.source==='scavenger'?`All items in ${item.lv}`:`Beat ${item.lv} Secret Pipe`;
+      const _spCnt=this._countSpeedRuns(),_pmCnt=this._countPerfectAndSpeed();const hint=item.source==='special_speed'?`${_spCnt}/10 Speed Runs`:(item.source==='special_master'?`${_pmCnt}/10 Gold+Speed`:(item.source==='scavenger'?`All items in ${item.lv}`:`Beat ${item.lv} Secret Pipe`));
       const b=document.createElement('button');
       b.type='button';
       b.className='wm-slot'+(ok?'':' locked')+(isEq?' active':'')+(isPv?' previewing':'');
@@ -13502,7 +13568,7 @@ class WorldTourUltimateFinal{
     const _pvOk=!_pvItem||unlockedSet.has(_pvItem.id);
     const _sn=document.getElementById('wm-stage-name'),_sr=document.getElementById('wm-stage-req');
     if(_sn)_sn.textContent=_pvItem?`${_pvItem.ico} ${_pvItem.name}`:'🐭 Classic Mouse';
-    if(_sr)_sr.textContent=!_pvItem?'Tap any item to equip':(_pvOk?(equipped[activeTab]===_pvItem.id?'Equipped · Tap again to remove':'Unlocked'):(`Locked · ${_pvItem.source==='scavenger'?'All items in '+_pvItem.lv:'Beat '+_pvItem.lv+' Secret Pipe'} (Code: 5432 or 4321)`));
+    if(_sr)_sr.textContent=!_pvItem?'Tap any item to equip':(_pvOk?(equipped[activeTab]===_pvItem.id?'Equipped · Tap again to remove':'Unlocked'):(`Locked · ${_pvItem.source==='special_speed'?'Complete all 10 Speed Runs ('+this._countSpeedRuns()+'/10)':(_pvItem.source==='special_master'?'100% Gold + Speed on all 10 ('+this._countPerfectAndSpeed()+'/10)':(_pvItem.source==='scavenger'?'All items in '+_pvItem.lv:'Beat '+_pvItem.lv+' Secret Pipe'))} (Code: 5432 or 4321)`));
     const _pl=document.getElementById('wm-preview-label');
     const eqCount=WARDROBE_SLOTS.filter(s=>!!equipped[s]).length;
     if(_pl)_pl.textContent=`Equipped: ${eqCount}/4 slots · Tap to toggle`;
@@ -13936,6 +14002,23 @@ class WorldTourUltimateFinal{
     addP(kSc,new THREE.Mesh(new THREE.CylinderGeometry(0.050,0.050,0.044,12),wh),0,0.12,-0.566).rotation.x=Math.PI/2;
     addStraps(kSc,dkLth);
     packG.add(kSc);backpack.kyoto_scav=kSc;
+    // 6. Turbo Comet Wings (speed_comet_wings) — Brushed gold swept jet-wings + electric-cyan glowing energy feathers!
+    const twG=new THREE.Group();
+    const twGold=new THREE.MeshStandardMaterial({color:0xf5c542,metalness:.88,roughness:.18,emissive:0x6e4700,emissiveIntensity:.35});
+    const twCyan=new THREE.MeshStandardMaterial({color:0x38bdf8,metalness:.35,roughness:.20,emissive:0x00d8ff,emissiveIntensity:.95});
+    const twDark=new THREE.MeshStandardMaterial({color:0x1b2436,metalness:.75,roughness:.28});
+    addP(twG,new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.12,0.18,12),twDark),0,0.06,-0.02).rotation.x=Math.PI/2;
+    addP(twG,new THREE.Mesh(new THREE.TorusGeometry(0.15,0.025,8,16),twCyan),0,0.06,-0.08);
+    [-1,1].forEach(sd=>{
+      const wg=new THREE.Group();wg.position.set(sd*0.14,0.08,-0.04);wg.rotation.y=sd*-0.32;wg.rotation.z=sd*-0.24;twG.add(wg);
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(0.56,0.07,0.22),twGold),sd*0.26,0.06,0);
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(0.46,0.05,0.16),twCyan),sd*0.32,-0.02,-0.03);
+      addP(wg,new THREE.Mesh(new THREE.BoxGeometry(0.34,0.04,0.12),twGold),sd*0.22,-0.10,-0.05);
+      // Thruster nozzle & glowing cyan tip
+      const nz=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.08,0.22,10),twDark);nz.rotation.x=Math.PI/2;nz.position.set(sd*0.04,-0.04,-0.10);wg.add(nz);
+      const tip=new THREE.Mesh(new THREE.SphereGeometry(0.065,8,6),twCyan);tip.position.set(sd*0.04,-0.04,-0.22);wg.add(tip);
+    });
+    packG.add(twG);backpack.speed_comet_wings=twG;
 
     this._slotParts={hat,clothes,backpack};
     return this._slotParts;
@@ -13959,8 +14042,20 @@ class WorldTourUltimateFinal{
     const mItem=eq.mouse?ALL_WARDROBE_ITEMS.find(w=>w.id===eq.mouse&&w.slot==='mouse'):null;
     const furHex=mItem?mItem.furHex:0x7f868e;
     const bellyHex=mItem&&mItem.bellyHex?mItem.bellyHex:0xe2c79a;
-    if(this.mouseV.furMat)this.mouseV.furMat.color.setHex(furHex);
-    if(this.mouseV.bellyMat)this.mouseV.bellyMat.color.setHex(bellyHex);
+    if(this.mouseV.furMat){this.mouseV.furMat.color.setHex(furHex);if(this.mouseV.furMat.emissive){this.mouseV.furMat.emissive.setHex(eq.mouse==='celestial_starlight'?0x2d1f73:0x000000);this.mouseV.furMat.emissiveIntensity=eq.mouse==='celestial_starlight'?0.55:0;}}
+    if(this.mouseV.bellyMat){this.mouseV.bellyMat.color.setHex(bellyHex);if(this.mouseV.bellyMat.emissive){this.mouseV.bellyMat.emissive.setHex(eq.mouse==='celestial_starlight'?0x7c5c00:0x000000);this.mouseV.bellyMat.emissiveIntensity=eq.mouse==='celestial_starlight'?0.42:0;}}
+    if(this.mouseV.headG){
+      if(!this._starlightCrownG){
+        const scg=new THREE.Group();this._starlightCrownG=scg;
+        const _hGold=new THREE.MeshStandardMaterial({color:0xffdf6b,metalness:.92,roughness:.15,emissive:0xffb700,emissiveIntensity:.75});
+        const _hGlow=new THREE.MeshBasicMaterial({color:0xa5b4fc,transparent:true,opacity:0.55});
+        const halo=new THREE.Mesh(new THREE.TorusGeometry(0.32,0.032,10,24),_hGold);halo.rotation.x=Math.PI/2;halo.position.y=0.52;scg.add(halo);
+        const inner=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.015,8,20),_hGlow);inner.rotation.x=Math.PI/2;inner.position.y=0.52;scg.add(inner);
+        const star=new THREE.Mesh(new THREE.OctahedronGeometry(0.09,0),_hGold);star.position.set(0,0.68,0.22);scg.add(star);
+        this.mouseV.headG.add(scg);
+      }
+      this._starlightCrownG.visible=(eq.mouse==='celestial_starlight');
+    }
     const bt=mItem?mItem.bodyType:'classic';
     if(this.mouseV.torsoG&&this.mouseV.headG){
       if(bt==='chonky'){
@@ -15481,16 +15576,18 @@ class WorldTourUltimateFinal{
       // Phase A (0.0->4.4s): EXACTLY 1.00 slow monotonic 360° orbit starting & ending IN FRONT (+0.35 rad -> +0.35+2π rad, NEVER slicing behind building!)
       // Phase B (4.4->5.6s): Smooth cubic zoom directly into framed bush pocket close-up, roof fades cleanly out.
       // V54: Unobstructed 7.8s showcase orbit (exterior city/trees hidden) + 1.2s zoom into bush pocket
-      const DUR=9.0,ORBIT_DUR=7.8;this._setExteriorVisible(false);if(this.extDetailG)this.extDetailG.visible=true;this._setIntroMarkersVisible(false);
+      const DUR=9.0,ORBIT_DUR=7.8;this._setExteriorVisible(false);if(this.extDetailG)this.extDetailG.visible=(this.swoopT*DUR>=ORBIT_DUR);this._setIntroMarkersVisible(false);
       this.swoopT+=dt/DUR;const k=clamp(this.swoopT,0,1);const tSec=k*DUR;
       const L=LEVELS[this.lvIdx];
       const bx=this.spawnBushPos?this.spawnBushPos.x:L.spawn[0]-1.8,bz=this.spawnBushPos?this.spawnBushPos.z:L.spawn[2]+0.4;
       const cx=(L.bounds.minX+L.bounds.maxX)*0.5,cz=(L.bounds.minZ+L.bounds.maxZ)*0.5-1.0;
+      const _span=Math.max(L.bounds.maxX-L.bounds.minX,L.bounds.maxZ-L.bounds.minZ);
       const startAng=0.0;
       const camBx=bx+1.45,camBy=1.42,camBz=bz+2.85;
       const _sAsp=(this.camera&&this.camera.aspect)?this.camera.aspect:1.78;
       const _sBoost=_sAsp>2.05?1.08:_sAsp<1.5?1.16:1.0;
-      const _oStartR=50.5*_sBoost,_oEndR=44.0*_sBoost,_oStartY=22.5,_oEndY=18.2;
+      const _oStartR=Math.max(54.0,_span*1.18)*_sBoost,_oEndR=Math.max(46.0,_span*1.02)*_sBoost,_oStartY=26.5,_oEndY=20.5;
+      if(this.camera&&this.camera.far<320){this.camera.far=320;this.camera.updateProjectionMatrix();}
       if(this.spawnBushG){this.spawnBushG.rotation.x=0;this.spawnBushG.rotation.z=0;}
       if(tSec<ORBIT_DUR){
         const u=tSec/ORBIT_DUR;
@@ -15518,7 +15615,7 @@ class WorldTourUltimateFinal{
       this.roofSmoke.forEach(sm=>{const t=(this.gt*0.7+sm.ph)%3.0;sm.m.position.set(sm.bx+Math.sin(this.gt+sm.ph)*.65,sm.by+t*1.6,sm.bz);sm.m.scale.setScalar(.8+t*.32);});
       this._animEnv(dt);
       if(k>=1){
-        this._setExteriorVisible(true);this.state='bushWait';
+        this._setExteriorVisible(true);if(this.extDetailG)this.extDetailG.visible=true;this.state='bushWait';
         if(this.roofG){this.roofG.visible=false;this.roofMats.forEach(m=>{m.opacity=0;m.depthWrite=false;});}
         const ct=this._el('cin-text');const cb=this._el('cinematic-badge');
         if(ct)ct.textContent='Arrows / WASD / Jump to Slip Out!';if(cb)cb.classList.add('show');
@@ -15823,11 +15920,16 @@ class WorldTourUltimateFinal{
       const goal=!this.hasKey?this.keyPos:(!this.vaultUnlocked?this.vaultPos:(!this.hasCheese?this.cheesePos:this.sewerPos));
       if(goal){const gp=this.player.pos,gd=this._v3a.set(goal.x-gp.x,0,goal.z-gp.z);const gl=gd.length();if(gl>2.5){gd.normalize();this.pt.spawn(this._v3b.set(gp.x+gd.x*1.5,gp.y+.55,gp.z+gd.z*1.5),this.hasCheese?0x38d9a9:0xffd43b,1,{sp:.45,up:.85,life:.75,g:-.4});}}
     }
+    // V156: Subtle special costume particles & halo animation (never blocks camera/hiding!)
+    if(this._activeAppliedSlots&&this.mouseV&&this.mouseV.root&&!this.hiddenUnder&&!this.hiddenAtPipe){
+      if(this._starlightCrownG&&this._starlightCrownG.visible){this._starlightCrownG.rotation.y=this.gt*1.6;if(Math.sin(this.gt*9.5)>0.96)this.pt.spawn(this._v3b.set(this.mouseV.root.position.x+(Math.random()-.5)*.45,this.mouseV.root.position.y+0.95,this.mouseV.root.position.z+(Math.random()-.5)*.45),0xffdf6b,1,{sp:0.8,up:0.9,life:.45});}
+      if(this._activeAppliedSlots.backpack==='speed_comet_wings'&&this.player&&Math.hypot(this.player.vel.x,this.player.vel.z)>1.2&&Math.sin(this.gt*18)>0.65){this.pt.spawn(this._v3b.set(this.mouseV.root.position.x,this.mouseV.root.position.y+0.48,this.mouseV.root.position.z),Math.random()>0.4?0x38bdf8:0xffd43b,1,{sp:0.9,up:0.6,life:.32});}
+    }
     // Smart fading hanging pendant lights whenever mouse or camera gets close behind them!
     this.hangingLights.forEach(hl=>{const dPH=Math.hypot(hl.pos.x-this.player.pos.x,hl.pos.z-this.player.pos.z),dC=hl.pos.distanceTo(this.camera.position);const tgt=(dPH<3.4||dC<5.5)?.14:1;hl.mats.forEach(m=>m.opacity=lerp(m.opacity,tgt,Math.min(1,dt*8)));});
     // Animate moving canal logs (carrying track) & flickering Dinner candles!
     this.logs.forEach(lg=>{lg.prevX=lg.x;lg.prevZ=lg.z;const lSp=lg.sp*(0.82+this.diff*0.55);const off=Math.sin(this.gt*lSp+lg.ph)*lg.amp;if(lg.axis==='x'){lg.x=lg.baseX+off;lg.m.position.x=lg.x;}else{lg.z=lg.baseZ+off;lg.m.position.z=lg.z;}lg.m.position.y=.18+Math.sin(this.gt*2.6+lg.ph)*.05;});
-    if(this.tod==='dinner'){this.candles.forEach(c=>{const flk=.85+Math.sin(this.gt*14+c.ph)*.18+Math.cos(this.gt*23+c.ph)*.08;c.flame.scale.set(.75,1.65*flk,.75);if(c.light)c.light.intensity=1.45*flk;});}
+    if(this.tod==='dinner'){this.candles.forEach(c=>{const breathe=.96+Math.sin(this.gt*2.8+c.ph)*.04;c.flame.scale.set(.75,1.65*breathe,.75);if(c.light)c.light.intensity=1.65;});}
     // Interactive frogs leap off lily pads into water when mouse approaches!
     this.frogs.forEach(fr=>{
       if(!fr.jumped&&Math.hypot(this.player.pos.x-fr.baseX,this.player.pos.z-fr.baseZ)<3.6){
