@@ -4251,7 +4251,7 @@ body.in-menu:not(.in-secret):not(.in-cinematic):not(.in-win):not(.in-story) #ver
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.54';
+const GAME_VERSION = 'v.1.55';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -11160,14 +11160,14 @@ class WorldTourUltimateFinal{
     _clr('pipe-fade',['show']);
     _clr('secret-badge',['show','water-active']);
     _clr('water-alert',['show']);
-    this._secretPedestalSolid=null;
+    this._secretPedestalSolid=null;this._pendingCostumeUnlock=null;
     document.body.classList.remove('in-secret','in-wardrobe','in-cinematic','in-win','in-story');
   }
   loadLevel(idx){
     this.lvIdx=idx;const L=LEVELS[idx];this.audio.country=L.music;this._syncMinimapSize();
     this._clearAllHideAndPipeState();
     this._disposeGroup(this.worldG);this._playerShadow=null;this._chefShadow=null;this.rugPatternId=null;
-    this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;this._savedMainSolids=null;this._secretPedestalSolid=null;this._secretSolids=[];this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
+    this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;this._savedMainSolids=null;this._secretPedestalSolid=null;this._pendingCostumeUnlock=null;this._secretSolids=[];this.solids=[];this.tables=[];this.colls=[];this.pushables=[];this.sponges=[];this.traps=[];this.poisons=[];this.flareJets=[];
     this.zones=[];this.activeZoneIdx=0;this.hideSpots=[];this.shiftColls=[];this.diners=[];this.waiters=[];this.lineCooks=[];this.frontMats=[];this.midMats=[];this.cellarCutMats=[];this.hangingLights=[];this.candles=[];this.logs=[];this.waterZones=[];this.winMats=[];this.beamMats=[];this.frogs=[];this.fish=[];this.wildlife=[];this.ambientPts=[];this.swingers=[];
 
     // Painted gradient sky dome + matching distance fog
@@ -11463,7 +11463,7 @@ class WorldTourUltimateFinal{
         if(_rpW>0.2){const _cx=(_archHalf+_cfMaxX)/2;addP(this.frontWallG,new THREE.Mesh(new THREE.BoxGeometry(_rpW,_archH,.9),_cfM),_cx,_archH/2,9.2);this.solids.push({x:_cx,z:9.2,w:_rpW,d:.9,y0:0,y1:_archH,prop:'frontWall'});}
         // Clean arch lintel trim band + side jambs framing the canal opening
         addP(this.frontWallG,new THREE.Mesh(new THREE.BoxGeometry(_archHalf*2+0.6,0.28,1.08),_cfTrim),0,_archH,9.2);
-        [-_archHalf,_archHalf].forEach(jx=>addP(this.frontWallG,new THREE.Mesh(new THREE.BoxGeometry(0.32,_archH,1.06),_cfTrim),jx,_archH/2,9.2));
+        [-_archHalf,_archHalf].forEach(jx=>{addP(this.frontWallG,new THREE.Mesh(new THREE.BoxGeometry(0.32,_archH,1.06),_cfTrim),jx,_archH/2,9.2);this.solids.push({x:jx,z:9.2,w:0.36,d:1.08,y0:0,y1:_archH,prop:'archJamb'});});
         // V128: Decorative pier mouse doors cleanly sealed with wooden X planks & dark ink borders
         this._buildMouseDoor(this.frontWallG,-12.5,9.2,1.08,0.98,'brick',L.wallHex,true);
         this._buildMouseDoor(this.frontWallG,12.5,9.2,1.08,0.98,'brick',L.wallHex,true);
@@ -11501,7 +11501,7 @@ class WorldTourUltimateFinal{
       this.solids.push({x:17.2,z:-2.5,w:.82,d:24.2,y0:0,y1:6.5,prop:'alleyWall'});
       this._addColl('mini',19.5,1.0,5.0);this._addColl('mini',19.5,1.0,-3.5);this._addColl('star',19.5,1.2,-11.0);
       // Perimeter walls + extra tall mullioned windows spilling warm light!
-      [L.bounds.minX-.45,L.bounds.maxX+.45].forEach(sx=>addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(.9,8.5,56),wallInM),sx,4.25,-1));
+      [L.bounds.minX-.45,L.bounds.maxX+.45].forEach(sx=>{addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(.9,8.5,56),wallInM),sx,4.25,-1);this.solids.push({x:sx,z:-1,w:0.9,d:56,y0:0,y1:8.5,prop:'perimWall'});});
       [-14,-2,8].forEach(wz=>{
         this._addTallWindow(L.bounds.minX+.08,3.6,wz,2.4,3.6,Math.PI/2);
         this._addTallWindow(L.bounds.maxX-.08,3.6,wz,2.4,3.6,-Math.PI/2);
@@ -11578,7 +11578,7 @@ class WorldTourUltimateFinal{
       // Woven rug storytelling centerpiece
       this._addRug(0,6.5,11,9,isAus?0x1b6ca8:isRu?0x8c1c28:0x2b5a3c,isAus?0xe8f4fa:0xf4d37c);
       // Perimeter walls + rear framed escape window!
-      [L.bounds.minX-.45,L.bounds.maxX+.45].forEach(sx=>addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(.9,8.5,56),wallInM),sx,4.25,-1));
+      [L.bounds.minX-.45,L.bounds.maxX+.45].forEach(sx=>{addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(.9,8.5,56),wallInM),sx,4.25,-1);this.solids.push({x:sx,z:-1,w:0.9,d:56,y0:0,y1:8.5,prop:'perimWall'});});
       this._buildEscapeBackWall(L.bounds.minX-.45,L.bounds.maxX+.45,L.escapeWin[0],3.5,L.escapeWin[2],wallInM,marbleM);
       addP(this.worldG,new THREE.Mesh(new THREE.BoxGeometry(10.5,2.2,.24),new THREE.MeshStandardMaterial({map:mkSignTex(L.title,L.sub,isAus?'#1b4965':isRu?'#6e1f27':'#4a321f')})),0,7.2,L.escapeWin[2]+.3);
       // Closed hinged front door + broken-brick / splintered-timber Mouse Door!
@@ -12690,7 +12690,7 @@ class WorldTourUltimateFinal{
         if(col){mmWrap.style.width='';mmWrap.style.height='';const _ct=document.getElementById('chef-tracker');if(_ct)_ct.style.right='';}
       });
     }
-    if(seb)seb.addEventListener('click',()=>{this.audio.init();this._exitSecretRoom();});
+    if(seb)seb.addEventListener('click',()=>{this.audio.init();this._exitSecretRoom(false);});
     // V115: Strict PC/desktop-only Controls screen (NEVER shown on mobile/touch!)
     if(!this._pcControlsBound){
       this._pcControlsBound=true;
@@ -14496,8 +14496,29 @@ class WorldTourUltimateFinal{
     if(pf)pf.classList.add('show');
     if(this.audio&&this.audio.whoosh)this.audio.whoosh();
   }
-  _exitSecretRoom(){
+  _exitSecretRoom(escapedViaPipe=false){
     if(!this.inSecretRoom||this.state==='pipeCutscene')return;
+    const _pend=this._pendingCostumeUnlock;
+    this._pendingCostumeUnlock=null;
+    if(_pend){
+      if(escapedViaPipe){
+        const res=this._unlockWardrobeItem(_pend.lvId);
+        if(res&&res.isNew)this._justBonusPipeNew=true;
+        this._addScore(1000);
+        this._gotDiamondThisRun=true;
+        stSet('wt4Diamond_'+_pend.lvId,'1');
+        this._hideBonusBeams(true);
+        const _cName=(res&&res.item&&res.item.name)||_pend.item.name;
+        if(this._showToast)this._showToast(`${_cName.toUpperCase()} UNLOCKED! +1,000`);
+      }else{
+        // Early EXIT before climbing out the green pipe -> DISCARD pending unlock & restore pedestal!
+        if(this.secretPedestal){
+          this.secretPedestal.got=false;
+          if(this.secretPedestal.gem)this.secretPedestal.gem.visible=true;
+        }
+        if(this._showToast)this._showToast(`Exited early — climb the pipe to unlock ${_pend.item.name}!`);
+      }
+    }
     this._secretCd=2.4;
     this._pipeCut={dir:'out',t:0,dur:0.85,swapped:false};
     this.state='pipeCutscene';
@@ -15621,15 +15642,16 @@ class WorldTourUltimateFinal{
           if(sp.gem.userData&&sp.gem.userData.orbitRing){sp.gem.userData.orbitRing.rotation.z+=dt*1.6;}
         }
         if(Math.hypot(this.player.pos.x-sp.x,this.player.pos.z-sp.z)<1.25&&Math.abs(this.player.pos.y-sp.y)<1.6){
-          sp.got=true;if(sp.gem)sp.gem.visible=false;this._hideBonusBeams(true);
-          const res=this._unlockWardrobeItem(LEVELS[this.lvIdx].id);
-          if(res.isNew)this._justBonusPipeNew=true;
-          this._addScore(1000);
-          this._gotDiamondThisRun=true;stSet('wt4Diamond_'+LEVELS[this.lvIdx].id,'1');this._vibrate([20,20,30,20,45]);if(this.audio&&this.audio.star)this.audio.star();
+          sp.got=true;if(sp.gem)sp.gem.visible=false;this._hideBonusBeams(false);
+          const _lvIdP=LEVELS[this.lvIdx].id;
+          const _wiP=(typeof WARDROBE_ITEMS!=='undefined')?WARDROBE_ITEMS.find(w=>w.id===_lvIdP):null;
+          const _pItem=_wiP||{id:_lvIdP,name:'Bonus Costume',ico:'🎁'};
+          this._pendingCostumeUnlock={lvId:_lvIdP,item:_pItem};
+          this._vibrate([20,20,30,20,45]);if(this.audio&&this.audio.star)this.audio.star();
           if(this.pt)this.pt.spawn(this._v3b.set(sp.x,sp.y+1.2,sp.z),0xffd43b,26,{sp:6.8,up:6.0,life:0.9});
           const bt=this._el('secret-badge-txt');
-          if(bt)bt.textContent=(this.secretWater&&this.secretWater.active)?'💧 Water rising! Hit Platform 0 Plate & climb!':`${res.item.ico||'🎉'} ${res.item.name} unlocked! Step on Plate to climb!`;
-          if(this._showToast)this._showToast(`${res.item.name.toUpperCase()} UNLOCKED! +1,000`);
+          if(bt)bt.textContent=(this.secretWater&&this.secretWater.active)?`💧 Water rising! Escape to keep ${_pItem.name}!`:`${_pItem.ico||'🎁'} ${_pItem.name} grabbed — reach the green exit pipe!`;
+          if(this._showToast)this._showToast(`${_pItem.name} grabbed! Climb the green exit pipe to keep it!`);
         }
       }
       // V144: Obvious Pressure Plate on Platform 0 triggers fast chase water rise!
@@ -15682,7 +15704,7 @@ class WorldTourUltimateFinal{
       if(this.secretExitPipe){
         const ep=this.secretExitPipe;
         if(Math.hypot(this.player.pos.x-ep.x,this.player.pos.z-ep.z)<=(ep.r||1.05)&&this.player.pos.y>=ep.y-0.15){
-          this._exitSecretRoom();
+          this._exitSecretRoom(true);
         }
       }
     }else if(_wa){_wa.classList.remove('show');}
