@@ -1305,10 +1305,10 @@
     margin:0 1px 0 0!important;
   }
   #minimap-legend .ml-star{
-    width:8.5px!important;height:8.5px!important;border-radius:0!important;
-    background:#ffd43b!important;border:none!important;
-    clip-path:polygon(50% 0%,62% 36%,100% 36%,69% 58%,80% 96%,50% 72%,20% 96%,31% 58%,0% 36%,38% 36%)!important;
-    filter:drop-shadow(0 0 0.7px #2b1a00) drop-shadow(0 0 0.7px #2b1a00)!important;
+    width:8.5px!important;height:8.5px!important;border-radius:50% 50% 42% 42%!important;
+    background:radial-gradient(circle at 36% 32%,#8b5a3c 0%,#4e2a18 58%,#2c160b 100%)!important;
+    border:1.1px solid #ffd43b!important;
+    box-shadow:0 0 0 0.6px #2b1a00!important;
     margin:0 1px 0 0!important;
   }
   #minimap-legend .ml-crumb{
@@ -2937,7 +2937,7 @@
   .mg-vault{width:9px!important;height:9px!important;background:#ffd43b!important;border:none!important;border-radius:0!important;transform:none!important;clip-path:polygon(50% 0%,100% 100%,0% 100%)!important;filter:drop-shadow(0 0 0.7px #1f1600)!important;}
   .mg-mini{width:9px!important;height:9px!important;background:#ff6b6b!important;border:none!important;border-top:2px solid #f4a261!important;border-radius:0!important;transform:none!important;clip-path:polygon(0% 0%,100% 0%,50% 100%)!important;filter:drop-shadow(0 0 0.7px #1a0d00)!important;}
   .mg-crumb{width:6px!important;height:6px!important;background:#fff3bf!important;border:1px solid #1f1600!important;border-radius:50%!important;}
-  .mg-star{width:10px!important;height:10px!important;background:#ffd43b!important;border:none!important;clip-path:polygon(50% 0%,62% 36%,100% 36%,69% 58%,80% 96%,50% 72%,20% 96%,31% 58%,0% 36%,38% 36%)!important;filter:drop-shadow(0 0 0.8px #2b1a00)!important;}
+  .mg-star{width:10px!important;height:10px!important;border-radius:50% 50% 42% 42%!important;background:radial-gradient(circle at 36% 32%,#8b5a3c 0%,#4e2a18 58%,#2c160b 100%)!important;border:1.2px solid #ffd43b!important;box-shadow:0 0 0 0.6px #2b1a00!important;}
   .mg-key{width:13px!important;height:9px!important;background:none!important;border:none!important;border-radius:0!important;transform:none!important;clip-path:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;filter:none!important;}
   .mg-key svg{width:100%!important;height:100%!important;display:block!important;overflow:visible!important;}
   .mg-hole{background:#141820!important;border:1.5px solid #63e6be!important;border-radius:50% 50% 1px 1px!important;}
@@ -3882,7 +3882,7 @@
 <div id="pipe-prompt" aria-live="polite">↓ PIPE</div>
 <button type="button" id="hide-prompt" aria-live="polite">HIDE</button>
 <div id="water-alert" aria-live="polite">WATER RISING — CLIMB UP!</div>
-<div id="secret-badge" aria-live="polite"><span id="secret-badge-txt">BASEMENT — Nab the Relic!</span><button id="secret-exit-btn" type="button">EXIT</button></div>
+<div id="secret-badge" aria-live="polite"><span id="secret-badge-txt">BASEMENT — Unlock Costume!</span><button id="secret-exit-btn" type="button">EXIT</button></div>
 <div id="unlock-code-modal" role="dialog" aria-label="Enter Unlock Code">
   <div class="uc-card" id="uc-card">
     <div class="uc-title">🔑 UNLOCK CODE</div>
@@ -3935,7 +3935,7 @@
   <canvas id="minimap-canvas" width="168" height="92"></canvas>
   <span id="minimap-pill" aria-hidden="true">🗺</span>
 </div>
-<div id="minimap-legend" aria-hidden="true"><span class="ml-item"><span class="ml-ico ml-chef"></span>Chef</span><span class="ml-item"><span class="ml-ico ml-clean"></span>Cleaner</span><span class="ml-item"><span class="ml-ico ml-hole"></span>Hole</span><span class="ml-item"><span class="ml-ico ml-pizza"></span>Pizza</span><span class="ml-item"><span class="ml-ico ml-star"></span>Star</span></div>
+<div id="minimap-legend" aria-hidden="true"><span class="ml-item"><span class="ml-ico ml-chef"></span>Chef</span><span class="ml-item"><span class="ml-ico ml-clean"></span>Cleaner</span><span class="ml-item"><span class="ml-ico ml-hole"></span>Hole</span><span class="ml-item"><span class="ml-ico ml-pizza"></span>Pizza</span><span class="ml-item"><span class="ml-ico ml-star"></span>Truffle</span></div>
 
   <!-- === 4-PANEL WOBBLY SLAPSTICK COMIC INTRO (TEXT-FREE!) === -->
   <div id="story-overlay" class="hidden" role="dialog" aria-label="Level Story Intro">
@@ -3969,7 +3969,7 @@
         <span class="hearts" id="hud-hearts">❤️❤️</span>
         <span class="stat" title="Crumbs (+50 each · All = +500 &amp; Zoom Boost)">🥐 <span class="num" id="hud-crumbs">0/0</span></span>
         <span class="stat" title="Pizza Slices (+150 each · All = +750 &amp; +1 Heart)">🍕 <span class="num" id="hud-mini">0/0</span></span>
-        <span class="stat" title="Bonus Stars (+300 gem pickups)">⭐ <span class="num" id="hud-stars">0/0</span></span>
+        <span class="stat" title="Sparkling Truffles (+300 each · All = +600 Bonus)"><svg class="hud-truffle-ico" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0"><path d="M5.5 16.5L7 21h10l1.5-4.5z" fill="#f5c542" stroke="#5c3d00" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.5 16.5l.6 4.5M12 16.5v4.5M15.5 16.5l-.6 4.5" stroke="#c98e12" stroke-width="0.9"/><ellipse cx="12" cy="12.2" rx="6.8" ry="5.6" fill="#5c311c" stroke="#2a1409" stroke-width="1.1"/><ellipse cx="10.2" cy="10.2" rx="2.8" ry="1.8" fill="#8b5235" opacity="0.65"/><circle cx="14.6" cy="11.2" r="0.85" fill="#ffe066"/><circle cx="9.6" cy="13.8" r="0.7" fill="#ffd43b"/><circle cx="13.0" cy="14.2" r="0.65" fill="#fff3bf"/><path d="M18.2 3.4l.75 2.15L21.1 6.3l-2.15.75-.75 2.15-.75-2.15-2.15-.75 2.15-.75z" fill="#fff3bf" stroke="#b8860b" stroke-width="0.5"/></svg> <span class="num" id="hud-stars">0/0</span></span>
         <span class="stat" title="Golden Key (unlocks Vault)">🔑 <span class="num" id="hud-key">0/1</span></span>
         <span class="stat">⏱ <span class="num" id="hud-time">0.0s</span></span>
         <span class="stat score-pill">🏆 <span class="num" id="hud-score">0</span></span>
@@ -4073,7 +4073,7 @@
           <span class="v113-mg-chip"><i class="mg-ico mg-vault"></i>Vault Cheese <b>+1,000</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-mini"></i>Pizza Slice <b>+150</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-crumb"></i>Crumb <b>+50</b></span>
-          <span class="v113-mg-chip"><i class="mg-ico mg-star"></i>Star <b>+300</b></span>
+          <span class="v113-mg-chip"><i class="mg-ico mg-star"></i>Truffle <b>+300</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-key" aria-hidden="true"><svg viewBox="0 0 24 14" xmlns="http://www.w3.org/2000/svg"><path fill="#facc15" stroke="#1e293b" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd" d="M6.5 1.8a5.2 5.2 0 1 0 4.65 7.5H16.2v3.1h2.4V9.3h1.6v3.6h2.4V6.2H11.15A5.2 5.2 0 0 0 6.5 1.8zm0 3.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></i>Key <b>+500</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-hole"></i>Hole <b>×2</b></span>
           <span class="v113-mg-chip"><i class="mg-ico mg-chef"></i>Chef</span>
@@ -4174,7 +4174,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.52';
+const GAME_VERSION = 'v.1.53';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -5921,6 +5921,203 @@ function buildPizzaSlicePickup(isStaticPlate){
   }
   return g;
 }
+
+// V153: High-quality procedural Croissant, Sparkling Truffle & Costume Unlock 3D pickups
+function buildCroissantPickup(){
+  const g=new THREE.Group();
+  const crustM=new THREE.MeshStandardMaterial({color:0xdf9436,emissive:0x6b3a00,emissiveIntensity:0.20,roughness:0.32,metalness:0.06});
+  const ridgeM=new THREE.MeshStandardMaterial({color:0xa85f19,roughness:0.54,metalness:0.04});
+  // 7 overlapping puffed crescent segments sweeping ~195 degrees into pointed horns
+  const n=7;
+  for(let i=0;i<n;i++){
+    const t=i/(n-1); // 0..1
+    const ang=-1.70+t*3.40;
+    const mid=1-Math.abs(t-0.5)*2; // 0 at horns -> 1 at center
+    const rArc=0.205;
+    const sx=Math.sin(ang)*rArc;
+    const sz=Math.cos(ang)*rArc-0.06;
+    const segR=0.055+mid*0.088;
+    const segL=0.095+mid*0.055;
+    const seg=new THREE.Mesh(new THREE.SphereGeometry(segR,10,8),crustM);
+    seg.scale.set(0.92,0.82,1.18+(1-mid)*0.22);
+    seg.position.set(sx,0,sz);
+    seg.rotation.y=ang;
+    g.add(seg);
+    if(i>0&&i<n){
+      const rAng=-1.70+(t-0.5/(n-1))*3.40;
+      const rr=0.050+(1-Math.abs((t-0.5/(n-1))-0.5)*2)*0.080;
+      const seam=new THREE.Mesh(new THREE.TorusGeometry(rr*0.92,0.014,6,10),ridgeM);
+      seam.position.set(Math.sin(rAng)*rArc,0.005,Math.cos(rAng)*rArc-0.06);
+      seam.rotation.y=rAng+Math.PI/2;
+      g.add(seam);
+    }
+  }
+  g.rotation.x=0.32;
+  g.scale.setScalar(1.08);
+  g.userData.isCroissantPickup=true;
+  return g;
+}
+
+let _truffleTexCache=null;
+function _getTruffleTex(){
+  if(_truffleTexCache)return _truffleTexCache;
+  const cv=document.createElement('canvas');cv.width=128;cv.height=128;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#4a2614';ctx.fillRect(0,0,128,128);
+  // Subtle cocoa mottling
+  for(let i=0;i<55;i++){
+    const x=(i*37)%128,y=(i*71)%128,r=4+(i%8);
+    ctx.fillStyle=i%3===0?'rgba(102,56,32,0.42)':(i%2===0?'rgba(42,18,8,0.45)':'rgba(130,78,46,0.25)');
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  // Sparkling gold-leaf & sugar dusting flecks
+  for(let i=0;i<26;i++){
+    const x=(i*53+17)%124+2,y=(i*89+11)%124+2,r=1.3+(i%3)*0.9;
+    ctx.fillStyle=i%4===0?'#fff3bf':'#ffd43b';
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  _truffleTexCache=tex;return tex;
+}
+
+function buildTrufflePickup(){
+  const g=new THREE.Group();
+  const foilM=new THREE.MeshStandardMaterial({color:0xf5c542,emissive:0x7a5200,emissiveIntensity:0.22,metalness:0.86,roughness:0.22});
+  const trufM=new THREE.MeshStandardMaterial({map:_getTruffleTex(),color:0x6e3b22,emissive:0x2b1407,emissiveIntensity:0.18,roughness:0.52,metalness:0.10});
+  const goldSpeckM=new THREE.MeshBasicMaterial({color:0xfff3bf});
+  // Fluted gold foil cup at bottom
+  const cup=new THREE.Mesh(new THREE.CylinderGeometry(0.285,0.205,0.16,12),foilM);
+  cup.position.set(0,-0.16,0);g.add(cup);
+  const cupRim=new THREE.Mesh(new THREE.TorusGeometry(0.285,0.028,6,12),foilM);
+  cupRim.rotation.x=Math.PI/2;cupRim.position.set(0,-0.08,0);g.add(cupRim);
+  // Gourmet bumpy cocoa truffle dome
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(0.275,14,12),trufM);
+  dome.scale.set(1.0,0.88,1.0);dome.position.set(0,0.08,0);g.add(dome);
+  // Subtle drizzled gold swirl collar
+  const swirl=new THREE.Mesh(new THREE.TorusGeometry(0.20,0.022,6,14),foilM);
+  swirl.rotation.x=Math.PI/2-0.38;swirl.position.set(0,0.18,0);g.add(swirl);
+  // 4 orbiting gold diamond-glint sparkle motes
+  const sparkles=[];
+  for(let i=0;i<4;i++){
+    const ang=i*Math.PI/2;
+    const sp=new THREE.Mesh(new THREE.OctahedronGeometry(0.065,0),goldSpeckM);
+    sp.position.set(Math.cos(ang)*0.40,0.14+(i%2===0?0.08:-0.05),Math.sin(ang)*0.40);
+    g.add(sp);sparkles.push(sp);
+  }
+  g.userData.sparkles=sparkles;
+  g.userData.isTrufflePickup=true;
+  g.scale.setScalar(1.08);
+  return g;
+}
+
+function buildCostumeUnlockPickup(lvId){
+  const g=new THREE.Group();
+  const goldM=new THREE.MeshStandardMaterial({color:0xffd43b,emissive:0xd98a00,emissiveIntensity:0.35,metalness:0.85,roughness:0.22});
+  const whiteM=new THREE.MeshStandardMaterial({color:0xf8f9fa,roughness:0.42});
+  const redM=new THREE.MeshStandardMaterial({color:0xd6333c,roughness:0.45});
+  const darkM=new THREE.MeshStandardMaterial({color:0x2b303a,roughness:0.55});
+  if(lvId==='paris'){
+    // Bistro Beret: plush tilted crimson beret + dark band + stem
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(0.36,16,12),redM);
+    cap.scale.set(1.18,0.44,1.12);cap.position.set(0,0.04,0);cap.rotation.z=-0.16;g.add(cap);
+    const band=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.055,8,16),darkM);
+    band.rotation.x=Math.PI/2;band.position.set(0,-0.06,0);band.rotation.y=0.05;g.add(band);
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.03,0.12,8),redM),0.04,0.22,0).rotation.z=-0.18;
+  }else if(lvId==='italy'){
+    // Chef Toque: tall pleated puffy white chef hat + red trim ribbon
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.26,0.28,16),whiteM),0,-0.04,0);
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.265,0.036,8,16),redM),0,-0.14,0).rotation.x=Math.PI/2;
+    [[0,0.22,0,0.22],[0.15,0.18,0.09,0.15],[-0.15,0.18,0.09,0.15],[0.12,0.18,-0.12,0.14],[-0.12,0.18,-0.12,0.14]].forEach(([x,y,z,r])=>{
+      addP(g,new THREE.Mesh(new THREE.SphereGeometry(r,12,10),whiteM),x,y,z);
+    });
+  }else if(lvId==='japan'){
+    // Hachimaki Headband: white cloth ring + red sun badge + twin trailing tails
+    const hBand=new THREE.Mesh(new THREE.TorusGeometry(0.30,0.075,10,20),whiteM);
+    hBand.rotation.x=Math.PI/2;g.add(hBand);
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.095,0.095,0.04,14),redM),0,0,0.34).rotation.x=Math.PI/2;
+    addP(g,new THREE.Mesh(new THREE.BoxGeometry(0.11,0.03,0.32),whiteM),-0.08,-0.05,-0.38).rotation.set(0.38,0.22,0);
+    addP(g,new THREE.Mesh(new THREE.BoxGeometry(0.11,0.03,0.32),whiteM),0.08,-0.05,-0.38).rotation.set(0.38,-0.22,0);
+  }else if(lvId==='australia'){
+    // Outback Sun Hat: wide curved khaki hat + leather band + hanging corks
+    const khakiM=new THREE.MeshStandardMaterial({color:0xb5986e,roughness:0.65});
+    const leatherM=new THREE.MeshStandardMaterial({color:0x6b4226,roughness:0.55});
+    const brim=new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.48,0.05,18),khakiM);
+    brim.position.set(0,-0.06,0);g.add(brim);
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.26,0.26,14),khakiM),0,0.08,0);
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.245,0.032,6,16),leatherM),0,-0.02,0).rotation.x=Math.PI/2;
+    for(let i=0;i<4;i++){
+      const a=i*Math.PI/2+0.4;
+      addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.08,8),leatherM),Math.cos(a)*0.40,-0.15,Math.sin(a)*0.40);
+    }
+  }else if(lvId==='russia'){
+    // Snow Ushanka: winter slate hat + plush white fur flaps + gold star badge
+    const iceM=new THREE.MeshStandardMaterial({color:0x4a6680,roughness:0.58});
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.30,0.28,14),iceM),0,0.04,0);
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.29,0.085,10,16),whiteM),0,-0.05,0).rotation.x=Math.PI/2;
+    addP(g,new THREE.Mesh(new THREE.BoxGeometry(0.10,0.28,0.20),whiteM),-0.30,-0.08,0).rotation.z=0.12;
+    addP(g,new THREE.Mesh(new THREE.BoxGeometry(0.10,0.28,0.20),whiteM),0.30,-0.08,0).rotation.z=-0.12;
+    addP(g,new THREE.Mesh(new THREE.OctahedronGeometry(0.075,0),goldM),0,0.08,0.32);
+  }else if(lvId==='germany'){
+    // Alpine Scarf & Vest: olive vest torso + crimson woven scarf + gold buttons
+    const oliveM=new THREE.MeshStandardMaterial({color:0x526b3f,roughness:0.58});
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.26,0.42,12),oliveM),0,-0.02,0);
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.20,0.065,8,16),redM),0,0.18,0).rotation.x=Math.PI/2;
+    addP(g,new THREE.Mesh(new THREE.BoxGeometry(0.12,0.28,0.06),redM),0.10,0.02,0.22).rotation.z=-0.18;
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.032,8,6),goldM),-0.06,-0.06,0.24);
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.032,8,6),goldM),-0.06,-0.16,0.25);
+  }else if(lvId==='venice'){
+    // Striped Sailor Tee: navy & white stripes + gold anchor badge
+    const navyM=new THREE.MeshStandardMaterial({color:0x1c3a6e,roughness:0.48});
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.24,0.11,14),navyM),0,0.14,0);
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.25,0.11,14),whiteM),0,0.03,0);
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.26,0.11,14),navyM),0,-0.08,0);
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.27,0.10,14),whiteM),0,-0.185,0);
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.065,0.018,6,12),goldM),0,0.03,0.27);
+  }else if(lvId==='kyoto'){
+    // Matcha Bamboo Pack: dual bamboo matcha canisters + warm rope strap
+    const matchM=new THREE.MeshStandardMaterial({color:0x5f9154,roughness:0.46});
+    const ropeM=new THREE.MeshStandardMaterial({color:0xc9a063,roughness:0.68});
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.44,12),matchM),-0.13,0,0);
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.44,12),matchM),0.13,0,0);
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.115,0.02,6,12),ropeM),-0.13,0.11,0).rotation.x=Math.PI/2;
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.115,0.02,6,12),ropeM),0.13,0.11,0).rotation.x=Math.PI/2;
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.115,0.02,6,12),ropeM),-0.13,-0.11,0).rotation.x=Math.PI/2;
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.115,0.02,6,12),ropeM),0.13,-0.11,0).rotation.x=Math.PI/2;
+    addP(g,new THREE.Mesh(new THREE.BoxGeometry(0.32,0.05,0.08),ropeM),0,0,0.12);
+  }else if(lvId==='amsterdam'){
+    // Midnight Tulip Cape: indigo flared cape + coral-pink tulip clasp
+    const indigoM=new THREE.MeshStandardMaterial({color:0x2b344d,roughness:0.46,metalness:0.18});
+    const tulipM=new THREE.MeshStandardMaterial({color:0xf06595,emissive:0xc2255c,emissiveIntensity:0.25,roughness:0.35});
+    addP(g,new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.36,0.42,14),indigoM),0,-0.02,0);
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.18,0.04,8,14),goldM),0,0.19,0).rotation.x=Math.PI/2;
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.085,10,8),tulipM),0,0.16,0.22);
+    addP(g,new THREE.Mesh(new THREE.ConeGeometry(0.05,0.09,8),tulipM),-0.05,0.23,0.22).rotation.z=0.32;
+    addP(g,new THREE.Mesh(new THREE.ConeGeometry(0.05,0.09,8),tulipM),0.05,0.23,0.22).rotation.z=-0.32;
+  }else{
+    // alpine (or fallback): Golden Chonky Mouse figurine!
+    const furM=new THREE.MeshStandardMaterial({color:0xf4c430,emissive:0xb8860b,emissiveIntensity:0.28,metalness:0.78,roughness:0.22});
+    const bellyM=new THREE.MeshStandardMaterial({color:0xfff3bf,roughness:0.38});
+    const pinkM=new THREE.MeshStandardMaterial({color:0xff9aa2,roughness:0.45});
+    const body=new THREE.Mesh(new THREE.SphereGeometry(0.24,14,12),furM);
+    body.scale.set(1.12,0.96,1.08);body.position.set(0,-0.05,0);g.add(body);
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.14,10,8),bellyM),0,-0.07,0.16);
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.16,12,10),furM),0,0.16,0.12);
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.09,10,8),furM),-0.13,0.28,0.08);
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.09,10,8),furM),0.13,0.28,0.08);
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.055,8,6),pinkM),-0.13,0.28,0.13);
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.055,8,6),pinkM),0.13,0.28,0.13);
+    addP(g,new THREE.Mesh(new THREE.SphereGeometry(0.036,8,6),pinkM),0,0.15,0.28);
+    addP(g,new THREE.Mesh(new THREE.TorusGeometry(0.14,0.025,6,14,Math.PI*1.3),pinkM),0,-0.12,-0.22).rotation.y=Math.PI/2;
+  }
+  // Delicate floating golden orbit ring around the costume pickup (zero obstruction)
+  const oRing=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.022,6,24),goldM);
+  oRing.rotation.x=Math.PI/2-0.25;oRing.position.set(0,0.0,0);g.add(oRing);
+  g.userData.orbitRing=oRing;
+  g.userData.halfH=0.38; // Safe vertical half-height bound across all 10 costumes
+  g.scale.setScalar(1.06);
+  return g;
+}
+
 const SIGNATURE_CHEESES={
   paris:    {name:'Creamy Brie',           shape:'wedge', rind:0xf2ece1, core:0xf7e3a1, hole:0xe8c96b},
   italy:    {name:'Aged Parmigiano',       shape:'wheel', rind:0xc47b27, core:0xf2c968, hole:0xdba844},
@@ -7035,9 +7232,9 @@ class WorldTourUltimateFinal{
   _cutMat(arr,opts){const m=new THREE.MeshStandardMaterial({...opts,transparent:true,opacity:1,depthWrite:true});arr.push(m);return m;}
   _addColl(type,x,y,z){
     let m;
-    if(type==='crumb')m=new THREE.Mesh(new THREE.OctahedronGeometry(.20,1),new THREE.MeshStandardMaterial({color:0xfff3bf,emissive:0xf4a261,emissiveIntensity:.35,roughness:.42}));
+    if(type==='crumb')m=buildCroissantPickup();
     else if(type==='mini'){m=buildPizzaSlicePickup();m.scale.setScalar(0.76);}
-    else m=new THREE.Mesh(new THREE.OctahedronGeometry(.38,0),new THREE.MeshStandardMaterial({color:0xffeb66,emissive:0xffaa2b,emissiveIntensity:.65,metalness:.75,roughness:.18}));
+    else m=buildTrufflePickup();
     m.position.set(x,y,z);this.worldG.add(m);
     // V40: Colorblind-friendly pulsing white/cream-gold ground ring halo + rising glint sparkle!
     const fy=this._getSurfaceFloorY?this._getSurfaceFloorY(x,z):0;
@@ -12723,7 +12920,10 @@ class WorldTourUltimateFinal{
     if(wsr)wsr.innerHTML=`<span class="star-chip ${starTime?'on':''}">⏱ Time</span><span class="star-chip ${starNoHit?'on':''}">❤️ No Hits</span><span class="star-chip ${starGhost?'on':''}">👻 Ghost Stealth</span>`;
     const _diaGot=Boolean(this._gotDiamondThisRun||stGet('wt4Diamond_'+L.id)==='1');
     const _wrm=document.getElementById('win-replay-medals');
-    if(_wrm)_wrm.innerHTML=`<span class="wm-medal-pill earned"><span class="wm-mk">🏁</span>Level Clear ✓</span><span class="wm-medal-pill ${starNoHit?'earned':''}"><span class="wm-mk">🛡️</span>Zero Hits ${starNoHit?'✓':'○'}</span><span class="wm-medal-pill ${_diaGot?'earned':''}"><span class="wm-mk">💎</span>Diamond Found ${_diaGot?'✓':'○'}</span>`;
+    const _wiWin=(typeof WARDROBE_ITEMS!=='undefined')?WARDROBE_ITEMS.find(w=>w.id===L.id):null;
+    const _wiLabel=_wiWin?_wiWin.name:'Costume Unlocked';
+    const _wiIco=_wiWin?(_wiWin.ico||'🎁'):'🎁';
+    if(_wrm)_wrm.innerHTML=`<span class="wm-medal-pill earned"><span class="wm-mk">🏁</span>Level Clear ✓</span><span class="wm-medal-pill ${starNoHit?'earned':''}"><span class="wm-mk">🛡️</span>Zero Hits ${starNoHit?'✓':'○'}</span><span class="wm-medal-pill ${_diaGot?'earned':''}"><span class="wm-mk">${_wiIco}</span>${_wiLabel} ${_diaGot?'✓':'○'}</span>`;
     const ws=document.getElementById('win-sub');if(ws){ws.textContent='';ws.style.display='none';}
     const ub=document.getElementById('win-unlock-badge');if(ub){ub.classList.toggle('show',!!this._justUnlockedNew);if(this._justUnlockedNew&&this.audio.unlockLevel)this.audio.unlockLevel();}
     const _spdBonus=Math.max(0,Math.round(((L.goldT||65)-this.elapsed)*20));
@@ -13744,7 +13944,7 @@ class WorldTourUltimateFinal{
     // V47: Cached procedural CanvasTextures (riveted copper, damp mossy brick, shimmering water!)
     const _secTex=this._getSecretTextures();
     const wallM=new THREE.MeshStandardMaterial({map:_secTex.brick,color:cfg.wallCol,roughness:.88,metalness:.06});
-    const floorM=new THREE.MeshStandardMaterial({map:_secTex.copper,color:0x4a4350,roughness:.76,metalness:.25});
+    const floorM=new THREE.MeshStandardMaterial({map:_secTex.floor,color:0xd8d1c8,roughness:.84,metalness:.08});
     const platM=new THREE.MeshStandardMaterial({map:_secTex.copper,color:cfg.platCol,roughness:.44,metalness:.55});
     const topM=new THREE.MeshStandardMaterial({map:_secTex.copper,color:0xffd43b,metalness:.72,roughness:.24});
     const shaftH=cfg.plats*cfg.stepDy+6.5;
@@ -13783,7 +13983,7 @@ class WorldTourUltimateFinal{
       mm.position.set((mi%2===0?-5.5:5.5)+Math.sin(mi)*1.4,0.8+mi*1.4,-4.5);rg.add(mm);
       this.secretMist.push({m:mm,baseY:0.6,maxY:shaftH-1.0,spd:0.42+mi*0.05,ph:mi*1.2});
     }
-    // Shimmering rising water mesh + crisp white foam rim (hidden/drained until Relic is grabbed!)
+    // Shimmering rising water mesh + crisp white foam rim (hidden/drained until Platform 0 Pressure Plate!)
     const wMat=new THREE.MeshBasicMaterial({map:_secTex.water,color:0x26b2e8,transparent:true,opacity:0.62,side:THREE.DoubleSide,depthWrite:false});
     const wMesh=new THREE.Mesh(new THREE.BoxGeometry(17.2,1.0,14.2),wMat);
     wMesh.position.set(0,-0.85,0);rg.add(wMesh);
@@ -13792,17 +13992,18 @@ class WorldTourUltimateFinal{
     this.secretWater={mesh:wMesh,tex:_secTex.water,y:-0.35,active:false,spd:cfg.waterSpd,chaseSpd:cfg.waterSpd,surgeSpd:cfg.waterSpd*0.52,mode:'off',maxY:cfg.plats*cfg.stepDy+2.5};
     // V145: Valves removed on ALL 10 levels — Diamond is grab-able immediately; Platform 0 Pressure Plate is the sole rising-water trigger!
     this.secretValves=[];
-    // Bottom Cosmetic Relic Pedestal (at far side of basement floor -> triggers RISING WATER!)
-    this.secretPedestal={x:rx,y:0,z:rz-4.0,got:false};
+    // Bottom Costume Unlock Pedestal (at far side of basement floor; pickup floats cleanly ABOVE top y=0.58!)
+    this.secretPedestal={x:rx,y:0,z:rz-4.0,got:false,topY:0.58,baseY:1.48,bobAmp:0.10};
     const pedG=new THREE.Group();pedG.position.set(0,0,-4.0);rg.add(pedG);
     addP(pedG,new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.62,0.58,14),new THREE.MeshStandardMaterial({color:0xf8f9fa,roughness:.35})),0,0.29,0);
-    const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.62,0),new THREE.MeshStandardMaterial({color:0x66f7ff,emissive:0x22b8cf,emissiveIntensity:1.15,metalness:.85,roughness:.12}));
-    gem.position.set(0,1.28,0);pedG.add(gem);this.secretPedestal.gem=gem;
+    addP(pedG,new THREE.Mesh(new THREE.TorusGeometry(0.54,0.045,8,20),new THREE.MeshStandardMaterial({color:0xffd43b,metalness:.82,roughness:.24})),0,0.57,0).rotation.x=Math.PI/2;
+    const gem=buildCostumeUnlockPickup(L.id);
+    gem.position.set(0,1.48,0);pedG.add(gem);this.secretPedestal.gem=gem;
     this._bonusBeamObjs=[];
-    const gemRing=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.08,8,24),new THREE.MeshBasicMaterial({color:0x66f7ff,transparent:true,opacity:0.82}));
+    const gemRing=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.075,8,24),new THREE.MeshBasicMaterial({color:0xffd43b,transparent:true,opacity:0.82}));
     gemRing.rotation.x=Math.PI/2;gemRing.position.set(0,0.06,0);pedG.add(gemRing);
-    const gemBeam=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.68,7.5,14,1,true),new THREE.MeshBasicMaterial({color:0x66f7ff,transparent:true,opacity:0.18,side:THREE.DoubleSide,depthWrite:false}));
-    gemBeam.position.set(0,4.1,0);pedG.add(gemBeam);
+    const gemBeam=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.68,7.5,14,1,true),new THREE.MeshBasicMaterial({color:0xffe066,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));
+    gemBeam.position.set(0,4.2,0);pedG.add(gemBeam);
     this.secretPedestal.ring=gemRing;this.secretPedestal.beam=gemBeam;
     this._bonusBeamObjs.push(gemBeam,gemRing);
     if(this._getUnlockedOutfits&&this._getUnlockedOutfits().includes(L.id)){
@@ -13929,9 +14130,22 @@ class WorldTourUltimateFinal{
     cpx.fillStyle=cg;cpx.fillRect(0,0,128,128);
     cpx.strokeStyle='rgba(40,20,10,0.45)';cpx.lineWidth=3;cpx.strokeRect(2,2,124,124);
     for(let i=0;i<16;i++){cpx.fillStyle='rgba(255,245,220,0.08)';cpx.fillRect(0,i*8,128,2);}
-    cpx.fillStyle='#4a2c18';
-    [[12,12],[116,12],[12,116],[116,116],[64,12],[64,116],[12,64],[116,64]].forEach(([bx,by])=>{cpx.beginPath();cpx.arc(bx,by,4,0,Math.PI*2);cpx.fill();});
+    // V153: Clean brushed copper/wood plate (removed giant r=4 dark rivet dots that looked like stray floor shadows!)
+    cpx.fillStyle='rgba(255,245,220,0.06)';cpx.fillRect(4,4,120,3);
     const copper=new THREE.CanvasTexture(cp);copper.wrapS=copper.wrapT=THREE.RepeatWrapping;
+    // Clean slate/stone tile texture for bonus basement floor (zero stray dark dots)
+    const fl=document.createElement('canvas');fl.width=128;fl.height=128;
+    const flx=fl.getContext('2d');
+    flx.fillStyle='#6c6670';flx.fillRect(0,0,128,128);
+    for(let row=0;row<2;row++){
+      for(let col=0;col<2;col++){
+        flx.fillStyle=(row+col)%2===0?'#7c757f':'#736c76';
+        flx.fillRect(col*64+2,row*64+2,60,60);
+      }
+    }
+    flx.strokeStyle='rgba(40,36,44,0.32)';flx.lineWidth=2;
+    flx.beginPath();flx.moveTo(64,0);flx.lineTo(64,128);flx.moveTo(0,64);flx.lineTo(128,64);flx.stroke();
+    const floor=new THREE.CanvasTexture(fl);floor.wrapS=floor.wrapT=THREE.RepeatWrapping;floor.repeat.set(5,4);
 
     // Damp mossy basement brick wall with vertical water streaks
     const br=document.createElement('canvas');br.width=128;br.height=128;
@@ -13956,7 +14170,7 @@ class WorldTourUltimateFinal{
     for(let i=0;i<6;i++){wtx.beginPath();wtx.arc((i*29)%128,(i*47)%128,18+i*3,0,Math.PI*2);wtx.stroke();}
     const water=new THREE.CanvasTexture(wt);water.wrapS=water.wrapT=THREE.RepeatWrapping;water.repeat.set(2,2);
 
-    this._secTex={copper,brick,water};
+    this._secTex={copper,floor,brick,water};
     return this._secTex;
   }
   _updSecretPlatforms(dt){
@@ -14136,7 +14350,7 @@ class WorldTourUltimateFinal{
     const pp=document.getElementById('pipe-prompt');if(pp)pp.classList.remove('show');
     const sb=document.getElementById('secret-badge');if(sb)sb.classList.add('show');
     const bt=document.getElementById('secret-badge-txt');
-    if(bt)bt.textContent='💎 BASEMENT — Grab the Diamond!';
+    if(bt){const _wi=(typeof WARDROBE_ITEMS!=='undefined'&&LEVELS[this.lvIdx])?WARDROBE_ITEMS.find(w=>w.id===LEVELS[this.lvIdx].id):null;const _gotC=Boolean(this.secretPedestal&&this.secretPedestal.got)||(this._getUnlockedOutfits&&LEVELS[this.lvIdx]&&this._getUnlockedOutfits().includes(LEVELS[this.lvIdx].id));bt.textContent=(_wi&&!_gotC)?`${_wi.ico||'🎁'} BASEMENT — Grab the ${_wi.name}!`:'BASEMENT — Climb to the exit pipe!';}
   }
   _hideBonusBeams(dispose=false){
     const _kill=(o)=>{
@@ -14255,7 +14469,7 @@ class WorldTourUltimateFinal{
       else if(this.audio&&this.audio.star)this.audio.star();
       if(this.pt&&this.player)this.pt.spawn(this.player.pos,0xffe066,22,{sp:6.2,up:5.2,life:0.85});
       const el=document.getElementById('hud-stars');if(el){el.classList.remove('hud-gold-pop');void el.offsetWidth;el.classList.add('hud-gold-pop');}
-      this._showToast('⭐ ALL STARS! +600 BONUS!','cat',2900);
+      this._showToast('🍫 ALL TRUFFLES! +600 BONUS!','cat',2900);
     }
     const allC=(c1===0||this._crumbDone),allM=(m1===0||this._pizzaDone),allS=(s1===0||this._starDone);
     if((c1+m1+s1)>0&&allC&&allM&&allS&&!this._masterDone){
@@ -14264,7 +14478,7 @@ class WorldTourUltimateFinal{
       if(this.audio&&this.audio.allCompleteFanfare)this.audio.allCompleteFanfare();
       if(this.pt&&this.player)this.pt.spawn(this.player.pos,0xffe066,34,{sp:7.8,up:6.8,life:1.1});
       this._triggerCompleteHighlight();
-      this._showToast('★ 100% COLLECTED! +1,000 BONUS! ★','complete',3800);
+      this._showToast('100% COLLECTED! +1,000 BONUS!','complete',3800);
     }
   }
   _setIntroMarkersVisible(show){
@@ -14645,29 +14859,29 @@ class WorldTourUltimateFinal{
       ctx.strokeRect(cx-s*0.5,cz-s*0.5,s,s);
     }
 
-    // Pass 3 (TOP LAYER): ALL uncollected 0/4 Bonus Stars ★ ALWAYS rendered clearly on top!
+    // Pass 3 (TOP LAYER): ALL uncollected 0/4 Sparkling Truffles rendered clearly on top!
     if(this.colls){
       for(let i=0;i<this.colls.length;i++){
         const c=this.colls[i];
         if(c.got||c.type!=='star')continue;
         const cx=tx(c.x),cz=tz(c.z);
-        const r=5.6,ri=2.35;
+        // Gold foil rim halo for crisp luminance contrast
         ctx.fillStyle='#ffd43b';
         ctx.strokeStyle='#2b1a00';
-        ctx.lineWidth=1.15;
+        ctx.lineWidth=1.1;
         ctx.beginPath();
-        for(let k=0;k<10;k++){
-          const a=(k*Math.PI)/5-Math.PI/2,rad=k%2===0?r:ri;
-          if(k===0)ctx.moveTo(cx+Math.cos(a)*rad,cz+Math.sin(a)*rad);
-          else ctx.lineTo(cx+Math.cos(a)*rad,cz+Math.sin(a)*rad);
-        }
-        ctx.closePath();
+        ctx.arc(cx,cz,4.8,0,Math.PI*2);
         ctx.fill();
         ctx.stroke();
-        // Soft warm-ivory inner core dot for luminance pop
+        // Rich dark cocoa truffle dome
+        ctx.fillStyle='#5c311c';
+        ctx.beginPath();
+        ctx.arc(cx,cz,3.3,0,Math.PI*2);
+        ctx.fill();
+        // Tiny white-gold sparkle dot
         ctx.fillStyle='#fff9db';
         ctx.beginPath();
-        ctx.arc(cx,cz,1.45,0,Math.PI*2);
+        ctx.arc(cx-1.0,cz-1.1,1.15,0,Math.PI*2);
         ctx.fill();
       }
     }
@@ -15308,20 +15522,24 @@ class WorldTourUltimateFinal{
     const _wa=this._el('water-alert');
     if(this.inSecretRoom&&this.player){
       this._updSecretPlatforms(dt);
-      // V145: Diamond is grab-able immediately on the calm dry floor (water starts ONLY on Platform 0 Pressure Plate!)
+      // V153: Costume Unlock is grab-able immediately, floating cleanly above pedestal top (y=0.58)
       if(this.secretPedestal&&!this.secretPedestal.got){
         const sp=this.secretPedestal;
-        if(sp.gem){sp.gem.rotation.y+=dt*3.0;sp.gem.position.y=1.02+Math.sin(this.gt*3.8)*0.12;}
+        if(sp.gem){
+          sp.gem.rotation.y+=dt*2.4;
+          sp.gem.position.y=(sp.baseY||1.48)+Math.sin(this.gt*3.4)*(sp.bobAmp||0.10);
+          if(sp.gem.userData&&sp.gem.userData.orbitRing){sp.gem.userData.orbitRing.rotation.z+=dt*1.6;}
+        }
         if(Math.hypot(this.player.pos.x-sp.x,this.player.pos.z-sp.z)<1.25&&Math.abs(this.player.pos.y-sp.y)<1.6){
           sp.got=true;if(sp.gem)sp.gem.visible=false;this._hideBonusBeams(true);
           const res=this._unlockWardrobeItem(LEVELS[this.lvIdx].id);
           if(res.isNew)this._justBonusPipeNew=true;
           this._addScore(1000);
           this._gotDiamondThisRun=true;stSet('wt4Diamond_'+LEVELS[this.lvIdx].id,'1');this._vibrate([20,20,30,20,45]);if(this.audio&&this.audio.star)this.audio.star();
-          if(this.pt)this.pt.spawn(this._v3b.set(sp.x,sp.y+0.7,sp.z),0xffd43b,26,{sp:6.8,up:6.0,life:0.9});
+          if(this.pt)this.pt.spawn(this._v3b.set(sp.x,sp.y+1.2,sp.z),0xffd43b,26,{sp:6.8,up:6.0,life:0.9});
           const bt=this._el('secret-badge-txt');
-          if(bt)bt.textContent=(this.secretWater&&this.secretWater.active)?'💧 Water rising! Hit Platform 0 Plate & climb!':'💎 Relic nabbed! Step on Plate to start climb!';
-          if(this._showToast)this._showToast(`RELIC NABBED! +1,000 · ${res.item.name}!`);
+          if(bt)bt.textContent=(this.secretWater&&this.secretWater.active)?'💧 Water rising! Hit Platform 0 Plate & climb!':`${res.item.ico||'🎉'} ${res.item.name} unlocked! Step on Plate to climb!`;
+          if(this._showToast)this._showToast(`${res.item.name.toUpperCase()} UNLOCKED! +1,000`);
         }
       }
       // V144: Obvious Pressure Plate on Platform 0 triggers fast chase water rise!
@@ -15447,7 +15665,7 @@ class WorldTourUltimateFinal{
     if(this.keyM2&&this.keyM2.visible&&this.keyPos2){this.keyM2.rotation.y+=dt*2.6;this.keyM2.position.y=this.keyPos2.y+Math.sin(this.gt*3.8+1.5)*.16;if(this.keyM2.userData&&this.keyM2.userData.ring)this.keyM2.userData.ring.rotation.z+=dt*3.2;}
     if(this._updCrumblePlats&&!this.inSecretRoom&&this.state==='playing')this._updCrumblePlats(dt);
     if(this.sewerGlow)this.sewerGlow.material.opacity=this.hasCheese?.45+Math.sin(this.gt*6)*.22:.2;
-    this.colls.forEach(c=>{if(!c.got){const ph=this.gt*3.6+c.x;c.m.rotation.y+=dt*2.6;c.m.position.y=c.y+Math.sin(ph)*.12;if(c.halo){const sc=0.92+Math.sin(ph*1.2)*0.14;c.halo.scale.set(sc,sc,1);c.halo.material.opacity=0.45+0.35*(0.5+0.5*Math.sin(ph*1.2));}if(c.glint){const gp=(this.gt*1.15+Math.abs(c.x*0.3))%1;c.glint.position.y=c.y+0.25+gp*0.85;c.glint.rotation.y+=dt*5;c.glint.material.opacity=(1-gp)*0.92;}}});
+    this.colls.forEach(c=>{if(!c.got){const ph=this.gt*3.6+c.x;c.m.rotation.y+=dt*2.6;c.m.position.y=c.y+Math.sin(ph)*.12;if(c.m.userData&&c.m.userData.sparkles){c.m.userData.sparkles.forEach((sp,si)=>{const p2=this.gt*4.8+si*1.57;sp.scale.setScalar(0.72+Math.sin(p2)*0.34);sp.position.y=0.14+Math.sin(p2*0.8)*0.10;});}if(c.halo){const sc=0.92+Math.sin(ph*1.2)*0.14;c.halo.scale.set(sc,sc,1);c.halo.material.opacity=0.45+0.35*(0.5+0.5*Math.sin(ph*1.2));}if(c.glint){const gp=(this.gt*1.15+Math.abs(c.x*0.3))%1;c.glint.position.y=c.y+0.25+gp*0.85;c.glint.rotation.y+=dt*5;c.glint.material.opacity=(1-gp)*0.92;}}});
     if(this.lureT>0)this.lureT=Math.max(0,this.lureT-dt);
     if(this._updAbilityVfx)this._updAbilityVfx(dt);
     this.ambientPts.forEach(ap=>{ap.m.position.y-=ap.sp*dt;ap.m.position.x+=Math.sin(this.gt+ap.ph)*dt*.6;if(ap.m.position.y<.2)ap.m.position.y=12+Math.random()*3;});
