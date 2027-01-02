@@ -3705,6 +3705,56 @@
       font-size:10px!important;
     }
   }
+
+  /* === V150: KEN BURNS STORYBOARD MOTION + 3-MEDAL REPLAY SUMMARY === */
+  @keyframes v150KenBurns{
+    0%{opacity:0.25;transform:scale(1.0) translate3d(0%,0%,0);}
+    14%{opacity:1;}
+    100%{opacity:1;transform:scale(1.028) translate3d(-0.7%,-0.3%,0);}
+  }
+  .story-art-wrap img#story-img.v64-anim{
+    animation:v150KenBurns 6.2s cubic-bezier(.25,.46,.45,.94) forwards!important;
+    transform-origin:center center!important;
+    will-change:opacity,transform!important;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .story-art-wrap img#story-img.v64-anim{
+      animation:v64PanelFade 0.25s ease forwards!important;
+      transform:none!important;
+    }
+  }
+  #win-replay-medals{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px!important;
+    margin:6px 0 4px!important;
+    width:100%!important;
+  }
+  .wm-medal-pill{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:4px!important;
+    padding:4px 9px!important;
+    border-radius:999px!important;
+    font-size:11px!important;
+    font-weight:900!important;
+    letter-spacing:0.2px!important;
+    border:1.8px solid rgba(255,255,255,0.28)!important;
+    background:rgba(20,24,34,0.72)!important;
+    color:#adb5bd!important;
+  }
+  .wm-medal-pill.earned{
+    border-color:#ffd43b!important;
+    background:linear-gradient(180deg,rgba(82,62,18,0.92),rgba(48,34,10,0.92))!important;
+    color:#fff8d6!important;
+    box-shadow:0 0 10px rgba(255,212,59,0.28)!important;
+  }
+  .wm-medal-pill .wm-mk{
+    font-size:12px!important;
+    line-height:1!important;
+  }
 </style>
 </head>
 <body class="in-menu">
@@ -3947,6 +3997,7 @@
       <p id="win-sub" style="display:none"></p>
       <div class="win-unlock-badge" id="win-unlock-badge">🔓 Next Stop Unlocked!</div>
       <div class="star-row" id="win-stars-row"></div>
+      <div id="win-replay-medals" aria-label="Replay Medals Summary"></div>
       <div id="win-replay-unlocks" aria-live="polite"></div>
       <div id="win-tour-complete" aria-live="polite">
         <div class="wtc-scroll">
@@ -4019,7 +4070,7 @@
 (function(){
 'use strict';
 
-const GAME_VERSION = 'v.1.49';
+const GAME_VERSION = 'v.1.50';
 try{const _vb=document.getElementById('version-badge');if(_vb)_vb.textContent=GAME_VERSION;}catch(e){}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -12337,7 +12388,7 @@ class WorldTourUltimateFinal{
     const _bhb=document.getElementById('btn-home-back');if(_bhb)_bhb.addEventListener('click',()=>{this.audio.init();if(this.audio.uiClick)this.audio.uiClick();this._setTitleScreen('logo');});
     const _bCam=document.getElementById('btn-cam');if(_bCam)_bCam.addEventListener('click',()=>{this.camYaw=0;});
     document.getElementById('btn-mute').addEventListener('click',()=>{this.audio.setMuted(!this.audio.muted);this._syncMuteUI();});
-    document.getElementById('btn-story-skip').addEventListener('click',(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.audio.init();this._markStorySeen();if(this._rewatchMode){this._rewatchMode=false;this.showTitle('logo');}else{this.startWithSwoop();}});
+    document.getElementById('btn-story-skip').addEventListener('click',(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.audio.init();this._stopStorySfx();this._markStorySeen();if(this._rewatchMode){this._rewatchMode=false;this.showTitle('logo');}else{this.startWithSwoop();}});
     document.getElementById('btn-story-prev').addEventListener('click',(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.audio.init();this.advanceStory(-1);});
     document.getElementById('btn-story-next').addEventListener('click',(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.audio.init();this.advanceStory(1);});
     document.getElementById('story-art-wrap').addEventListener('click',(e)=>{
@@ -12417,42 +12468,87 @@ class WorldTourUltimateFinal{
     const bl=document.getElementById('t-lure');if(bl)bl.addEventListener('pointerdown',e=>{e.preventDefault();this.audio.init();if(this._awaitingFirstMove&&!this.inSecretRoom){this._awaitingFirstMove=false;this.audio.mode=this.hasCheese?'chase':'sneak';}this._throwLure();});
     // V38: SNEAK button removed; LURE is the sole tactical ability button
   }
+  _stopStorySfx(){
+    if(this._storySfxTimers&&this._storySfxTimers.length){
+      this._storySfxTimers.forEach(t=>{try{clearTimeout(t);}catch(e){}});
+    }
+    this._storySfxTimers=[];
+  }
+  _playStoryPageTurn(dir=1){
+    const a=this.audio;if(!a)return;
+    try{a.init();}catch(e){}
+    if(a.muted||!a.ctx)return;
+    try{
+      // Soft comic page-turn whoosh
+      a.noise(.11,.036,dir>=0?1650:1250,0);
+      a.tone(dir>=0?260:340,dir>=0?420:220,.09,'sine',.025,0,true);
+    }catch(e){}
+  }
   _playStorySfx(panelIdx){
+    this._stopStorySfx();
     const a=this.audio;if(!a)return;
     try{a.init();}catch(e){}
     if(a.muted||!a.ctx)return;
     const i=((panelIdx|0)%5+5)%5;
+    const _later=(ms,fn)=>{const id=setTimeout(()=>{if(this.state==='story'&&!a.muted&&a.ctx){try{fn();}catch(e){}}},ms);this._storySfxTimers.push(id);};
     try{
       if(i===0){
-        // Panel 1: jar pop! + startled rising whistle/ding
-        a.pluck(260,.08,.11,0,'sine',false);
-        a.tone(360,980,.18,'sine',.09,.04,true);
-        a.tone(1180,1420,.14,'triangle',.06,.18,true);
-        a.noise(.05,.045,2200,0.01);
+        // Panel 1 (Kitchen Jar): crisp glass clink + cheeky sniff/munch
+        a.pluck(2637,.22,.055,0,'sine',true);
+        a.pluck(3520,.18,.042,.045,'sine',true);
+        _later(180,()=>{a.noise(.045,.038,2600,0);a.tone(520,760,.06,'sine',.03,0,true);});
+        _later(310,()=>{a.noise(.04,.032,1900,0);a.pluck(310,.06,.045,0,'triangle',false);});
       }else if(i===1){
-        // Panel 2: fast whoosh + comical chef grumble/bonk double-thud
-        a.noise(.22,.075,1100,0);
-        a.tone(240,115,.16,'triangle',.065,.06,true);
-        a.kick(.11,.10);
-        a.tone(190,95,.14,'triangle',.09,.19,false);
-        a.tone(330,190,.12,'triangle',.052,.28,true);
+        // Panel 2 (Bistro Door Chase): comical door-slam + quick scamper
+        a.kick(.14,.11);
+        a.noise(.16,.075,680,0);
+        a.tone(185,78,.18,'triangle',.085,0,true);
+        _later(150,()=>{[0,55,110,165].forEach((ms,k)=>_later(ms,()=>a.noise(.03,.032,2300+k*240,0)));});
       }else if(i===2){
-        // Panel 3: sneaky tiptoe pizzicato + bright sparkly lightbulb ding!
-        [330,392,330].forEach((f,k)=>a.pluck(f,.09,.065,k*0.09,'triangle',false));
-        a.pluck(1318,.34,.095,.30,'sine',true);
-        a.pluck(1760,.36,.075,.36,'sine',true);
+        // Panel 3 (Mousehole Idea): bright sparkling lightbulb 'ding!'
+        [330,392].forEach((f,k)=>a.pluck(f,.08,.055,k*0.07,'triangle',false));
+        _later(170,()=>{
+          a.pluck(1318,.42,.095,0,'sine',true);
+          a.pluck(1760,.45,.075,.04,'sine',true);
+          a.pluck(2637,.32,.048,.09,'sine',true);
+        });
       }else if(i===3){
-        // Panel 4: mysterious tiptoe note + shimmering golden key twinkle arpeggio
-        a.pluck(294,.16,.07,0,'triangle',false);
-        [784,988,1175,1568,1976].forEach((f,k)=>a.pluck(f,.26,.065,.14+k*0.055,'sine',true));
+        // Panel 4 (Locked Cloche): sneaky brass padlock clunk + golden key sparkle
+        a.tone(240,120,.11,'triangle',.08,0,false);
+        a.noise(.06,.045,950,.02);
+        _later(160,()=>{[784,988,1175,1568,1976].forEach((f,k)=>a.pluck(f,.28,.062,k*0.055,'sine',true));});
       }else{
-        // Panel 5: upbeat cheese-heist mini fanfare + scamper pattering & comical angry horn!
-        [523,659,784,1046].forEach((f,k)=>a.pluck(f,.22,.085,k*0.065,'triangle',true));
-        [0.08,0.14,0.20,0.26].forEach((d,k)=>a.noise(.03,.032,2600+k*200,d));
-        a.tone(210,165,.28,'triangle',.062,.34,true);
-        a.tone(202,158,.28,'triangle',.045,.36,true);
+        // Panel 5 (Paris Escape): French-flavored accordion major-7th chord + joyful mouse squeak
+        [261.6,329.6,392.0,493.9,523.3].forEach((f,k)=>{
+          a.tone(f,f*1.004,.46,'triangle',.048,k*0.025,true);
+        });
+        _later(210,()=>{
+          a.tone(1420,2180,.10,'sine',.058,0,true);
+          a.tone(1680,2420,.085,.045,'sine',true);
+        });
       }
     }catch(e){}
+  }
+  _updateChasePulse(dt,active){
+    if(!active||this.state!=='playing'||this.hiddenUnder||this.inSecretRoom){
+      this._chasePulseT=0;
+      return;
+    }
+    const a=this.audio;if(!a||a.muted||!a.ctx)return;
+    this._chasePulseT=(this._chasePulseT||0)-dt;
+    if(this._chasePulseT<=0){
+      let dist=8;
+      if(this.chef&&this.chef.pos&&this.player&&this.player.pos){
+        dist=Math.hypot(this.chef.pos.x-this.player.pos.x,this.chef.pos.z-this.player.pos.z);
+      }
+      const interval=Math.max(0.46,Math.min(0.84,0.46+(dist/18)*0.38));
+      this._chasePulseT=interval;
+      try{
+        // Subtle rising heartbeat double-thump
+        a.tone(92,52,.09,'sine',.055,0,false);
+        a.tone(76,46,.075,'sine',.038,.11,false);
+      }catch(e){}
+    }
   }
   openStoryIntro(idx,isRewatch=false){
     this._rewatchMode=Boolean(isRewatch);
@@ -12473,7 +12569,7 @@ class WorldTourUltimateFinal{
     const img=document.getElementById('story-img');
     if(img&&ov){img.classList.remove('v64-anim');void img.offsetWidth;img.src=ov;img.style.display='block';img.classList.add('v64-anim');}
     const dots=document.getElementById('story-dots');dots.innerHTML='';
-    deck.panels.forEach((_,i)=>{const d=document.createElement('div');d.className='story-dot'+(i===this.storyIdx?' active':'');d.addEventListener('click',()=>{this.storyIdx=i;this.renderStoryPanel();this._playStorySfx(i);});dots.appendChild(d);});
+    deck.panels.forEach((_,i)=>{const d=document.createElement('div');d.className='story-dot'+(i===this.storyIdx?' active':'');d.addEventListener('click',()=>{this._playStoryPageTurn(i>=this.storyIdx?1:-1);this.storyIdx=i;this.renderStoryPanel();this._playStorySfx(i);});dots.appendChild(d);});
     {const _pb=document.getElementById('btn-story-prev');if(_pb){_pb.style.visibility='visible';_pb.disabled=(this.storyIdx===0);}const _sw=document.getElementById('story-art-wrap');if(_sw)_sw.setAttribute('data-first',this.storyIdx===0?'1':'0');}
     document.getElementById('btn-story-next').textContent=this.storyIdx===deck.panels.length-1?(this._rewatchMode?'DONE':'PLAY >'):'NEXT >';
   }
@@ -12489,8 +12585,8 @@ class WorldTourUltimateFinal{
     const L=LEVELS[this.lvIdx],deck=STORY_DECKS[L.id]||STORY_DECKS.paris;
     const next=this.storyIdx+dir;
     if(next<0)return;
-    if(next>=deck.panels.length){this._markStorySeen();if(this._rewatchMode){this._rewatchMode=false;this.showTitle('logo');}else{this.startWithSwoop();}return;}
-    this.storyIdx=next;this.renderStoryPanel();this._playStorySfx(next);
+    if(next>=deck.panels.length){this._stopStorySfx();this._markStorySeen();if(this._rewatchMode){this._rewatchMode=false;this.showTitle('logo');}else{this.startWithSwoop();}return;}
+    this._playStoryPageTurn(dir);this.storyIdx=next;this.renderStoryPanel();this._playStorySfx(next);
   }
   _hideAll(){['title-overlay','story-overlay','win-screen','gameover-screen'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('hidden');});}
   _setTitleScreen(scr='logo'){
@@ -12498,7 +12594,7 @@ class WorldTourUltimateFinal{
     if(ov)ov.setAttribute('data-screen',scr==='levels'?'levels':'logo');
     const _cb=document.getElementById('cinematic-badge');if(_cb)_cb.classList.remove('show');
   }
-  showTitle(screen='logo'){this._clearAllHideAndPipeState();this._syncStorySeenUI();this.state='title';this._awaitingFirstMove=false;this.audio.mode='menu';if(this.audio.clearMuffle)this.audio.clearMuffle();this._restoreGroupSolid(this.roofG,this.roofMats);if(this.extDetailG)this.extDetailG.visible=true;this._hideAll();this._setTitleScreen(screen);document.body.classList.add('in-menu');document.body.classList.remove('in-cinematic');const _cb0=document.getElementById('cinematic-badge');if(_cb0)_cb0.classList.remove('show');this._refreshBadges();document.getElementById('title-overlay').classList.remove('hidden');document.getElementById('hud').classList.add('hidden');}
+  showTitle(screen='logo'){if(this._stopStorySfx)this._stopStorySfx();this._clearAllHideAndPipeState();this._syncStorySeenUI();this.state='title';this._awaitingFirstMove=false;this.audio.mode='menu';if(this.audio.clearMuffle)this.audio.clearMuffle();this._restoreGroupSolid(this.roofG,this.roofMats);if(this.extDetailG)this.extDetailG.visible=true;this._hideAll();this._setTitleScreen(screen);document.body.classList.add('in-menu');document.body.classList.remove('in-cinematic');const _cb0=document.getElementById('cinematic-badge');if(_cb0)_cb0.classList.remove('show');this._refreshBadges();document.getElementById('title-overlay').classList.remove('hidden');document.getElementById('hud').classList.add('hidden');}
   _leapOutOfBush(){
     if(this.state!=='bushWait')return;
     this.state='bushLeap';this.bushLeapT=0;if(this.audio.bushRustle)this.audio.bushRustle();if(this.audio.jump)this.audio.jump();
@@ -12508,7 +12604,7 @@ class WorldTourUltimateFinal{
   }
   _finishWin(){
     if(this.state==='win')return;
-    this.state='win';document.body.classList.add('in-menu');this.audio.mode='victory';if(this.audio.clearMuffle)this.audio.clearMuffle();this.audio.win();
+    this.state='win';document.body.classList.add('in-menu');this.audio.mode='victory';if(this.audio.clearMuffle)this.audio.clearMuffle();this.audio.win();this._vibrate([30,40,30,40,60]);
     const cb=document.getElementById('cinematic-badge');if(cb)cb.classList.remove('show');
     this.pt.confetti(this.sewerPos.clone().add(new THREE.Vector3(0,1.2,0)),55);
     const med=this._getMedal(this.elapsed);this._saveBest(this.elapsed,med);
@@ -12521,6 +12617,9 @@ class WorldTourUltimateFinal{
     stSet('wt4Stars_'+L.id,String(Math.max(starCnt,parseInt(stGet('wt4Stars_'+L.id)||'0',10))));
     const wsr=document.getElementById('win-stars-row');
     if(wsr)wsr.innerHTML=`<span class="star-chip ${starTime?'on':''}">⏱ Time</span><span class="star-chip ${starNoHit?'on':''}">❤️ No Hits</span><span class="star-chip ${starGhost?'on':''}">👻 Ghost Stealth</span>`;
+    const _diaGot=Boolean(this._gotDiamondThisRun||stGet('wt4Diamond_'+L.id)==='1');
+    const _wrm=document.getElementById('win-replay-medals');
+    if(_wrm)_wrm.innerHTML=`<span class="wm-medal-pill earned"><span class="wm-mk">🏁</span>Level Clear ✓</span><span class="wm-medal-pill ${starNoHit?'earned':''}"><span class="wm-mk">🛡️</span>Zero Hits ${starNoHit?'✓':'○'}</span><span class="wm-medal-pill ${_diaGot?'earned':''}"><span class="wm-mk">💎</span>Diamond Found ${_diaGot?'✓':'○'}</span>`;
     const ws=document.getElementById('win-sub');if(ws){ws.textContent='';ws.style.display='none';}
     const ub=document.getElementById('win-unlock-badge');if(ub){ub.classList.toggle('show',!!this._justUnlockedNew);if(this._justUnlockedNew&&this.audio.unlockLevel)this.audio.unlockLevel();}
     const _spdBonus=Math.max(0,Math.round(((L.goldT||65)-this.elapsed)*20));
@@ -12640,7 +12739,7 @@ class WorldTourUltimateFinal{
   resetRun(){
     if(this.audio&&this.audio.clearMuffle)this.audio.clearMuffle();
     const L=LEVELS[this.lvIdx];
-    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.hasKey1=false;this.hasKey2=false;this.keysGot=0;this.keysTotal=(LEVELS[this.lvIdx]&&LEVELS[this.lvIdx].keyPos2)?2:1;if(this.keyM2)this.keyM2.visible=true;if(this.keyBeacon2)this.keyBeacon2.visible=true;if(this._resetCrumblePlats)this._resetCrumblePlats();this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this.inShadow=false;this.deepHidden=false;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._lastObjTxt='';this._lastObjLv=-1;this._objFadeAt=0;if(this._objFadeTimer){clearTimeout(this._objFadeTimer);this._objFadeTimer=null;}this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;if(this.inSecretRoom||this._savedMainSolids)this._restoreMainStage();this._clearAllHideAndPipeState();const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb){_sb.classList.remove('show');_sb.classList.remove('water-active');}const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
+    this.pt.clear();this.elapsed=0;this.hasCheese=false;this.hasKey=false;this.hasKey1=false;this.hasKey2=false;this.keysGot=0;this.keysTotal=(LEVELS[this.lvIdx]&&LEVELS[this.lvIdx].keyPos2)?2:1;if(this.keyM2)this.keyM2.visible=true;if(this.keyBeacon2)this.keyBeacon2.visible=true;if(this._resetCrumblePlats)this._resetCrumblePlats();this.vaultUnlocked=false;this.doorLocked=false;this.shake=0;this.camYaw=0;this.hiddenUnder=false;this.comboCount=0;this.comboTimer=0;this._comboCnt=0;this._comboLastTick=-1;this._syncComboHUD();this.spottedPreCheese=false;this.hitsTaken=0;this._gotDiamondThisRun=false;this._chasePulseT=0;this.lureT=0;this.lurePos=null;this._lureCd=0;this._lurePullR=10.5;this.inShadow=false;this.deepHidden=false;this._lureMesh=null;this._lureRipples=null;this._coyoteT=0;this._jumpBufT=0;this.score=0;this._stageId='key';this._stageElapsed=0;this._lastObjTxt='';this._lastObjLv=-1;this._objFadeAt=0;if(this._objFadeTimer){clearTimeout(this._objFadeTimer);this._objFadeTimer=null;}this._crumbBoost=false;this._crumbDone=false;this._pizzaDone=false;this._starDone=false;this._masterDone=false;if(this.inSecretRoom||this._savedMainSolids)this._restoreMainStage();this._clearAllHideAndPipeState();const _pf0=document.getElementById('pipe-fade');if(_pf0)_pf0.classList.remove('show');const _sb=document.getElementById('secret-badge');if(_sb){_sb.classList.remove('show');_sb.classList.remove('water-active');}const _wa0=document.getElementById('water-alert');if(_wa0)_wa0.classList.remove('show');this._applyMouseOutfit();this._newBestScore=false;if(!this._playerShadow&&this.mouseV&&this.mouseV.root){this._playerShadow=this._addBlobShadow(this.worldG,0.42,0.04);}if(!this._chefShadow&&this.chefV&&this.chefV.root){this._chefShadow=this._addBlobShadow(this.chefV.root,0.95,0.025);this._addToonOutline(this.chefV.root,new THREE.SphereGeometry(0.01,4,4),1.0,0x2a1d17);}if(this.lineCooks)this.lineCooks.forEach(c=>{if(c.v&&c.v.root&&!c.v._hasBlob){c.v._hasBlob=true;this._addBlobShadow(c.v.root,0.78,0.025);}});if(this.waiters)this.waiters.forEach(w=>{if(w.v&&w.v.root&&!w.v._hasBlob){w.v._hasBlob=true;this._addBlobShadow(w.v.root,0.74,0.025);}});if(this.cleaner&&this.cleanerV&&this.cleanerV.g&&!this.cleanerV._hasBlob){this.cleanerV._hasBlob=true;this._addBlobShadow(this.cleanerV.g,0.76,0.025);}
     this.player.pos.set(...L.spawn);this.player.vel.set(0,0,0);this.player.yaw=Math.PI;this.player.grounded=true;this.player.hits=3;this.player.inv=0;this.player.invulnT=0;this.player._lastWaterHitAt=-9;this.player.dashCd=0;this.player.dashT=0;this.player.sq=1;
     this.mouseV.root.position.copy(this.player.pos);this.mouseV.carryCheese.visible=false;this._resetPlayerVisibility();
     this.chef.pos.set(L.layout==='piazza'?4:5.5,0,L.layout==='piazza'?-14:-15.5);this.chef.hitCd=0;this.chef.avoidT=0;this.chef.atkPhase='idle';this.chef.atkT=0;this.chef.outdoorChase=false;if(this.chefV?.headG?.userData?.setMood)this.chefV.headG.userData.setMood('calm');
@@ -15114,7 +15213,7 @@ class WorldTourUltimateFinal{
           const res=this._unlockWardrobeItem(LEVELS[this.lvIdx].id);
           if(res.isNew)this._justBonusPipeNew=true;
           this._addScore(1000);
-          if(this.audio&&this.audio.star)this.audio.star();
+          this._gotDiamondThisRun=true;stSet('wt4Diamond_'+LEVELS[this.lvIdx].id,'1');this._vibrate([20,20,30,20,45]);if(this.audio&&this.audio.star)this.audio.star();
           if(this.pt)this.pt.spawn(this._v3b.set(sp.x,sp.y+0.7,sp.z),0xffd43b,26,{sp:6.8,up:6.0,life:0.9});
           const bt=this._el('secret-badge-txt');
           if(bt)bt.textContent=(this.secretWater&&this.secretWater.active)?'💧 Water rising! Hit Platform 0 Plate & climb!':'💎 Relic nabbed! Step on Plate to start climb!';
@@ -15163,7 +15262,7 @@ class WorldTourUltimateFinal{
         if(this.secretWater.y>this.player.pos.y+0.55){
           this.secretWater.active=false;this.secretWater.mode='off';this.secretWater.y=-0.35;this.secretWater.mesh.position.y=-0.85;if(this._resetSecretPlatforms)this._resetSecretPlatforms();
           this.player.pos.set(160,0.35,4.5);this.player.vel.set(0,0,0);
-          if(this.audio&&this.audio.bounce)this.audio.bounce();
+          this._vibrate([45,30,55]);if(this.audio&&this.audio.bounce)this.audio.bounce();
           if(this._showToast)this._showToast('SPLASH! Too slow — drain & retry the climb!');
         }
       }else{if(_wa)_wa.classList.remove('show');const _sbw=this._el('secret-badge');if(_sbw)_sbw.classList.remove('water-active');}
@@ -16487,13 +16586,13 @@ class WorldTourUltimateFinal{
     const _totK=this.keysTotal||1;
     if(!this.hasKey1&&this.keyPos&&Math.hypot(p.pos.x-this.keyPos.x,p.pos.z-this.keyPos.z)<1.35&&Math.abs(p.pos.y-this.keyPos.y)<1.95){
       this.hasKey1=true;this.keysGot=(this.keysGot||0)+1;if(this.keyM)this.keyM.visible=false;if(this.keyBeacon)this.keyBeacon.visible=false;
-      this._addScore(500*this._popCombo(500));this.audio.key();this.pt.spawn(this.keyPos,0xffd43b,20,{sp:6,up:6});
+      this._addScore(500*this._popCombo(500));this.audio.key();this._vibrate([18,25,22]);this.pt.spawn(this.keyPos,0xffd43b,20,{sp:6,up:6});
       if(this.keysGot>=_totK){this.hasKey=true;if(_totK>1&&this._showToast)this._showToast('🔑 2/2 Keys! Unlock the Cheese Vault!');}
       else if(this._showToast)this._showToast(`🔑 Key ${this.keysGot}/${_totK} — 1 more to unlock the Vault!`);
     }
     if(this.keyPos2&&!this.hasKey2&&Math.hypot(p.pos.x-this.keyPos2.x,p.pos.z-this.keyPos2.z)<1.35&&Math.abs(p.pos.y-this.keyPos2.y)<1.95){
       this.hasKey2=true;this.keysGot=(this.keysGot||0)+1;if(this.keyM2)this.keyM2.visible=false;if(this.keyBeacon2)this.keyBeacon2.visible=false;
-      this._addScore(500*this._popCombo(500));this.audio.key();this.pt.spawn(this.keyPos2,0xffd43b,20,{sp:6,up:6});
+      this._addScore(500*this._popCombo(500));this.audio.key();this._vibrate([18,25,22]);this.pt.spawn(this.keyPos2,0xffd43b,20,{sp:6,up:6});
       if(this.keysGot>=_totK){this.hasKey=true;if(_totK>1&&this._showToast)this._showToast('🔑 2/2 Keys! Unlock the Cheese Vault!');}
       else if(this._showToast)this._showToast(`🔑 Key ${this.keysGot}/${_totK} — 1 more to unlock the Vault!`);
     }
@@ -16501,7 +16600,7 @@ class WorldTourUltimateFinal{
       this.vaultUnlocked=true;this.vaultLockSprite.visible=false;
       if(this.vaultPadlock)this.vaultPadlock.visible=false;
       if(this.vaultSolidColl)this.vaultSolidColl.disabled=true;
-      this._addScore(400);this.audio.unlock();this.shake=0.22;if(this.pt)this.pt.spawn(this._v3a.set(this.vaultPos.x,this.vaultPos.y+1.2,this.vaultPos.z),0xffd43b,20,{sp:6,up:5.5,life:.85});
+      this._addScore(400);this.audio.unlock();this._vibrate([25,30,40]);this.shake=0.22;if(this.pt)this.pt.spawn(this._v3a.set(this.vaultPos.x,this.vaultPos.y+1.2,this.vaultPos.z),0xffd43b,20,{sp:6,up:5.5,life:.85});
       // Sparkling golden unlock burst + rewarding bonus loot hoard inside the vault!
       this.pt.spawn(this._v3a.set(this.vaultPos.x,this.vaultPos.y+1.5,this.vaultPos.z),0xffd43b,32,{sp:7.5,up:7});
       if(LEVELS[this.lvIdx].vaultType==='cellar'){
@@ -16578,6 +16677,7 @@ class WorldTourUltimateFinal{
     if((this.hasCheese||(_inKitchenZone&&_chSees))&&c.stoodDown&&!this.hiddenUnder){c.stoodDown=false;}
     if(_inKitchenZone&&(keyAlert||_chSees)){c.keyChasing=true;if(!this.hasCheese)this.spottedPreCheese=true;}
     if(chaseActive&&!this.hasCheese)this.spottedPreCheese=true;
+    if(this._updateChasePulse)this._updateChasePulse(dt,chaseActive);
     if(!chaseActive){
       c.atkPhase='idle';c.atkT=0;c.relentless=false;c.searchT=0;this._hideCoolT=0;
       if(ctEl)ctEl.classList.remove('show');if(vigEl)vigEl.style.opacity='0';if(hcEl)hcEl.classList.remove('show');
